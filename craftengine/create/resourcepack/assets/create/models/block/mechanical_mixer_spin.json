@@ -1,0 +1,585 @@
+{
+  "credit": "Made with Blockbench",
+  "parent": "block/block",
+  "textures": {
+    "0": "create:block/mixer_head",
+    "p0_1_2": "create:block/cogwheel",
+    "p0_particle": "minecraft:block/stripped_spruce_log_top"
+  },
+  "elements": [
+    {
+      "name": "MixerCenter",
+      "from": [
+        7.0,
+        15.0,
+        7.0
+      ],
+      "to": [
+        9.0,
+        27.0,
+        9.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.0,
+            0.0,
+            14.0,
+            12.0
+          ],
+          "texture": "#0",
+          "rotation": 180.0
+        },
+        "south": {
+          "uv": [
+            12.0,
+            0.0,
+            14.0,
+            12.0
+          ],
+          "texture": "#0",
+          "rotation": 180.0
+        },
+        "east": {
+          "uv": [
+            12.0,
+            0.0,
+            14.0,
+            12.0
+          ],
+          "texture": "#0",
+          "rotation": 180.0
+        },
+        "west": {
+          "uv": [
+            12.0,
+            0.0,
+            14.0,
+            12.0
+          ],
+          "texture": "#0",
+          "rotation": 180.0
+        },
+        "up": {
+          "uv": [
+            12.0,
+            12.0,
+            14.0,
+            14.0
+          ],
+          "texture": "#0"
+        }
+      }
+    },
+    {
+      "name": "Mixer wire 1",
+      "from": [
+        2.5,
+        17.0,
+        8.0
+      ],
+      "to": [
+        13.5,
+        27.0,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            11.0,
+            10.0
+          ],
+          "texture": "#0",
+          "rotation": 180.0
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            11.0,
+            10.0
+          ],
+          "texture": "#0",
+          "rotation": 180.0
+        }
+      }
+    },
+    {
+      "name": "Mixer wire 2",
+      "from": [
+        8.0,
+        17.0,
+        2.5
+      ],
+      "to": [
+        8.0,
+        27.0,
+        13.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            11.0,
+            10.0
+          ],
+          "texture": "#0",
+          "rotation": 180.0
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            11.0,
+            10.0
+          ],
+          "texture": "#0",
+          "rotation": 180.0
+        }
+      }
+    },
+    {
+      "name": "mechanical_mixer_spin_0_Gear",
+      "from": [
+        -1.0,
+        6.5,
+        6.5
+      ],
+      "to": [
+        17.0,
+        9.5,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            8,
+            16,
+            9.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "east": {
+          "uv": [
+            5,
+            8,
+            6.5,
+            9.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "south": {
+          "uv": [
+            7,
+            8,
+            16,
+            9.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "west": {
+          "uv": [
+            5,
+            8,
+            6.5,
+            9.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "up": {
+          "uv": [
+            7,
+            6,
+            16,
+            7.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "down": {
+          "uv": [
+            7,
+            6,
+            16,
+            7.5
+          ],
+          "texture": "#p0_1_2"
+        }
+      }
+    },
+    {
+      "name": "mechanical_mixer_spin_0_Gear2",
+      "from": [
+        -1.0,
+        6.5,
+        6.5
+      ],
+      "to": [
+        17.0,
+        9.5,
+        9.5
+      ],
+      "neoforge_data": {
+        "calculate_normals": true
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            8,
+            16,
+            9.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "east": {
+          "uv": [
+            5,
+            8,
+            6.5,
+            9.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "south": {
+          "uv": [
+            7,
+            8,
+            16,
+            9.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "west": {
+          "uv": [
+            5,
+            8,
+            6.5,
+            9.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "up": {
+          "uv": [
+            7,
+            6,
+            16,
+            7.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "down": {
+          "uv": [
+            7,
+            6,
+            16,
+            7.5
+          ],
+          "texture": "#p0_1_2"
+        }
+      }
+    },
+    {
+      "name": "mechanical_mixer_spin_0_Gear3",
+      "from": [
+        -1.0,
+        6.5,
+        6.5
+      ],
+      "to": [
+        17.0,
+        9.5,
+        9.5
+      ],
+      "neoforge_data": {
+        "calculate_normals": true
+      },
+      "rotation": {
+        "angle": -45,
+        "axis": "y",
+        "origin": [
+          8.0,
+          8.0,
+          8.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            8,
+            16,
+            9.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "east": {
+          "uv": [
+            5,
+            8,
+            6.5,
+            9.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "south": {
+          "uv": [
+            7,
+            8,
+            16,
+            9.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "west": {
+          "uv": [
+            5,
+            8,
+            6.5,
+            9.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "up": {
+          "uv": [
+            7,
+            6,
+            16,
+            7.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "down": {
+          "uv": [
+            7,
+            6,
+            16,
+            7.5
+          ],
+          "texture": "#p0_1_2"
+        }
+      }
+    },
+    {
+      "name": "mechanical_mixer_spin_0_Gear4",
+      "from": [
+        6.5,
+        6.5,
+        -1.0
+      ],
+      "to": [
+        9.5,
+        9.5,
+        17.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            8,
+            6.5,
+            9.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "east": {
+          "uv": [
+            7,
+            8,
+            16,
+            9.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "south": {
+          "uv": [
+            5,
+            8,
+            6.5,
+            9.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "west": {
+          "uv": [
+            7,
+            8,
+            16,
+            9.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "up": {
+          "uv": [
+            7,
+            6,
+            16,
+            7.5
+          ],
+          "rotation": 90,
+          "texture": "#p0_1_2"
+        },
+        "down": {
+          "uv": [
+            7,
+            6,
+            16,
+            7.5
+          ],
+          "rotation": 90,
+          "texture": "#p0_1_2"
+        }
+      }
+    },
+    {
+      "name": "mechanical_mixer_spin_0_GearCaseInner",
+      "from": [
+        2.0,
+        6.55,
+        2.0
+      ],
+      "to": [
+        14.0,
+        9.45,
+        14.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            6,
+            7.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            6,
+            7.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "south": {
+          "uv": [
+            0,
+            6,
+            6,
+            7.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            6,
+            7.5
+          ],
+          "texture": "#p0_1_2"
+        },
+        "up": {
+          "uv": [
+            4,
+            0,
+            10,
+            6
+          ],
+          "texture": "#p0_1_2"
+        },
+        "down": {
+          "uv": [
+            4,
+            0,
+            10,
+            6
+          ],
+          "texture": "#p0_1_2"
+        }
+      }
+    },
+    {
+      "name": "mechanical_mixer_spin_0_GearCaseOuter",
+      "from": [
+        4.0,
+        6.0,
+        4.0
+      ],
+      "to": [
+        12.0,
+        10.0,
+        12.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            4,
+            6
+          ],
+          "texture": "#p0_1_2"
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            4,
+            6
+          ],
+          "texture": "#p0_1_2"
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            4,
+            6
+          ],
+          "texture": "#p0_1_2"
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            4,
+            6
+          ],
+          "texture": "#p0_1_2"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#p0_1_2"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "texture": "#p0_1_2"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,5277 @@
+# 自动生成：tools/gen_ce_config.py（勿手工编辑，改生成器后重跑）
+#
+# carrier（state.auto_state）两种：
+#   note_block            —— 不透明完整立方体组（遮挡 = true）
+#   non_tintable_leaves   —— 树叶非遮挡组（不窒息 / 不挡视 / 不遮挡，透光件用）
+# 装饰类（D）走 furniture；传动件（KINETIC_BLOCKS）用 non_tintable_leaves[id=transparent]
+# + transparent: true：完整碰撞、客户端空模型，画面全由 BetterModel 显示。
+# 单状态字段集照抄手工精调版 blocks/casing.yml，两种 carrier 字段集一致；
+# 多状态（仅 is_full_cube 且 variant_count > 1 的旧判据条目）额外生成
+# states.properties / appearances / variants，逐变体从上游 blockstate 还原。
+
+blocks:
+  create:adjustable_chain_gearshift:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:adjustable_chain_gearshift
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:andesite_alloy_block:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/andesite_alloy_block
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:andesite_alloy_block
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:andesite_encased_cogwheel:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:andesite_encased_cogwheel
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:andesite_encased_large_cogwheel:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:andesite_encased_large_cogwheel
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:andesite_encased_shaft:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:andesite_encased_shaft
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:asurine:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/asurine_natural_0
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:asurine
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:bound_cardboard_block:
+    states:
+      properties:
+        axis:
+          type: axis
+          values:
+            - x
+            - z
+          default: z
+      appearances:
+        x:
+          auto_state: note_block
+          model:
+            path: create:block/bound_cardboard_block
+            y: 90
+        z:
+          auto_state: note_block
+          model:
+            path: create:block/bound_cardboard_block
+      variants:
+        'axis=x':
+          appearance: x
+        'axis=z':
+          appearance: z
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:bound_cardboard_block
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:brass_block:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/brass_block
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:brass_block
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:brass_casing:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/brass_casing
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:brass_casing
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:brass_encased_cogwheel:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:brass_encased_cogwheel
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:brass_encased_large_cogwheel:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:brass_encased_large_cogwheel
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:brass_encased_shaft:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:brass_encased_shaft
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cardboard_block:
+    states:
+      properties:
+        axis:
+          type: axis
+          values:
+            - x
+            - z
+          default: z
+      appearances:
+        x:
+          auto_state: note_block
+          model:
+            path: create:block/cardboard_block
+            y: 90
+        z:
+          auto_state: note_block
+          model:
+            path: create:block/cardboard_block
+      variants:
+        'axis=x':
+          appearance: x
+        'axis=z':
+          appearance: z
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cardboard_block
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:clockwork_bearing:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:clockwork_bearing
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:clutch:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:clutch
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:copper_casing:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/copper_casing
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:copper_casing
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:copper_shingles:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/copper_shingles
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:copper_shingles
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:copper_tiles:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/copper_tiles
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:copper_tiles
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:creative_motor:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:creative_motor
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:crimsite:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/crimsite_natural_0
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:crimsite
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:crushing_wheel:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:crushing_wheel
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_andesite:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_andesite
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_andesite
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_andesite_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_andesite_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_andesite_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_asurine:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_asurine
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_asurine
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_asurine_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_asurine_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_asurine_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_calcite:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_calcite
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_calcite
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_calcite_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_calcite_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_calcite_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_crimsite:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_crimsite
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_crimsite
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_crimsite_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_crimsite_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_crimsite_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_deepslate:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_deepslate
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_deepslate
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_deepslate_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_deepslate_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_deepslate_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_diorite:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_diorite
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_diorite
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_diorite_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_diorite_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_diorite_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_dripstone:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_dripstone
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_dripstone
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_dripstone_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_dripstone_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_dripstone_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_granite:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_granite
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_granite
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_granite_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_granite_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_granite_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_limestone:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_limestone
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_limestone
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_limestone_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_limestone_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_limestone_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_ochrum:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_ochrum
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_ochrum
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_ochrum_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_ochrum_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_ochrum_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_scorchia:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_scorchia
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_scorchia
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_scorchia_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_scorchia_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_scorchia_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_scoria:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_scoria
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_scoria
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_scoria_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_scoria_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_scoria_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_tuff:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_tuff
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_tuff
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_tuff_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_tuff_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_tuff_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_veridium:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_veridium
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_veridium
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:cut_veridium_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/cut_veridium_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:cut_veridium_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:deepslate_zinc_ore:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/deepslate_zinc_ore
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:deepslate_zinc_ore
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:deployer:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:deployer
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:elevator_pulley:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:elevator_pulley
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:encased_chain_drive:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:encased_chain_drive
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:encased_fan:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:encased_fan
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:experience_block:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/experience_block
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:experience_block
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:exposed_copper_shingles:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/exposed_copper_shingles
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:exposed_copper_shingles
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:exposed_copper_tiles:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/exposed_copper_tiles
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:exposed_copper_tiles
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:flywheel:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:flywheel
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:gantry_shaft:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:gantry_shaft
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:gearshift:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:gearshift
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:hose_pulley:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:hose_pulley
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:industrial_iron_block:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/industrial_iron_block
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:industrial_iron_block
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:large_water_wheel:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:large_water_wheel
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:layered_andesite:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/layered_andesite
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:layered_andesite
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:layered_asurine:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/layered_asurine
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:layered_asurine
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:layered_calcite:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/layered_calcite
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:layered_calcite
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:layered_crimsite:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/layered_crimsite
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:layered_crimsite
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:layered_deepslate:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/layered_deepslate
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:layered_deepslate
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:layered_diorite:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/layered_diorite
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:layered_diorite
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:layered_dripstone:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/layered_dripstone
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:layered_dripstone
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:layered_granite:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/layered_granite
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:layered_granite
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:layered_limestone:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/layered_limestone
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:layered_limestone
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:layered_ochrum:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/layered_ochrum
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:layered_ochrum
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:layered_scorchia:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/layered_scorchia
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:layered_scorchia
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:layered_scoria:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/layered_scoria
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:layered_scoria
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:layered_tuff:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/layered_tuff
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:layered_tuff
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:layered_veridium:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/layered_veridium
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:layered_veridium
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:limestone:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/limestone
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:limestone
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:linear_chassis:
+    states:
+      properties:
+        axis:
+          type: axis
+          default: y
+        sticky_bottom:
+          type: boolean
+          default: false
+        sticky_top:
+          type: boolean
+          default: false
+      appearances:
+        x_off_off:
+          auto_state: note_block
+          model:
+            path: create:block/linear_chassis
+            x: 90
+            y: 90
+        x_off_on:
+          auto_state: note_block
+          model:
+            path: create:block/linear_chassis_top
+            x: 90
+            y: 90
+        x_on_off:
+          auto_state: note_block
+          model:
+            path: create:block/linear_chassis_bottom
+            x: 90
+            y: 90
+        x_on_on:
+          auto_state: note_block
+          model:
+            path: create:block/linear_chassis_top_bottom
+            x: 90
+            y: 90
+        y_off_off:
+          auto_state: note_block
+          model:
+            path: create:block/linear_chassis
+        y_off_on:
+          auto_state: note_block
+          model:
+            path: create:block/linear_chassis_top
+        y_on_off:
+          auto_state: note_block
+          model:
+            path: create:block/linear_chassis_bottom
+        y_on_on:
+          auto_state: note_block
+          model:
+            path: create:block/linear_chassis_top_bottom
+        z_off_off:
+          auto_state: note_block
+          model:
+            path: create:block/linear_chassis
+            x: 90
+            y: 180
+        z_off_on:
+          auto_state: note_block
+          model:
+            path: create:block/linear_chassis_top
+            x: 90
+            y: 180
+        z_on_off:
+          auto_state: note_block
+          model:
+            path: create:block/linear_chassis_bottom
+            x: 90
+            y: 180
+        z_on_on:
+          auto_state: note_block
+          model:
+            path: create:block/linear_chassis_top_bottom
+            x: 90
+            y: 180
+      variants:
+        'axis=x,sticky_bottom=false,sticky_top=false':
+          appearance: x_off_off
+        'axis=x,sticky_bottom=false,sticky_top=true':
+          appearance: x_off_on
+        'axis=x,sticky_bottom=true,sticky_top=false':
+          appearance: x_on_off
+        'axis=x,sticky_bottom=true,sticky_top=true':
+          appearance: x_on_on
+        'axis=y,sticky_bottom=false,sticky_top=false':
+          appearance: y_off_off
+        'axis=y,sticky_bottom=false,sticky_top=true':
+          appearance: y_off_on
+        'axis=y,sticky_bottom=true,sticky_top=false':
+          appearance: y_on_off
+        'axis=y,sticky_bottom=true,sticky_top=true':
+          appearance: y_on_on
+        'axis=z,sticky_bottom=false,sticky_top=false':
+          appearance: z_off_off
+        'axis=z,sticky_bottom=false,sticky_top=true':
+          appearance: z_off_on
+        'axis=z,sticky_bottom=true,sticky_top=false':
+          appearance: z_on_off
+        'axis=z,sticky_bottom=true,sticky_top=true':
+          appearance: z_on_on
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:linear_chassis
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:mechanical_bearing:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:mechanical_bearing
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:mechanical_crafter:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:mechanical_crafter
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:mechanical_drill:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:mechanical_drill
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:mechanical_mixer:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:mechanical_mixer
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:mechanical_piston:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:mechanical_piston
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:mechanical_press:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:mechanical_press
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:mechanical_pump:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:mechanical_pump
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:mechanical_roller:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:mechanical_roller
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:mechanical_saw:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:mechanical_saw
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:metal_girder_encased_shaft:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:metal_girder_encased_shaft
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:millstone:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:millstone
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:ochrum:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/ochrum_natural_0
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:ochrum
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:oxidized_copper_shingles:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/oxidized_copper_shingles
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:oxidized_copper_shingles
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:oxidized_copper_tiles:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/oxidized_copper_tiles
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:oxidized_copper_tiles
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:polished_cut_andesite:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/polished_cut_andesite
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:polished_cut_andesite
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:polished_cut_asurine:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/polished_cut_asurine
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:polished_cut_asurine
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:polished_cut_calcite:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/polished_cut_calcite
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:polished_cut_calcite
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:polished_cut_crimsite:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/polished_cut_crimsite
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:polished_cut_crimsite
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:polished_cut_deepslate:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/polished_cut_deepslate
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:polished_cut_deepslate
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:polished_cut_diorite:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/polished_cut_diorite
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:polished_cut_diorite
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:polished_cut_dripstone:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/polished_cut_dripstone
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:polished_cut_dripstone
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:polished_cut_granite:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/polished_cut_granite
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:polished_cut_granite
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:polished_cut_limestone:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/polished_cut_limestone
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:polished_cut_limestone
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:polished_cut_ochrum:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/polished_cut_ochrum
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:polished_cut_ochrum
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:polished_cut_scorchia:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/polished_cut_scorchia
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:polished_cut_scorchia
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:polished_cut_scoria:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/polished_cut_scoria
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:polished_cut_scoria
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:polished_cut_tuff:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/polished_cut_tuff
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:polished_cut_tuff
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:polished_cut_veridium:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/polished_cut_veridium
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:polished_cut_veridium
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:railway_casing:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/railway_casing
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:railway_casing
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:raw_zinc_block:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/raw_zinc_block
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:raw_zinc_block
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:refined_radiance_casing:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/refined_radiance_casing
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:refined_radiance_casing
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:rope_pulley:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:rope_pulley
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:rose_quartz_lamp:
+    states:
+      properties:
+        activate:
+          type: boolean
+          default: false
+        powered:
+          type: boolean
+          default: false
+        powering:
+          type: boolean
+          default: false
+      appearances:
+        'off':
+          auto_state: note_block
+          model:
+            path: create:block/rose_quartz_lamp
+        'on':
+          auto_state: note_block
+          model:
+            path: create:block/rose_quartz_lamp_powered
+      variants:
+        'activate=false,powered=false,powering=false':
+          appearance: 'off'
+        'activate=false,powered=false,powering=true':
+          appearance: 'on'
+        'activate=false,powered=true,powering=false':
+          appearance: 'off'
+        'activate=false,powered=true,powering=true':
+          appearance: 'on'
+        'activate=true,powered=false,powering=false':
+          appearance: 'off'
+        'activate=true,powered=false,powering=true':
+          appearance: 'on'
+        'activate=true,powered=true,powering=false':
+          appearance: 'off'
+        'activate=true,powered=true,powering=true':
+          appearance: 'on'
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:rose_quartz_lamp
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:rose_quartz_tiles:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/rose_quartz_tiles
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:rose_quartz_tiles
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:rotation_speed_controller:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:rotation_speed_controller
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:scorchia:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/scorchia
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:scorchia
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:scoria:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/scoria
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:scoria
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:secondary_linear_chassis:
+    states:
+      properties:
+        axis:
+          type: axis
+          default: y
+        sticky_bottom:
+          type: boolean
+          default: false
+        sticky_top:
+          type: boolean
+          default: false
+      appearances:
+        x_off_off:
+          auto_state: note_block
+          model:
+            path: create:block/secondary_linear_chassis
+            x: 90
+            y: 90
+        x_off_on:
+          auto_state: note_block
+          model:
+            path: create:block/secondary_linear_chassis_top
+            x: 90
+            y: 90
+        x_on_off:
+          auto_state: note_block
+          model:
+            path: create:block/secondary_linear_chassis_bottom
+            x: 90
+            y: 90
+        x_on_on:
+          auto_state: note_block
+          model:
+            path: create:block/secondary_linear_chassis_top_bottom
+            x: 90
+            y: 90
+        y_off_off:
+          auto_state: note_block
+          model:
+            path: create:block/secondary_linear_chassis
+        y_off_on:
+          auto_state: note_block
+          model:
+            path: create:block/secondary_linear_chassis_top
+        y_on_off:
+          auto_state: note_block
+          model:
+            path: create:block/secondary_linear_chassis_bottom
+        y_on_on:
+          auto_state: note_block
+          model:
+            path: create:block/secondary_linear_chassis_top_bottom
+        z_off_off:
+          auto_state: note_block
+          model:
+            path: create:block/secondary_linear_chassis
+            x: 90
+            y: 180
+        z_off_on:
+          auto_state: note_block
+          model:
+            path: create:block/secondary_linear_chassis_top
+            x: 90
+            y: 180
+        z_on_off:
+          auto_state: note_block
+          model:
+            path: create:block/secondary_linear_chassis_bottom
+            x: 90
+            y: 180
+        z_on_on:
+          auto_state: note_block
+          model:
+            path: create:block/secondary_linear_chassis_top_bottom
+            x: 90
+            y: 180
+      variants:
+        'axis=x,sticky_bottom=false,sticky_top=false':
+          appearance: x_off_off
+        'axis=x,sticky_bottom=false,sticky_top=true':
+          appearance: x_off_on
+        'axis=x,sticky_bottom=true,sticky_top=false':
+          appearance: x_on_off
+        'axis=x,sticky_bottom=true,sticky_top=true':
+          appearance: x_on_on
+        'axis=y,sticky_bottom=false,sticky_top=false':
+          appearance: y_off_off
+        'axis=y,sticky_bottom=false,sticky_top=true':
+          appearance: y_off_on
+        'axis=y,sticky_bottom=true,sticky_top=false':
+          appearance: y_on_off
+        'axis=y,sticky_bottom=true,sticky_top=true':
+          appearance: y_on_on
+        'axis=z,sticky_bottom=false,sticky_top=false':
+          appearance: z_off_off
+        'axis=z,sticky_bottom=false,sticky_top=true':
+          appearance: z_off_on
+        'axis=z,sticky_bottom=true,sticky_top=false':
+          appearance: z_on_off
+        'axis=z,sticky_bottom=true,sticky_top=true':
+          appearance: z_on_on
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:secondary_linear_chassis
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:sequenced_gearshift:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:sequenced_gearshift
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:shadow_steel_casing:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/shadow_steel_casing
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:shadow_steel_casing
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:small_andesite_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/small_andesite_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:small_andesite_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:small_asurine_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/small_asurine_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:small_asurine_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:small_calcite_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/small_calcite_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:small_calcite_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:small_crimsite_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/small_crimsite_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:small_crimsite_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:small_deepslate_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/small_deepslate_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:small_deepslate_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:small_diorite_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/small_diorite_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:small_diorite_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:small_dripstone_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/small_dripstone_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:small_dripstone_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:small_granite_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/small_granite_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:small_granite_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:small_limestone_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/small_limestone_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:small_limestone_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:small_ochrum_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/small_ochrum_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:small_ochrum_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:small_rose_quartz_tiles:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/small_rose_quartz_tiles
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:small_rose_quartz_tiles
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:small_scorchia_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/small_scorchia_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:small_scorchia_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:small_scoria_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/small_scoria_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:small_scoria_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:small_tuff_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/small_tuff_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:small_tuff_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:small_veridium_bricks:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/small_veridium_bricks
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:small_veridium_bricks
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:speedometer:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:speedometer
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:sticky_mechanical_piston:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:sticky_mechanical_piston
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:stressometer:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:stressometer
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:turntable:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:turntable
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:veridium:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/veridium_natural_0
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:veridium
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:water_wheel:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:water_wheel
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:waxed_copper_shingles:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/waxed_copper_shingles
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:waxed_copper_shingles
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:waxed_copper_tiles:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/waxed_copper_tiles
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:waxed_copper_tiles
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:waxed_exposed_copper_shingles:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/waxed_exposed_copper_shingles
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:waxed_exposed_copper_shingles
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:waxed_exposed_copper_tiles:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/waxed_exposed_copper_tiles
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:waxed_exposed_copper_tiles
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:waxed_oxidized_copper_shingles:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/waxed_oxidized_copper_shingles
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:waxed_oxidized_copper_shingles
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:waxed_oxidized_copper_tiles:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/waxed_oxidized_copper_tiles
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:waxed_oxidized_copper_tiles
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:waxed_weathered_copper_shingles:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/waxed_weathered_copper_shingles
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:waxed_weathered_copper_shingles
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:waxed_weathered_copper_tiles:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/waxed_weathered_copper_tiles
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:waxed_weathered_copper_tiles
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:weathered_copper_shingles:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/weathered_copper_shingles
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:weathered_copper_shingles
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:weathered_copper_tiles:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/weathered_copper_tiles
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:weathered_copper_tiles
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:weathered_iron_block:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/weathered_iron_block
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:weathered_iron_block
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:weighted_ejector:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:weighted_ejector
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:windmill_bearing:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:windmill_bearing
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:zinc_block:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/zinc_block
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:zinc_block
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:zinc_ore:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/zinc_ore
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:zinc_ore
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self

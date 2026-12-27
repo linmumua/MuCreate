@@ -1,0 +1,600 @@
+# Create 第 1 阶段：传动部件（不规则物品）
+#
+# 这 5 个 id（cogwheel / large_cogwheel / shaft / gearbox / hand_crank）已改为 CE 透明方块，
+# 物品 behavior 改用 block_item，指向对应方块。方块定义在 blocks/components.yml。
+#
+# 判据与做法（docs/02 §4.1）：
+# * 齿轮/轴/齿轮箱的 item 模型 parent 直接指向 create:block/*，造型来自方块模型，
+#   因此 model.path 写 create:block/<id>，**不写 generation**（写了会覆盖美术产出）；
+# * CE 26.10 默认 always-use-item-model: true，物品 ID 自动派生 item_model，
+#   不需要手写 custom_model_data / item_model；
+# * gearbox_casing：齿轮箱静态外壳承载物品（gearbox 是手写件，不归生成器管），不放置。
+
+items:
+  create:cogwheel:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.cogwheel></#e8b464>'
+      lore:
+        - '<gray>把旋转传递给相邻的传动部件</gray>'
+        - '<dark_gray>第 1 阶段：仅资源与动画验证</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cogwheel
+    behavior:
+      type: block_item
+      block: create:cogwheel
+
+  create:large_cogwheel:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.large_cogwheel></#e8b464>'
+      lore:
+        - '<gray>更大的齿轮，改变转速比</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/large_cogwheel
+    behavior:
+      type: block_item
+      block: create:large_cogwheel
+
+  create:shaft:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.shaft></#c9c9c9>'
+      lore:
+        - '<gray>沿轴传递旋转</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/shaft
+    behavior:
+      type: block_item
+      block: create:shaft
+
+  create:gearbox:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.gearbox></#c9c9c9>'
+      lore:
+        - '<gray>十字交叉传动</gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model:
+            type: minecraft:model
+            path: create:block/gearbox/block
+      fallback:
+        type: minecraft:model
+        path: create:item/gearbox
+    behavior:
+      type: block_item
+      block: create:gearbox
+
+  # 竖十字齿轮箱：与原版一致，**只是物品**（VerticalGearboxItem 构造时传的就是 gearbox 方块，
+  # 已核 create-1.21.1-6.0.10.jar 字节码）。所以这里 block 仍指向 create:gearbox，
+  # 不新增第二个方块；放置后由放置链路把 AXIS 改写成 X/Z（见 gear/GearType.verticalGearboxPlacement）。
+  # 图标取上游真实存在的 models/item/vertical_gearbox.json（parent = block/gearbox/item_vertical）。
+  create:vertical_gearbox:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.vertical_gearbox></#c9c9c9>'
+      lore:
+        - '<gray>竖直十字传动</gray>'
+        - '<dark_gray>与十字齿轮箱可 1:1 互相转换</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:item/vertical_gearbox
+    behavior:
+      type: block_item
+      block: create:gearbox
+
+  create:gearbox_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.gearbox></#c9c9c9>'
+      lore:
+        - '<gray>十字交叉传动</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/gearbox/block
+
+  # 手摇曲柄：动力源，与齿轮同属传动部件，也是 CE 透明方块，支持贴墙/挂顶放置。
+  create:hand_crank:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.hand_crank></#e8b464>'
+      lore:
+        - '<gray>右键摇动，为传动链提供动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/hand_crank/item
+    behavior:
+      type: block_item
+      block: create:hand_crank
+
+  # 旋转层物品：只作为 ItemDisplay 的展示物品，不放置、不进背包。
+  # 模型是 tools/extract_spin_model.py 从各 bbmodel 的 _spin 骨骼提取的几何；
+  # 插件侧由 SpinLayerTicker 按 CE id 取 `<id>_spin_layer` 生成旋转层实体。
+  create:cogwheel_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/cogwheel_spin
+
+  create:large_cogwheel_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/large_cogwheel_spin
+
+  create:shaft_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/shaft_spin
+
+  create:hand_crank_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/hand_crank_spin
+
+  create:andesite_encased_cogwheel_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/andesite_encased_cogwheel_spin
+
+  create:brass_encased_cogwheel_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/brass_encased_cogwheel_spin
+
+  create:andesite_encased_large_cogwheel_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/andesite_encased_large_cogwheel_spin
+
+  create:brass_encased_large_cogwheel_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/brass_encased_large_cogwheel_spin
+
+  create:andesite_encased_shaft_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/andesite_encased_shaft_spin
+
+  create:brass_encased_shaft_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/brass_encased_shaft_spin
+
+  # ---------------------------------------------------------------- 第 2 批旋转层物品
+  # 与 tools/extract_spin_model.py 的 DEFAULT_MODELS、TrackerRegistry.TAKEOVER_CE_IDS、
+  # SpinLayerTicker.SUPPORTED_CE_IDS 一一对应；同样只作为 ItemDisplay 展示物品，不放置、不进背包。
+  create:encased_chain_drive_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/encased_chain_drive_spin
+
+  create:adjustable_chain_gearshift_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/adjustable_chain_gearshift_spin
+
+  create:clutch_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/clutch_spin
+
+  create:gearshift_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/gearshift_spin
+
+  create:mechanical_press_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_press_spin
+
+  create:creative_motor_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/creative_motor_spin
+
+  create:encased_fan_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/encased_fan_spin
+
+  create:mechanical_drill_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_drill_spin
+
+  create:mechanical_saw_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_saw_spin
+
+  create:mechanical_mixer_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_mixer_spin
+
+  create:millstone_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/millstone_spin
+
+  create:sequenced_gearshift_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/sequenced_gearshift_spin
+
+  create:rotation_speed_controller_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/rotation_speed_controller_spin
+
+  create:gantry_shaft_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/gantry_shaft_spin
+
+  create:metal_girder_encased_shaft_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/metal_girder_encased_shaft_spin
+
+  create:mechanical_pump_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_pump_spin
+
+  create:turntable_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/turntable_spin
+
+  create:deployer_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/deployer_spin
+
+  create:mechanical_crafter_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_crafter_spin
+
+  create:weighted_ejector_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/weighted_ejector_spin
+
+  create:mechanical_roller_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_roller_spin
+
+  # ---------------------------------------------------------------- 机器「静态动件层」
+  # 这些机器的动件（手 / 压头 / 投射臂 / 四角支架）在 Create 里是独立 partial 模型，
+  # 由 tools/extract_spin_model.py 的 PARTIAL_MERGES 并入 `<id>_static.json`。
+  # 它们不随轴自转，只以静止姿态显示，由 SpinLayerTicker 的静态层（`<id>_static_layer`）
+  # 生成一次、永不更新 —— 修掉"开机身是开口框架、内部动件透明"的问题。
+  # 集合与 SpinLayerTicker.STATIC_LAYER_CE_IDS 一致（单测钉住）。
+  create:deployer_static_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/deployer_static
+
+  create:mechanical_press_static_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_press_static
+
+  create:weighted_ejector_static_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/weighted_ejector_static
+
+  create:rotation_speed_controller_static_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/rotation_speed_controller_static
+
+  create:mechanical_mixer_static_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_mixer_static
+
+  # ---------------------------------------------------------------- 第 3 批旋转层物品（水车 / 飞轮 / 粉碎轮）
+  # 这 4 件的 bbmodel 是 mesh（OBJ），几何取自同源 cube 模型（tools/extract_spin_model.py 的
+  # CUBE_SOURCE_MODELS）；同样只作为 ItemDisplay 展示物品，不放置、不进背包。
+  create:water_wheel_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/water_wheel_spin
+
+  create:large_water_wheel_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/large_water_wheel_spin
+
+  create:flywheel_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/flywheel_spin
+
+  create:crushing_wheel_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/crushing_wheel_spin
+
+  # ---------------------------------------------------------------- 同轴连续堆叠合并模型（_spin_x2/_x4/_x8）
+  # 第 3 步 A：沿同一旋转轴首尾紧挨的多件合并成一个旋转层实体时使用。
+  # 模型由 tools/extract_spin_model.py 的 build_merged_model 生成（沿轴向复制 N 份并压缩 1/N），
+  # 实体侧用轴向放大 N 倍的 Transformation 还原。只作 ItemDisplay 展示物品，不放置、不进背包。
+  # 白名单与 SpinMergePlanner.MERGE_AXIAL_THICKNESS / extract_spin_model.MERGE_MODELS 一致。
+  create:large_water_wheel_spin_layer_x2:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/large_water_wheel_spin_x2
+
+  create:large_water_wheel_spin_layer_x4:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/large_water_wheel_spin_x4
+
+  create:large_water_wheel_spin_layer_x8:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/large_water_wheel_spin_x8
+
+  create:water_wheel_spin_layer_x2:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/water_wheel_spin_x2
+
+  create:water_wheel_spin_layer_x4:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/water_wheel_spin_x4
+
+  create:water_wheel_spin_layer_x8:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/water_wheel_spin_x8
+
+  create:shaft_spin_layer_x2:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/shaft_spin_x2
+
+  create:shaft_spin_layer_x4:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/shaft_spin_x4
+
+  create:shaft_spin_layer_x8:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/shaft_spin_x8
+
+  # ---------------------------------------------------------------- 第 4 批：轴承「旋转层 + 静态层」
+  # 轴承 bbmodel 的转动轴（`_spin`）→ `<id>_spin_layer`；`_root` 直属的静态顶板 `Top`
+  # → `<id>_static_layer`（只 spawn 一次、不更新）。机身仍由 `<id>_casing` 提供。
+  # 均由 tools/extract_spin_model.py（STATIC_LAYER_MODELS）生成，只作 ItemDisplay 展示物品。
+  create:mechanical_bearing_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_bearing_spin
+
+  create:mechanical_bearing_static_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_bearing_static
+
+  create:clockwork_bearing_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/clockwork_bearing_spin
+
+  create:clockwork_bearing_static_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/clockwork_bearing_static
+
+  create:windmill_bearing_spin_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/windmill_bearing_spin
+
+  create:windmill_bearing_static_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/windmill_bearing_static
+
+  # ---------------------------------------------------------------- 运动层物品（8 件非纯自转件）
+  # 与旋转层（*_spin_layer）平行：只作为 ItemDisplay 展示物品，不放置、不进背包。
+  # 几何由 tools/extract_motion_models.py 生成（平移层 → <id>_motion_<part>；仪表指针 → <id>_motion_needle）。
+  # 插件侧由 MotionLayerTicker 按 CE id 取 `<id>_motion_layer` 生成对应运动层实体，机身仍由 `<id>_casing` 提供。
+  # 覆盖：gearbox(4 半轴) / 活塞(平移) / 滑轮(平移) / 仪表(指针旋转)。
+  create:gearbox_motion_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/gearbox_motion_shaft
+
+  create:mechanical_piston_motion_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_piston_motion_rod
+
+  create:sticky_mechanical_piston_motion_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/sticky_mechanical_piston_motion_rod
+
+  create:rope_pulley_motion_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/rope_pulley_motion_rope
+
+  create:hose_pulley_motion_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/hose_pulley_motion_hose
+
+  create:elevator_pulley_motion_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/elevator_pulley_motion_belt
+
+  create:speedometer_motion_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/speedometer_motion_needle
+
+  create:stressometer_motion_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/stressometer_motion_needle
+
+
+  # ---------------------------------------------------------------- 机械臂部件层
+  #
+  # 机械臂要按原版 ArmRenderer 做关节动画（底座转 / 下臂转 / 上臂转 / 末端转 / 底座齿轮自转），
+  # 客户端只能对整个实体做变换，拆不开一个模型里的骨骼，所以一个部件一个 ItemDisplay。
+  # 模型由 tools/gen_arm_parts.py 从原版 5 个 partial 转出（base/lower_body/upper_body/claw_base
+  # 从「方块中心为原点」+8 换到 0..16；cog 本来就在方块空间，原样照抄）。
+  # 插件侧由 ArmAnimator 生成与驱动。
+  create:mechanical_arm_base_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_arm/base_part
+
+  create:mechanical_arm_lower_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_arm/lower_body_part
+
+  create:mechanical_arm_upper_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_arm/upper_body_part
+
+  create:mechanical_arm_claw_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_arm/claw_base_part
+
+  create:mechanical_arm_cog_layer:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_arm/cog_part
+
+  # 底座铜板：原版方块模型 `block.json` 里**唯一**一个元素（16×6×16 的 `Base`）。
+  # 上面五个 partial 都不含它，所以家具 `create:mechanical_arm` 的 item_display 元素
+  # 改用本 id 承载底座板（见 furniture/generated.yml），五个关节仍由 ArmAnimator 画。
+  # 模型本来就是原版方块模型、已在 0..16 方块空间，直接引用，不走 gen_arm_parts.py 的 +8 换算。
+  create:mechanical_arm_plate:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_arm/block
+
+  # ---------------------------------------------------------------- 机械臂取放点边框
+  #
+  # 取放点可视化：**一个 0..16 的满立方体**模型，外 1px 描边；淡蓝 = 输入点、淡黄 = 输出点
+  # （色值取原版 Create 模式色：TAKE #7FCDE0 / DEPOSIT #DDD9A6，即 MuCreateTheme.TAKE/DEPOSIT）。
+  # 由 ArmPointFeature 以「逐玩家私有」方式生成 ItemDisplay 显示，只对当前玩家可见。
+  #
+  # 为什么是「满立方体 + 64×64 外圈 1px」而不是薄片/细棒：
+  #   展示侧固定 `display_transform: NONE`，按目标真实模型 bounds 设
+  #   `Transformation.scale = AABB 尺寸` 把 16px 立方体拉成实际大小。
+  #   只有「满立方体 + 整张图铺满六面」才能保证缩放后边框等宽、四角不破；
+  #   薄片会在竖直方向被压没，12 根细棒会被缩放加粗并露缝。
+  #   六面全部显式给出（含 up/down），避免缺面导致 culling 把边框吃掉。
+  #
+  # 贴图由 `tools/gen_armmode_menu.py` 的 bake_point_frame() 烘出（64×64 RGBA、外圈 1px=252px、
+  # 其余 alpha=0），并同时写 ArcMenu 图像目录与 CE textures/block 两处；
+  # 只想重烘这两张图时用 `python tools/gen_armmode_menu.py --point-frames-only`，
+  # 不会顺带重写 armmode.yml 菜单/动画。
+  create:armmode_point_input:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/armmode/point_input
+
+  create:armmode_point_output:
+    material: paper
+    model:
+      type: minecraft:model
+      path: create:block/armmode/point_output

@@ -1,0 +1,12 @@
+{
+	"model": {
+		"type": "minecraft:model",
+		"model": "create:block/mucreate_shaderspin_probe",
+		"tints": [
+			{
+				"type": "minecraft:constant",
+				"value": -65281
+			}
+		]
+	}
+}

@@ -1,0 +1,897 @@
+# 自动生成：tools/gen_ce_config.py（勿手工编辑，改生成器后重跑）
+#
+# 判据：is_full_cube → block_item（挂真实方块）；否则 furniture_item（展示实体，不占原版状态）。
+# model.path 复用方块模型，**不写 generation**（写了会覆盖美术产出）。
+
+items:
+  create:adjustable_chain_gearshift:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.adjustable_chain_gearshift></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/encased_chain_drive/item
+    behavior:
+      type: block_item
+      block: create:adjustable_chain_gearshift
+
+  create:adjustable_chain_gearshift_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.adjustable_chain_gearshift></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/adjustable_chain_gearshift_single
+
+  create:andesite_encased_cogwheel:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.andesite_encased_cogwheel></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/encased_cogwheel/item
+    behavior:
+      type: block_item
+      block: create:andesite_encased_cogwheel
+
+  create:andesite_encased_cogwheel_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.andesite_encased_cogwheel></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/andesite_encased_cogwheel
+
+  create:andesite_encased_large_cogwheel:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.andesite_encased_large_cogwheel></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/encased_large_cogwheel/item
+    behavior:
+      type: block_item
+      block: create:andesite_encased_large_cogwheel
+
+  create:andesite_encased_large_cogwheel_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.andesite_encased_large_cogwheel></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/andesite_encased_large_cogwheel
+
+  create:andesite_encased_shaft:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.andesite_encased_shaft></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/encased_shaft/item_andesite
+    behavior:
+      type: block_item
+      block: create:andesite_encased_shaft
+
+  create:andesite_encased_shaft_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.andesite_encased_shaft></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/encased_shaft/block_andesite
+
+  create:brass_encased_cogwheel:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.brass_encased_cogwheel></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/encased_cogwheel/item
+    behavior:
+      type: block_item
+      block: create:brass_encased_cogwheel
+
+  create:brass_encased_cogwheel_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.brass_encased_cogwheel></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/brass_encased_cogwheel
+
+  create:brass_encased_large_cogwheel:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.brass_encased_large_cogwheel></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/encased_large_cogwheel/item
+    behavior:
+      type: block_item
+      block: create:brass_encased_large_cogwheel
+
+  create:brass_encased_large_cogwheel_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.brass_encased_large_cogwheel></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/brass_encased_large_cogwheel
+
+  create:brass_encased_shaft:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.brass_encased_shaft></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/encased_shaft/item_brass
+    behavior:
+      type: block_item
+      block: create:brass_encased_shaft
+
+  create:brass_encased_shaft_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.brass_encased_shaft></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/encased_shaft/block_brass
+
+  create:clockwork_bearing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.clockwork_bearing></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/bearing/item_clockwork_bearing
+    behavior:
+      type: block_item
+      block: create:clockwork_bearing
+
+  create:clockwork_bearing_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.clockwork_bearing></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/clockwork_bearing
+
+  create:clutch:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.clutch></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/clutch/item
+    behavior:
+      type: block_item
+      block: create:clutch
+
+  create:clutch_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.clutch></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/clutch/block
+
+  create:creative_motor:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.creative_motor></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/creative_motor/item
+    behavior:
+      type: block_item
+      block: create:creative_motor
+
+  create:creative_motor_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.creative_motor></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/creative_motor/block
+
+  create:crushing_wheel:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.crushing_wheel></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/crushing_wheel/icon
+    behavior:
+      type: block_item
+      block: create:crushing_wheel
+
+  create:deployer:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.deployer></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/deployer/item
+    behavior:
+      type: block_item
+      block: create:deployer
+
+  create:deployer_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.deployer></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/deployer/horizontal
+
+  create:elevator_pulley:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.elevator_pulley></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/elevator_pulley/item
+    behavior:
+      type: block_item
+      block: create:elevator_pulley
+
+  create:elevator_pulley_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.elevator_pulley></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/elevator_pulley/block
+
+  create:encased_chain_drive:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.encased_chain_drive></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/encased_chain_drive/item
+    behavior:
+      type: block_item
+      block: create:encased_chain_drive
+
+  create:encased_chain_drive_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.encased_chain_drive></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/encased_chain_drive/single
+
+  create:encased_fan:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.encased_fan></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/encased_fan/item
+    behavior:
+      type: block_item
+      block: create:encased_fan
+
+  create:encased_fan_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.encased_fan></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/encased_fan/block
+
+  create:flywheel:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.flywheel></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/flywheel/icon
+    behavior:
+      type: block_item
+      block: create:flywheel
+
+  create:gantry_shaft:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.gantry_shaft></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/gantry_shaft/block_single
+    behavior:
+      type: block_item
+      block: create:gantry_shaft
+
+  create:gearshift:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.gearshift></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/gearshift/item
+    behavior:
+      type: block_item
+      block: create:gearshift
+
+  create:gearshift_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.gearshift></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/gearshift/block
+
+  create:hose_pulley:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.hose_pulley></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/hose_pulley/item
+    behavior:
+      type: block_item
+      block: create:hose_pulley
+
+  create:hose_pulley_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.hose_pulley></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/hose_pulley/block
+
+  create:large_water_wheel:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.large_water_wheel></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/large_water_wheel/icon
+    behavior:
+      type: block_item
+      block: create:large_water_wheel
+
+  create:mechanical_bearing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.mechanical_bearing></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/bearing/item_mechanical_bearing
+    behavior:
+      type: block_item
+      block: create:mechanical_bearing
+
+  create:mechanical_bearing_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.mechanical_bearing></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_bearing
+
+  create:mechanical_crafter:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.mechanical_crafter></#c9c9c9>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_crafter/item
+    behavior:
+      type: block_item
+      block: create:mechanical_crafter
+
+  create:mechanical_crafter_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.mechanical_crafter></#c9c9c9>'
+      lore:
+        - '<gray>其他</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_crafter/block
+
+  create:mechanical_drill:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.mechanical_drill></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_drill/item
+    behavior:
+      type: block_item
+      block: create:mechanical_drill
+
+  create:mechanical_drill_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.mechanical_drill></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_drill/block
+
+  create:mechanical_mixer:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.mechanical_mixer></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_mixer/item
+    behavior:
+      type: block_item
+      block: create:mechanical_mixer
+
+  create:mechanical_mixer_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.mechanical_mixer></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_mixer/block
+
+  create:mechanical_piston:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.mechanical_piston></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_piston/normal/item
+    behavior:
+      type: block_item
+      block: create:mechanical_piston
+
+  create:mechanical_piston_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.mechanical_piston></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_piston/normal/block
+
+  create:mechanical_press:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.mechanical_press></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_press/item
+    behavior:
+      type: block_item
+      block: create:mechanical_press
+
+  create:mechanical_press_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.mechanical_press></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_press/block
+
+  create:mechanical_pump:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.mechanical_pump></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_pump/item
+    behavior:
+      type: block_item
+      block: create:mechanical_pump
+
+  create:mechanical_pump_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.mechanical_pump></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_pump/block
+
+  create:mechanical_saw:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.mechanical_saw></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_saw/item
+    behavior:
+      type: block_item
+      block: create:mechanical_saw
+
+  create:metal_girder_encased_shaft:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.metal_girder_encased_shaft></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      # 方块模型无 gui display，按默认变换在 GUI 里只剩侧面细杆；
+      # 改用 item/metal_girder_encased_shaft（parent 为同一方块模型 + 标准方块 gui/手持 display，
+      # 无 none 变换，故摆放态与原方块模型一致）。插件外壳展示也按 model.path 取它，必须保持单一 path。
+      type: minecraft:model
+      path: create:item/metal_girder_encased_shaft
+    behavior:
+      type: block_item
+      block: create:metal_girder_encased_shaft
+
+  create:millstone:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.millstone></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/millstone/item
+    behavior:
+      type: block_item
+      block: create:millstone
+
+  create:millstone_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.millstone></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/millstone/block
+
+  create:ochrum_pillar:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.ochrum_pillar></#e8b464>'
+      lore:
+        - '<gray>装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/ochrum_pillar
+    behavior:
+      type: furniture_item
+      furniture: create:ochrum_pillar
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+
+  create:rope_pulley:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.rope_pulley></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/rope_pulley/item
+    behavior:
+      type: block_item
+      block: create:rope_pulley
+
+  create:rope_pulley_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.rope_pulley></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/rope_pulley/block
+
+  create:rotation_speed_controller:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.rotation_speed_controller></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/rotation_speed_controller/item
+    behavior:
+      type: block_item
+      block: create:rotation_speed_controller
+
+  create:rotation_speed_controller_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.rotation_speed_controller></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/rotation_speed_controller/block
+
+  create:sequenced_gearshift:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.sequenced_gearshift></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/sequenced_gearshift/item
+    behavior:
+      type: block_item
+      block: create:sequenced_gearshift
+
+  create:sequenced_gearshift_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.sequenced_gearshift></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/sequenced_gearshift/idle
+
+  create:speedometer:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.speedometer></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/gauge/speedometer/item
+    behavior:
+      type: block_item
+      block: create:speedometer
+
+  create:speedometer_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.speedometer></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/gauge/base
+
+  create:sticky_mechanical_piston:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.sticky_mechanical_piston></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_piston/sticky/item
+    behavior:
+      type: block_item
+      block: create:sticky_mechanical_piston
+
+  create:sticky_mechanical_piston_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.sticky_mechanical_piston></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_piston/sticky/block
+
+  create:stressometer:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.stressometer></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/gauge/stressometer/item
+    behavior:
+      type: block_item
+      block: create:stressometer
+
+  create:stressometer_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.stressometer></#c9c9c9>'
+      lore:
+        - '<gray>加工与动力</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/gauge/base
+
+  create:turntable:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.turntable></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/turntable
+    behavior:
+      type: block_item
+      block: create:turntable
+
+  create:water_wheel:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.water_wheel></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/water_wheel/icon
+    behavior:
+      type: block_item
+      block: create:water_wheel
+
+  create:weighted_ejector:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.weighted_ejector></#c9c9c9>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/weighted_ejector/item
+    behavior:
+      type: block_item
+      block: create:weighted_ejector
+
+  create:weighted_ejector_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.weighted_ejector></#c9c9c9>'
+      lore:
+        - '<gray>其他</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/weighted_ejector/block
+
+  create:windmill_bearing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.windmill_bearing></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/bearing/item_windmill_bearing
+    behavior:
+      type: block_item
+      block: create:windmill_bearing
+
+  create:windmill_bearing_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.windmill_bearing></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/windmill_bearing

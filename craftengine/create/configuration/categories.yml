@@ -1,0 +1,500 @@
+# Create 物品分类树（第 18 轮 P3 重构）
+#
+# 结构（三层）：根 → 已接入 / 未接入 → 传动 / 物流 / 加工 / 建材·家具
+#   根分类必须可见（hidden: false），否则 /ce 主页显示「没有分类」；
+#   其余一律 hidden: true，靠 #子分类 引用在上级列表里展开。
+#   priority 越小越靠前，同值按 id 排序。
+#
+# 「已接入」的判定口径（本轮硬要求）：
+#   **必须有实际可达的业务链**，即插件里有代码真的会读这个 id 并做出行为
+#   （放置/破坏接管、每 tick 求解、物品流转、加工产出、显示刷新之一）。
+#   反例（不算已接入）：id 只出现在 gear/GearType.kt 的枚举里、或者只被
+#   DecorativeBehavior / SeatBehavior / StorageBehavior 这类**空行为**认领 ——
+#   这些行为的位置本身就是「占位、未实现」，见各文件 KDoc。
+#
+# 本轮实际用到的证据锚点（改动分类时请对照复核，不要凭印象）：
+#   传动：gear/GearType.kt 的枚举常量 + ALIASES 表 + GEARBOX_ITEM_IDS；
+#         gear/GearKinematics.ratio 的分支覆盖 range；hand_crank 的 crank() 链路。
+#   物流：machine/logistics/LogisticsListener.kt（BELT_CONNECTOR / BELT_FURNITURE /
+#         MECHANICAL_ARM / "depot" / "chute" 分支）、LogisticsModule、ArmPointFeature。
+#   加工：machine/processing/ProcessingDriver.kt 的 HANDLED 集合
+#         （CRUSHING_WHEEL / MILLSTONE / MECHANICAL_PRESS / MECHANICAL_MIXER）
+#         + machine/basin/BasinMachines.kt（BASIN_ID / BURNER_ID）
+#         + machine/world/WorldDeployerBehavior.kt（deployer）。
+#   建材·家具：把 create:andesite_casing 这类**完整方块**与真正的家具（椅子/桌面/工具箱/
+#         邮箱）归到「未接入·建材·家具」——它们没有功能行为，但按本轮口径**保留**，
+#         不当作装饰删除；完整方块有碰撞能盖房子，家具能坐/能看。
+#
+# 内部渲染件（*_spin_layer / *_motion_layer / *_static_layer / *_casing 渲染物品 /
+# belt_segment_* / belt_cell / armmode_point_* / blaze_display_* 等）不进任何分类 =
+# 保持隐藏，但**不删除**（它们被显示链路按 id 取用）。见本文件末尾的说明。
+
+categories:
+  create:root:
+    name: '<!i><#e8b464>机械动力</#e8b464>'
+    lore:
+      - '<gray>已接入 / 未接入 两组</gray>'
+    icon: create:cogwheel
+    priority: 0
+    hidden: false
+    source:
+      type: list
+      list:
+        - '#create:connected'
+        - '#create:not_connected'
+        - '#create:equipment'
+
+  # ================================================================ 已接入
+  create:connected:
+    name: '<!i><green>▲ 已接入</green>'
+    lore:
+      - '<gray>有可用业务链：能放、能动、能产出</gray>'
+    icon: create:gearbox
+    priority: 10
+    hidden: true
+    source:
+      type: list
+      list:
+        - '#create:connected_kinetic'
+        - '#create:connected_logistics'
+        - '#create:connected_processing'
+        - '#create:connected_sails'
+
+  create:connected_kinetic:
+    name: '<!i><#e8b464>传动</#e8b464>'
+    lore:
+      - '<gray>放置即入网、逐 tick 求解、有旋转显示</gray>'
+    icon: create:large_cogwheel
+    priority: 11
+    hidden: true
+    source:
+      type: list
+      list:
+        - create:cogwheel
+        - create:large_cogwheel
+        - create:shaft
+        - create:gearbox
+        - create:vertical_gearbox
+        - create:hand_crank
+        - create:andesite_encased_cogwheel
+        - create:andesite_encased_large_cogwheel
+        - create:andesite_encased_shaft
+        - create:brass_encased_cogwheel
+        - create:brass_encased_large_cogwheel
+        - create:brass_encased_shaft
+        - create:metal_girder_encased_shaft
+        - create:encased_chain_drive
+        - create:adjustable_chain_gearshift
+        - create:clutch
+        - create:gearshift
+        - create:creative_motor
+        - create:water_wheel
+        - create:large_water_wheel
+        - create:windmill_bearing
+        - create:flywheel
+
+  create:connected_logistics:
+    name: '<!i><#9ad0ff>物流</#9ad0ff>'
+    lore:
+      - '<gray>传送带生成、取放、机械臂搬运</gray>'
+    icon: create:belt_connector
+    priority: 12
+    hidden: true
+    source:
+      type: list
+      list:
+        - create:belt_connector
+        - create:depot
+        - create:chute
+        - create:mechanical_arm
+        - create:armmode_point_input
+        - create:armmode_point_output
+
+  create:connected_processing:
+    name: '<!i><#ffb454>加工</#ffb454>'
+    lore:
+      - '<gray>石磨 / 压机 / 搅拌 / 粉碎轮 / 盆与燃烧室</gray>'
+    icon: create:millstone
+    priority: 13
+    hidden: true
+    source:
+      type: list
+      list:
+        - create:millstone
+        - create:mechanical_press
+        - create:mechanical_mixer
+        - create:crushing_wheel
+        - create:basin
+        - create:blaze_burner
+        - create:deployer
+
+  # 风帆族：16 色帆 + 帆框，全部是 blocks/carriers.yml 的六态透明载体方块（真实薄板碰撞）。
+  # 归属「已接入」的理由：它们由风车链路真实消费 —— WindmillStructure 的 isSail()
+  # 按 `create:<color>_sail` / `create:sail_frame` 判定结构成员并统计帆数，
+  # 帆数经 WindmillSpeed 换算成 windmill_bearing 的转速（clamp(sails/8,1,16) RPM）。
+  # sail_frame 与 16 色帆**身份独立**（各自 id / 物品 / 配方），但载体形态完全一致。
+  create:connected_sails:
+    name: '<!i><#9ad0ff>风帆</#i>'
+    lore:
+      - '<gray>帆框与 16 色帆：六态载体，驱动风车轴承</gray>'
+    icon: create:white_sail
+    priority: 14
+    hidden: true
+    source:
+      type: list
+      list:
+        - create:sail_frame
+        - create:white_sail
+        - create:orange_sail
+        - create:magenta_sail
+        - create:light_blue_sail
+        - create:yellow_sail
+        - create:lime_sail
+        - create:pink_sail
+        - create:gray_sail
+        - create:light_gray_sail
+        - create:cyan_sail
+        - create:purple_sail
+        - create:blue_sail
+        - create:brown_sail
+        - create:green_sail
+        - create:red_sail
+        - create:black_sail
+
+  # ================================================================ 未接入
+  create:not_connected:
+    name: '<!i><#c9c9c9>○ 未接入</#c9c9c9>'
+    lore:
+      - '<gray>保留但功能未实现，不冒充已实现</gray>'
+    icon: create:analog_lever
+    priority: 20
+    hidden: true
+    source:
+      type: list
+      list:
+        - '#create:not_connected_kinetic'
+        - '#create:not_connected_logistics'
+        - '#create:not_connected_processing'
+        - '#create:not_connected_building'
+
+  create:not_connected_kinetic:
+    name: '<!i><#e8b464>传动</#e8b464>'
+    lore:
+      - '<gray>能放能转，但本机自身功能未做（批次未到）</gray>'
+    icon: create:sequenced_gearshift
+    priority: 21
+    hidden: true
+    source:
+      type: list
+      list:
+        - create:sequenced_gearshift
+        - create:rotation_speed_controller
+        - create:speedometer
+        - create:stressometer
+        - create:gantry_shaft
+        - create:mechanical_pump
+        - create:mechanical_piston
+        - create:sticky_mechanical_piston
+        - create:rope_pulley
+        - create:hose_pulley
+        - create:elevator_pulley
+        - create:turntable
+        - create:mechanical_bearing
+        - create:clockwork_bearing
+        - create:mechanical_crafter
+        - create:weighted_ejector
+        - create:mechanical_roller
+        - create:mechanical_drill
+        - create:mechanical_saw
+        - create:encased_fan
+
+  create:not_connected_logistics:
+    name: '<!i><#9ad0ff>物流</#9ad0ff>'
+    lore:
+      - '<gray>漏斗 / 隧道 / 仓储与红石件，逻辑未接入</gray>'
+    icon: create:andesite_funnel
+    priority: 22
+    hidden: true
+    source:
+      type: list
+      list:
+        - create:andesite_funnel
+        - create:brass_funnel
+        - create:andesite_belt_funnel
+        - create:brass_belt_funnel
+        - create:andesite_tunnel
+        - create:brass_tunnel
+        - create:smart_chute
+        - create:item_vault
+        - create:packager
+        - create:repackager
+        - create:package_frogport
+        - create:stock_link
+        - create:stock_ticker
+        - create:stockpile_switch
+        - create:redstone_link
+        - create:redstone_requester
+        - create:redstone_contact
+        - create:content_observer
+        - create:analog_lever
+        - create:powered_latch
+        - create:powered_toggle_latch
+        - create:pulse_extender
+        - create:pulse_repeater
+        - create:pulse_timer
+        - create:display_link
+        - create:display_board
+        - create:factory_gauge
+        - create:clipboard
+        - create:placard
+        - create:contraption_controls
+        - create:controls
+        - create:schematicannon
+        - create:schematic_table
+
+  create:not_connected_processing:
+    name: '<!i><#ffb454>加工</#ffb454>'
+    lore:
+      - '<gray>流体与蒸汽一系，处理后端未接入</gray>'
+    icon: create:fluid_tank
+    priority: 23
+    hidden: true
+    source:
+      type: list
+      list:
+        - create:fluid_pipe
+        - create:glass_fluid_pipe
+        - create:smart_fluid_pipe
+        - create:encased_fluid_pipe
+        - create:fluid_tank
+        - create:creative_fluid_tank
+        - create:fluid_valve
+        - create:item_drain
+        - create:item_hatch
+        - create:spout
+        - create:steam_engine
+        - create:steam_whistle
+        - create:steam_whistle_extension
+        - create:honey
+        - create:chocolate
+
+  create:not_connected_building:
+    name: '<!i><#c9c9c9>建材 · 家具</#c9c9c9>'
+    lore:
+      - '<gray>完整方块与真家具：保留，但无功能行为</gray>'
+    icon: create:andesite_casing
+    priority: 24
+    hidden: true
+    source:
+      type: list
+      list:
+        - '#create:not_connected_building_material'
+        - '#create:not_connected_furniture'
+        - '#create:generated_decoration'
+        - '#create:generated_material_blocks'
+        - '#create:generated_materials'
+
+  create:not_connected_building_material:
+    name: '<!i><#c9c9c9>机壳与构件</#c9c9c9>'
+    lore:
+      - '<gray>机壳、伪装板、底盘、支架与钢梁</gray>'
+    icon: create:andesite_casing
+    priority: 25
+    hidden: true
+    source:
+      type: list
+      list:
+        - create:andesite_casing
+        - create:brass_casing
+        - create:copper_casing
+        - create:railway_casing
+        - create:refined_radiance_casing
+        - create:shadow_steel_casing
+        - create:copycat_base
+        - create:copycat_panel
+        - create:copycat_step
+        - create:copycat_bars
+        - create:linear_chassis
+        - create:radial_chassis
+        - create:secondary_linear_chassis
+        - create:metal_girder
+        - create:metal_bracket
+        - create:wooden_bracket
+        - create:sticker
+        - create:piston_extension_pole
+        - create:mechanical_piston_head
+        - create:rope
+        - create:pulley_magnet
+        - create:gantry_carriage
+        - create:nozzle
+        - create:andesite_ladder
+        - create:brass_ladder
+        - create:copper_ladder
+        - create:andesite_scaffolding
+        - create:brass_scaffolding
+        - create:copper_scaffolding
+
+  create:not_connected_furniture:
+    name: '<!i><#9ad0ff>家具陈设</#9ad0ff>'
+    lore:
+      - '<gray>座椅、桌面、工具箱、邮箱与钟表</gray>'
+    icon: create:cuckoo_clock
+    priority: 26
+    hidden: true
+    source:
+      type: list
+      list:
+        - '#create:seats'
+        - '#create:table_cloths'
+        - '#create:toolboxes'
+        - '#create:postboxes'
+        - '#create:clocks'
+        - create:desk_bell
+        - create:haunted_bell
+        - create:peculiar_bell
+        - create:rose_quartz_lamp
+
+  create:clocks:
+    name: '<!i><#9ad0ff>钟表</#9ad0ff>'
+    lore:
+      - '<gray>布谷鸟闹钟</gray>'
+    icon: create:cuckoo_clock
+    priority: 27
+    hidden: true
+    source:
+      type: list
+      list:
+        - create:cuckoo_clock
+        - create:mysterious_cuckoo_clock
+
+  create:seats:
+    name: '<!i><#9ad0ff>座椅</#9ad0ff>'
+    lore:
+      - '<gray>16 色座椅（坐姿逻辑未实现）</gray>'
+    icon: create:white_seat
+    priority: 28
+    hidden: true
+    source:
+      type: list
+      list:
+        - create:white_seat
+        - create:orange_seat
+        - create:magenta_seat
+        - create:light_blue_seat
+        - create:yellow_seat
+        - create:lime_seat
+        - create:pink_seat
+        - create:gray_seat
+        - create:light_gray_seat
+        - create:cyan_seat
+        - create:purple_seat
+        - create:blue_seat
+        - create:brown_seat
+        - create:green_seat
+        - create:red_seat
+        - create:black_seat
+
+  create:table_cloths:
+    name: '<!i><#9ad0ff>桌面</#9ad0ff>'
+    lore:
+      - '<gray>桌布 / 桌面</gray>'
+    icon: create:andesite_table_cloth
+    priority: 29
+    hidden: true
+    source:
+      type: list
+      list:
+        - create:andesite_table_cloth
+        - create:brass_table_cloth
+        - create:copper_table_cloth
+        - create:white_table_cloth
+        - create:orange_table_cloth
+        - create:magenta_table_cloth
+        - create:light_blue_table_cloth
+        - create:yellow_table_cloth
+        - create:lime_table_cloth
+        - create:pink_table_cloth
+        - create:gray_table_cloth
+        - create:light_gray_table_cloth
+        - create:cyan_table_cloth
+        - create:purple_table_cloth
+        - create:blue_table_cloth
+        - create:brown_table_cloth
+        - create:green_table_cloth
+        - create:red_table_cloth
+        - create:black_table_cloth
+
+  create:toolboxes:
+    name: '<!i><#9ad0ff>工具箱</#9ad0ff>'
+    lore:
+      - '<gray>16 色工具箱（存取未实现）</gray>'
+    icon: create:white_toolbox
+    priority: 30
+    hidden: true
+    source:
+      type: list
+      list:
+        - create:white_toolbox
+        - create:orange_toolbox
+        - create:magenta_toolbox
+        - create:light_blue_toolbox
+        - create:yellow_toolbox
+        - create:lime_toolbox
+        - create:pink_toolbox
+        - create:gray_toolbox
+        - create:light_gray_toolbox
+        - create:cyan_toolbox
+        - create:purple_toolbox
+        - create:blue_toolbox
+        - create:brown_toolbox
+        - create:green_toolbox
+        - create:red_toolbox
+        - create:black_toolbox
+
+  create:postboxes:
+    name: '<!i><#9ad0ff>邮箱</#9ad0ff>'
+    lore:
+      - '<gray>16 色邮箱（投递未实现）</gray>'
+    icon: create:white_postbox
+    priority: 31
+    hidden: true
+    source:
+      type: list
+      list:
+        - create:white_postbox
+        - create:orange_postbox
+        - create:magenta_postbox
+        - create:light_blue_postbox
+        - create:yellow_postbox
+        - create:lime_postbox
+        - create:pink_postbox
+        - create:gray_postbox
+        - create:light_gray_postbox
+        - create:cyan_postbox
+        - create:purple_postbox
+        - create:blue_postbox
+        - create:brown_postbox
+        - create:green_postbox
+        - create:red_postbox
+        - create:black_postbox
+
+  # 装备单独一组，goggles 有真实业务链（hover/GogglesGate 决定悬停面板可见性）。
+  create:equipment:
+    name: '<!i><#e8b464>装备</#e8b464>'
+    lore:
+      - '<gray>工程师护目镜（悬停面板的开关）</gray>'
+    icon: create:goggles
+    priority: 40
+    hidden: true
+    source:
+      type: list
+      list:
+        - create:goggles
+
+# ------------------------------------------------------------------ 待补充说明
+# 1) generated_decoration / generated_material_blocks 两个子分类定义在
+#    categories_generated.yml 里（该文件由 tools/gen_ce_config.py 生成，
+#    本轮已把它从「6 个技术分组」改为「装饰 / 建材方块」两组并挂到本文件）。
+# 2) 16 色风帆（create:<color>_sail）已从家具改为 **方块**（blocks/carriers.yml），
+#    它们属于风车结构的组成部分，因此归「已接入」由风车链路承接 —— 但风车是 A3/A4 的范围，
+#    本轮不把帆塞进任何分类条目，避免与 A4 的帆域分类口径打架；在 A4 交付后由集成代理补挂。

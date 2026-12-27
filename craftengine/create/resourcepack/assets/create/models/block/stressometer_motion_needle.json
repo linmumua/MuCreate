@@ -1,0 +1,86 @@
+{
+  "credit": "Made with Blockbench",
+  "parent": "block/block",
+  "textures": {
+    "0": "create:block/axis",
+    "1": "create:block/axis_top",
+    "2": "create:block/gauge"
+  },
+  "elements": [
+    {
+      "name": "GaugeDial",
+      "from": [
+        7.5,
+        8.0,
+        7.75
+      ],
+      "to": [
+        8.5,
+        13.0,
+        8.45
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13.5,
+            4.0,
+            16.0,
+            4.5
+          ],
+          "texture": "#2",
+          "rotation": 270.0
+        },
+        "south": {
+          "uv": [
+            13.5,
+            4.0,
+            16.0,
+            4.5
+          ],
+          "texture": "#2",
+          "rotation": 270.0
+        },
+        "east": {
+          "uv": [
+            13.5,
+            4.0,
+            16.0,
+            4.5
+          ],
+          "texture": "#2",
+          "rotation": 270.0
+        },
+        "west": {
+          "uv": [
+            13.5,
+            4.0,
+            16.0,
+            4.5
+          ],
+          "texture": "#2",
+          "rotation": 270.0
+        },
+        "up": {
+          "uv": [
+            15.5,
+            4.0,
+            16.0,
+            4.5
+          ],
+          "texture": "#2",
+          "rotation": 270.0
+        },
+        "down": {
+          "uv": [
+            13.5,
+            4.0,
+            14.0,
+            4.5
+          ],
+          "texture": "#2",
+          "rotation": 270.0
+        }
+      }
+    }
+  ]
+}

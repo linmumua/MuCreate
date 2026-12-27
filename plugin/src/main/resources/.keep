@@ -1,0 +1,6 @@
+# MuCreate 静态资源占位
+#
+# 为什么需要这个文件：TabooLib 的 Gradle 插件把 plugin.yml 生成挂在 processResources 链上，
+# 若 src/main/resources 为空，Gradle 会判定 processResources 为 NO-SOURCE 并整条跳过，
+# 结果 shadowJar 里的 plugin.yml 与 META-INF/taboolib/* 都不会生成（实测踩过）。
+# 保留本文件使该 task 有输入即可，不要删除。

@@ -1,0 +1,36 @@
+# Create 装备类物品（手写，非生成器产出）
+#
+# create:goggles（工程师护目镜）：原版 Create 中是头盔槽装备，戴在头上时以 3D 模型
+# （create:block/goggles，AllPartialModels.GOGGLES）渲染，而非盔甲贴图层。
+# 所有外观资源均逐字节取自 create-1.21.1-6.0.10.jar，未自行绘制/改动：
+#   * create:item/goggles   → 原版物品图标（models/item/goggles.json + textures/item/goggles.png）
+#   * create:block/goggles  → 原版戴在头上的 3D 护目镜模型（含 brass_casing + goggles_model 镜带贴图）
+#
+# 物品模型用 minecraft:select 按 display_context 选模型：
+#   * head（戴在头盔槽）→ create:block/goggles 的 3D 造型；
+#   * 其它上下文（gui / 手持 / 掉落 / 展示等）→ create:item/goggles 的原版 2D 图标。
+# 装备用「3D 头盔」写法（见 CE 官方 equipment 文档「3D Helmets」一节）：
+#   * material 取原版头盔类（golden_helmet），使物品天然可佩戴于头盔槽；
+#   * data.equippable 只写 slot: head、**不写 asset_id** —— 覆盖掉原版护甲的装备外观，
+#     让客户端改用物品自身的 3D 模型在 HEAD 上下文渲染，从而呈现 Create 护目镜外观。
+
+items:
+  create:goggles:
+    material: golden_helmet
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.goggles></#e8b464>'
+      lore:
+        - '<gray>工程师护目镜：戴在头盔槽后，看向带信息的机械部件会浮出状态面板</gray>'
+      equippable:
+        slot: head
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: head
+          model:
+            type: minecraft:model
+            path: create:block/goggles
+      fallback:
+        type: minecraft:model
+        path: create:item/goggles

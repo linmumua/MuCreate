@@ -1,0 +1,1646 @@
+# Create 工作台合成配方（由 tools/gen_recipes.py 从 create jar 生成，勿手改）
+# 只含 crafting_shaped / crafting_shapeless；加工配方由插件 ProcessingRecipes/BasinRecipes 负责。
+recipes:
+  create:waxed_oxidized_copper_tiles:
+    type: shapeless
+    ingredients:
+      - "create:oxidized_copper_tiles"
+      - "minecraft:honeycomb"
+    result: { id: create:waxed_oxidized_copper_tiles, count: 1 }
+  create:waxed_oxidized_copper_shingles:
+    type: shapeless
+    ingredients:
+      - "create:oxidized_copper_shingles"
+      - "minecraft:honeycomb"
+    result: { id: create:waxed_oxidized_copper_shingles, count: 1 }
+  create:waxed_weathered_copper_tiles:
+    type: shapeless
+    ingredients:
+      - "create:weathered_copper_tiles"
+      - "minecraft:honeycomb"
+    result: { id: create:waxed_weathered_copper_tiles, count: 1 }
+  create:waxed_exposed_copper_tiles:
+    type: shapeless
+    ingredients:
+      - "create:exposed_copper_tiles"
+      - "minecraft:honeycomb"
+    result: { id: create:waxed_exposed_copper_tiles, count: 1 }
+  create:waxed_exposed_copper_shingles:
+    type: shapeless
+    ingredients:
+      - "create:exposed_copper_shingles"
+      - "minecraft:honeycomb"
+    result: { id: create:waxed_exposed_copper_shingles, count: 1 }
+  create:waxed_weathered_copper_shingles:
+    type: shapeless
+    ingredients:
+      - "create:weathered_copper_shingles"
+      - "minecraft:honeycomb"
+    result: { id: create:waxed_weathered_copper_shingles, count: 1 }
+  create:waxed_copper_tiles:
+    type: shapeless
+    ingredients:
+      - "create:copper_tiles"
+      - "minecraft:honeycomb"
+    result: { id: create:waxed_copper_tiles, count: 1 }
+  create:waxed_copper_shingles:
+    type: shapeless
+    ingredients:
+      - "create:copper_shingles"
+      - "minecraft:honeycomb"
+    result: { id: create:waxed_copper_shingles, count: 1 }
+  create:copper_backtank:
+    type: shaped
+    pattern:
+      - "AGA"
+      - "PBP"
+      - " P "
+    ingredients:
+      "A": "create:andesite_alloy"
+      "B": "minecraft:copper_block"
+      "G": "create:shaft"
+      "P": "minecraft:copper_ingot"
+    result: { id: create:copper_backtank, count: 1 }
+  create:clipboard:
+    type: shapeless
+    ingredients:
+      - "create:clipboard"
+    result: { id: create:clipboard, count: 1 }
+  create:peculiar_bell:
+    type: shaped
+    pattern:
+      - "I"
+      - "P"
+    ingredients:
+      "I": "create:brass_block"
+      "P": "create:brass_sheet"
+    result: { id: create:peculiar_bell, count: 1 }
+  create:brown_toolbox:
+    type: shaped
+    pattern:
+      - " C "
+      - "SWS"
+      - " L "
+    ingredients:
+      "C": "create:cogwheel"
+      "L": "minecraft:leather"
+      "S": "minecraft:gold_ingot"
+      "W": "minecraft:chest"
+    result: { id: create:brown_toolbox, count: 1 }
+  create:brass_block:
+    type: shaped
+    pattern:
+      - "###"
+      - "###"
+      - "###"
+    ingredients:
+      "#": "create:brass_ingot"
+    result: { id: create:brass_block, count: 1 }
+  create:cardboard:
+    type: shapeless
+    ingredients:
+      - "create:cardboard_block"
+    result: { id: create:cardboard, count: 4 }
+  create:zinc_nugget:
+    type: shapeless
+    ingredients:
+      - "create:zinc_ingot"
+    result: { id: create:zinc_nugget, count: 9 }
+  create:brass_ingot:
+    type: shapeless
+    ingredients:
+      - "create:brass_block"
+    result: { id: create:brass_ingot, count: 9 }
+  create:experience_block:
+    type: shaped
+    pattern:
+      - "CCC"
+      - "CCC"
+      - "CCC"
+    ingredients:
+      "C": "create:experience_nugget"
+    result: { id: create:experience_block, count: 1 }
+  create:andesite_alloy:
+    type: shaped
+    pattern:
+      - "BA"
+      - "AB"
+    ingredients:
+      "A": "minecraft:andesite"
+      "B": "create:zinc_nugget"
+    result: { id: create:andesite_alloy, count: 1 }
+  create:copper_nugget:
+    type: shapeless
+    ingredients:
+      - "minecraft:copper_ingot"
+    result: { id: create:copper_nugget, count: 9 }
+  create:rose_quartz_tiles:
+    type: shapeless
+    ingredients:
+      - "create:small_rose_quartz_tiles"
+    result: { id: create:rose_quartz_tiles, count: 1 }
+  create:zinc_ingot:
+    type: shaped
+    pattern:
+      - "###"
+      - "###"
+      - "###"
+    ingredients:
+      "#": "create:zinc_nugget"
+    result: { id: create:zinc_ingot, count: 1 }
+  create:raw_zinc:
+    type: shapeless
+    ingredients:
+      - "create:raw_zinc_block"
+    result: { id: create:raw_zinc, count: 9 }
+  create:small_rose_quartz_tiles:
+    type: shapeless
+    ingredients:
+      - "create:rose_quartz_tiles"
+    result: { id: create:small_rose_quartz_tiles, count: 1 }
+  create:bound_cardboard_block:
+    type: shapeless
+    ingredients:
+      - "create:cardboard_block"
+      - "minecraft:string"
+    result: { id: create:bound_cardboard_block, count: 1 }
+  create:cardboard_block:
+    type: shaped
+    pattern:
+      - "CC"
+      - "CC"
+    ingredients:
+      "C": "create:cardboard"
+    result: { id: create:cardboard_block, count: 1 }
+  create:andesite_alloy_block:
+    type: shaped
+    pattern:
+      - "CCC"
+      - "CCC"
+      - "CCC"
+    ingredients:
+      "C": "create:andesite_alloy"
+    result: { id: create:andesite_alloy_block, count: 1 }
+  create:brass_nugget:
+    type: shapeless
+    ingredients:
+      - "create:brass_ingot"
+    result: { id: create:brass_nugget, count: 9 }
+  create:transmitter:
+    type: shaped
+    pattern:
+      - " N "
+      - "LLL"
+      - " R "
+    ingredients:
+      "L": "create:copper_sheet"
+      "N": "minecraft:lightning_rod"
+      "R": "minecraft:redstone"
+    result: { id: create:transmitter, count: 1 }
+  create:experience_nugget:
+    type: shapeless
+    ingredients:
+      - "create:experience_block"
+    result: { id: create:experience_nugget, count: 9 }
+  create:zinc_block:
+    type: shaped
+    pattern:
+      - "###"
+      - "###"
+      - "###"
+    ingredients:
+      "#": "create:zinc_ingot"
+    result: { id: create:zinc_block, count: 1 }
+  create:raw_zinc_block:
+    type: shaped
+    pattern:
+      - "CCC"
+      - "CCC"
+      - "CCC"
+    ingredients:
+      "C": "create:raw_zinc"
+    result: { id: create:raw_zinc_block, count: 1 }
+  create:electron_tube:
+    type: shaped
+    pattern:
+      - "L"
+      - "N"
+    ingredients:
+      "L": "create:polished_rose_quartz"
+      "N": "create:iron_sheet"
+    result: { id: create:electron_tube, count: 1 }
+  create:scorchia:
+    type: shaped
+    pattern:
+      - "###"
+      - "#D#"
+      - "###"
+    ingredients:
+      "#": "create:scoria"
+      "D": "minecraft:black_dye"
+    result: { id: create:scorchia, count: 8 }
+  create:brass_hand:
+    type: shaped
+    pattern:
+      - " A "
+      - "BBB"
+      - " B "
+    ingredients:
+      "A": "create:andesite_alloy"
+      "B": "create:brass_sheet"
+    result: { id: create:brass_hand, count: 1 }
+  create:rotation_speed_controller:
+    type: shaped
+    pattern:
+      - "B"
+      - "C"
+    ingredients:
+      "B": "create:precision_mechanism"
+      "C": "create:brass_casing"
+    result: { id: create:rotation_speed_controller, count: 1 }
+  create:white_sail:
+    type: shapeless
+    ingredients:
+      - "create:sail_frame"
+    result: { id: create:white_sail, count: 1 }
+  create:cogwheel:
+    type: shapeless
+    ingredients:
+      - "create:shaft"
+      - "#minecraft:planks"
+    result: { id: create:cogwheel, count: 1 }
+  create:black_seat:
+    type: shapeless
+    ingredients:
+      - "minecraft:black_wool"
+      - "#minecraft:wooden_slabs"
+    result: { id: create:black_seat, count: 1 }
+  create:steam_engine:
+    type: shaped
+    pattern:
+      - "P"
+      - "A"
+      - "C"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "C": "minecraft:copper_block"
+      "P": "minecraft:gold_ingot"
+    result: { id: create:steam_engine, count: 1 }
+  create:metal_girder:
+    type: shaped
+    pattern:
+      - "PPP"
+      - "CCC"
+    ingredients:
+      "C": "create:andesite_alloy"
+      "P": "create:iron_sheet"
+    result: { id: create:metal_girder, count: 8 }
+  create:framed_glass_door:
+    type: shapeless
+    ingredients:
+      - "#minecraft:wooden_doors"
+      - "create:framed_glass"
+    result: { id: create:framed_glass_door, count: 1 }
+  create:brown_seat:
+    type: shapeless
+    ingredients:
+      - "minecraft:brown_wool"
+      - "#minecraft:wooden_slabs"
+    result: { id: create:brown_seat, count: 1 }
+  create:pink_seat:
+    type: shapeless
+    ingredients:
+      - "minecraft:pink_wool"
+      - "#minecraft:wooden_slabs"
+    result: { id: create:pink_seat, count: 1 }
+  create:elevator_pulley:
+    type: shaped
+    pattern:
+      - "B"
+      - "C"
+      - "I"
+    ingredients:
+      "B": "create:brass_casing"
+      "C": "minecraft:dried_kelp_block"
+      "I": "create:iron_sheet"
+    result: { id: create:elevator_pulley, count: 1 }
+  create:clockwork_bearing:
+    type: shaped
+    pattern:
+      - "B"
+      - "C"
+      - "S"
+    ingredients:
+      "B": "#minecraft:wooden_slabs"
+      "C": "create:brass_casing"
+      "S": "create:electron_tube"
+    result: { id: create:clockwork_bearing, count: 1 }
+  create:controls:
+    type: shaped
+    pattern:
+      - "B"
+      - "C"
+      - "I"
+    ingredients:
+      "B": "minecraft:lever"
+      "C": "create:railway_casing"
+      "I": "create:precision_mechanism"
+    result: { id: create:controls, count: 1 }
+  create:framed_glass_trapdoor:
+    type: shapeless
+    ingredients:
+      - "#minecraft:wooden_trapdoors"
+      - "create:framed_glass"
+    result: { id: create:framed_glass_trapdoor, count: 1 }
+  create:mechanical_mixer:
+    type: shaped
+    pattern:
+      - "S"
+      - "C"
+      - "I"
+    ingredients:
+      "C": "create:andesite_casing"
+      "I": "create:whisk"
+      "S": "create:cogwheel"
+    result: { id: create:mechanical_mixer, count: 1 }
+  create:mechanical_crafter:
+    type: shaped
+    pattern:
+      - "B"
+      - "C"
+      - "R"
+    ingredients:
+      "B": "create:electron_tube"
+      "C": "create:brass_casing"
+      "R": "minecraft:crafting_table"
+    result: { id: create:mechanical_crafter, count: 3 }
+  create:mechanical_harvester:
+    type: shaped
+    pattern:
+      - "AIA"
+      - "AIA"
+      - " C "
+    ingredients:
+      "A": "create:andesite_alloy"
+      "C": "create:andesite_casing"
+      "I": "create:iron_sheet"
+    result: { id: create:mechanical_harvester, count: 1 }
+  create:purple_seat:
+    type: shapeless
+    ingredients:
+      - "minecraft:purple_wool"
+      - "#minecraft:wooden_slabs"
+    result: { id: create:purple_seat, count: 1 }
+  create:mechanical_saw:
+    type: shaped
+    pattern:
+      - " A "
+      - "AIA"
+      - " C "
+    ingredients:
+      "A": "create:iron_sheet"
+      "C": "create:andesite_casing"
+      "I": "minecraft:iron_ingot"
+    result: { id: create:mechanical_saw, count: 1 }
+  create:brass_door:
+    type: shapeless
+    ingredients:
+      - "#minecraft:wooden_doors"
+      - "create:brass_casing"
+    result: { id: create:brass_door, count: 1 }
+  create:green_seat:
+    type: shapeless
+    ingredients:
+      - "minecraft:green_wool"
+      - "#minecraft:wooden_slabs"
+    result: { id: create:green_seat, count: 1 }
+  create:smart_chute:
+    type: shaped
+    pattern:
+      - "I"
+      - "S"
+      - "P"
+    ingredients:
+      "I": "create:brass_sheet"
+      "P": "create:electron_tube"
+      "S": "create:chute"
+    result: { id: create:smart_chute, count: 1 }
+  create:chute:
+    type: shaped
+    pattern:
+      - "A"
+      - "I"
+      - "A"
+    ingredients:
+      "A": "create:iron_sheet"
+      "I": "minecraft:iron_ingot"
+    result: { id: create:chute, count: 4 }
+  create:fluid_valve:
+    type: shapeless
+    ingredients:
+      - "create:iron_sheet"
+      - "create:fluid_pipe"
+    result: { id: create:fluid_valve, count: 1 }
+  create:item_vault:
+    type: shaped
+    pattern:
+      - "B"
+      - "C"
+      - "B"
+    ingredients:
+      "B": "create:iron_sheet"
+      "C": "minecraft:barrel"
+    result: { id: create:item_vault, count: 1 }
+  create:sticker:
+    type: shaped
+    pattern:
+      - "ISI"
+      - "CRC"
+    ingredients:
+      "C": "minecraft:cobblestone"
+      "I": "create:andesite_alloy"
+      "R": "minecraft:redstone"
+      "S": "minecraft:slime_ball"
+    result: { id: create:sticker, count: 1 }
+  create:gearbox:
+    type: shaped
+    pattern:
+      - " C "
+      - "CBC"
+      - " C "
+    ingredients:
+      "B": "create:andesite_casing"
+      "C": "create:cogwheel"
+    result: { id: create:gearbox, count: 1 }
+  # 竖十字齿轮箱：直接配方 + 与十字齿轮箱的双向 1:1 转换。
+  # 三条都逐字对齐 create-1.21.1-6.0.10.jar 的 data/create/recipe/crafting/kinetics/*.json：
+  #   vertical_gearbox.json                → C C / " B " / C C（shaped）
+  #   vertical_gearbox_from_conversion.json → gearbox 一个（shapeless）
+  #   gearbox_from_conversion.json          → vertical_gearbox 一个（shapeless）
+  # 配方 id 用原版路径名，避免与 vertical_gearbox 物品 id 撞名。
+  create:vertical_gearbox:
+    type: shaped
+    pattern:
+      - "C C"
+      - " B "
+      - "C C"
+    ingredients:
+      "B": "create:andesite_casing"
+      "C": "create:cogwheel"
+    result: { id: create:vertical_gearbox, count: 1 }
+  create:vertical_gearbox_from_conversion:
+    type: shapeless
+    ingredients:
+      - "create:gearbox"
+    result: { id: create:vertical_gearbox, count: 1 }
+  create:gearbox_from_conversion:
+    type: shapeless
+    ingredients:
+      - "create:vertical_gearbox"
+    result: { id: create:gearbox, count: 1 }
+  create:encased_chain_drive:
+    type: shapeless
+    ingredients:
+      - "create:andesite_casing"
+      - "minecraft:iron_nugget"
+      - "minecraft:iron_nugget"
+      - "minecraft:iron_nugget"
+    result: { id: create:encased_chain_drive, count: 1 }
+  create:gearshift:
+    type: shapeless
+    ingredients:
+      - "create:andesite_casing"
+      - "create:cogwheel"
+      - "minecraft:redstone"
+    result: { id: create:gearshift, count: 1 }
+  create:water_wheel:
+    type: shaped
+    pattern:
+      - "SSS"
+      - "SCS"
+      - "SSS"
+    ingredients:
+      "C": "create:shaft"
+      "S": "#minecraft:planks"
+    result: { id: create:water_wheel, count: 1 }
+  create:andesite_door:
+    type: shapeless
+    ingredients:
+      - "#minecraft:wooden_doors"
+      - "create:andesite_casing"
+    result: { id: create:andesite_door, count: 1 }
+  create:piston_extension_pole:
+    type: shaped
+    pattern:
+      - "P"
+      - "A"
+      - "P"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "P": "#minecraft:planks"
+    result: { id: create:piston_extension_pole, count: 8 }
+  create:large_cogwheel:
+    type: shapeless
+    ingredients:
+      - "create:shaft"
+      - "#minecraft:planks"
+      - "#minecraft:planks"
+    result: { id: create:large_cogwheel, count: 1 }
+  create:speedometer:
+    type: shaped
+    pattern:
+      - "C"
+      - "A"
+    ingredients:
+      "A": "create:andesite_casing"
+      "C": "minecraft:compass"
+    result: { id: create:speedometer, count: 1 }
+  create:turntable:
+    type: shaped
+    pattern:
+      - "P"
+      - "S"
+    ingredients:
+      "P": "#minecraft:wooden_slabs"
+      "S": "create:shaft"
+    result: { id: create:turntable, count: 1 }
+  create:hand_crank:
+    type: shaped
+    pattern:
+      - "CCC"
+      - "  A"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "C": "#minecraft:planks"
+    result: { id: create:hand_crank, count: 1 }
+  create:depot:
+    type: shapeless
+    ingredients:
+      - "create:andesite_alloy"
+      - "create:andesite_casing"
+    result: { id: create:depot, count: 1 }
+  create:windmill_bearing:
+    type: shaped
+    pattern:
+      - "B"
+      - "C"
+      - "I"
+    ingredients:
+      "B": "#minecraft:wooden_slabs"
+      "C": "minecraft:stone"
+      "I": "create:shaft"
+    result: { id: create:windmill_bearing, count: 1 }
+  create:hose_pulley:
+    type: shaped
+    pattern:
+      - "B"
+      - "C"
+      - "I"
+    ingredients:
+      "B": "create:copper_casing"
+      "C": "minecraft:dried_kelp_block"
+      "I": "create:copper_sheet"
+    result: { id: create:hose_pulley, count: 1 }
+  create:contraption_controls:
+    type: shaped
+    pattern:
+      - "B"
+      - "C"
+      - "I"
+    ingredients:
+      "B": "#minecraft:buttons"
+      "C": "create:andesite_casing"
+      "I": "create:electron_tube"
+    result: { id: create:contraption_controls, count: 1 }
+  create:metal_bracket:
+    type: shaped
+    pattern:
+      - "SSS"
+      - "PCP"
+    ingredients:
+      "C": "create:andesite_alloy"
+      "P": "minecraft:iron_ingot"
+      "S": "minecraft:iron_nugget"
+    result: { id: create:metal_bracket, count: 4 }
+  create:fluid_tank:
+    type: shaped
+    pattern:
+      - "B"
+      - "C"
+      - "B"
+    ingredients:
+      "B": "create:copper_sheet"
+      "C": "minecraft:barrel"
+    result: { id: create:fluid_tank, count: 1 }
+  create:mechanical_bearing:
+    type: shaped
+    pattern:
+      - "B"
+      - "C"
+      - "I"
+    ingredients:
+      "B": "#minecraft:wooden_slabs"
+      "C": "create:andesite_casing"
+      "I": "create:shaft"
+    result: { id: create:mechanical_bearing, count: 1 }
+  create:belt_connector:
+    type: shaped
+    pattern:
+      - "DDD"
+      - "DDD"
+    ingredients:
+      "D": "minecraft:dried_kelp"
+    result: { id: create:belt_connector, count: 1 }
+  create:sticky_mechanical_piston:
+    type: shaped
+    pattern:
+      - "S"
+      - "P"
+    ingredients:
+      "P": "create:mechanical_piston"
+      "S": "minecraft:slime_ball"
+    result: { id: create:sticky_mechanical_piston, count: 1 }
+  create:mechanical_plough:
+    type: shaped
+    pattern:
+      - "III"
+      - "AAA"
+      - " C "
+    ingredients:
+      "A": "create:andesite_alloy"
+      "C": "create:andesite_casing"
+      "I": "create:iron_sheet"
+    result: { id: create:mechanical_plough, count: 1 }
+  create:deployer:
+    type: shaped
+    pattern:
+      - "B"
+      - "C"
+      - "I"
+    ingredients:
+      "B": "create:electron_tube"
+      "C": "create:andesite_casing"
+      "I": "create:brass_hand"
+    result: { id: create:deployer, count: 1 }
+  create:sequenced_gearshift:
+    type: shapeless
+    ingredients:
+      - "create:brass_casing"
+      - "create:cogwheel"
+      - "create:electron_tube"
+    result: { id: create:sequenced_gearshift, count: 1 }
+  create:smart_fluid_pipe:
+    type: shaped
+    pattern:
+      - "I"
+      - "S"
+      - "P"
+    ingredients:
+      "I": "create:brass_sheet"
+      "P": "create:electron_tube"
+      "S": "create:fluid_pipe"
+    result: { id: create:smart_fluid_pipe, count: 1 }
+  create:steam_whistle:
+    type: shaped
+    pattern:
+      - "P"
+      - "C"
+    ingredients:
+      "C": "minecraft:copper_ingot"
+      "P": "minecraft:gold_ingot"
+    result: { id: create:steam_whistle, count: 1 }
+  create:mechanical_roller:
+    type: shaped
+    pattern:
+      - "A"
+      - "C"
+      - "I"
+    ingredients:
+      "A": "create:electron_tube"
+      "C": "create:andesite_casing"
+      "I": "create:crushing_wheel"
+    result: { id: create:mechanical_roller, count: 1 }
+  create:mechanical_piston:
+    type: shaped
+    pattern:
+      - "B"
+      - "C"
+      - "I"
+    ingredients:
+      "B": "#minecraft:wooden_slabs"
+      "C": "create:andesite_casing"
+      "I": "create:piston_extension_pole"
+    result: { id: create:mechanical_piston, count: 1 }
+  create:wooden_bracket:
+    type: shaped
+    pattern:
+      - "SSS"
+      - "PCP"
+    ingredients:
+      "C": "create:andesite_alloy"
+      "P": "#minecraft:planks"
+      "S": "minecraft:stick"
+    result: { id: create:wooden_bracket, count: 4 }
+  create:analog_lever:
+    type: shaped
+    pattern:
+      - "P"
+      - "S"
+    ingredients:
+      "P": "minecraft:stick"
+      "S": "create:andesite_casing"
+    result: { id: create:analog_lever, count: 1 }
+  create:mysterious_cuckoo_clock:
+    type: shaped
+    pattern:
+      - " C "
+      - "CBC"
+      - " C "
+    ingredients:
+      "B": "create:cuckoo_clock"
+      "C": "minecraft:gunpowder"
+    result: { id: create:mysterious_cuckoo_clock, count: 1 }
+  create:shaft:
+    type: shaped
+    pattern:
+      - "A"
+      - "A"
+    ingredients:
+      "A": "create:andesite_alloy"
+    result: { id: create:shaft, count: 8 }
+  create:cuckoo_clock:
+    type: shaped
+    pattern:
+      - "S"
+      - "C"
+      - "A"
+    ingredients:
+      "A": "minecraft:clock"
+      "C": "create:andesite_casing"
+      "S": "#minecraft:planks"
+    result: { id: create:cuckoo_clock, count: 1 }
+  create:stressometer:
+    type: shapeless
+    ingredients:
+      - "create:speedometer"
+    result: { id: create:stressometer, count: 1 }
+  create:fluid_pipe:
+    type: shaped
+    pattern:
+      - "SCS"
+    ingredients:
+      "C": "minecraft:copper_ingot"
+      "S": "create:copper_sheet"
+    result: { id: create:fluid_pipe, count: 4 }
+  create:mechanical_press:
+    type: shaped
+    pattern:
+      - "S"
+      - "C"
+      - "I"
+    ingredients:
+      "C": "create:andesite_casing"
+      "I": "minecraft:iron_block"
+      "S": "create:shaft"
+    result: { id: create:mechanical_press, count: 1 }
+  create:clutch:
+    type: shapeless
+    ingredients:
+      - "create:andesite_casing"
+      - "create:shaft"
+      - "minecraft:redstone"
+    result: { id: create:clutch, count: 1 }
+  create:secondary_linear_chassis:
+    type: shapeless
+    ingredients:
+      - "create:linear_chassis"
+    result: { id: create:secondary_linear_chassis, count: 1 }
+  create:lime_seat:
+    type: shapeless
+    ingredients:
+      - "minecraft:lime_wool"
+      - "#minecraft:wooden_slabs"
+    result: { id: create:lime_seat, count: 1 }
+  create:mechanical_pump:
+    type: shapeless
+    ingredients:
+      - "create:cogwheel"
+      - "create:fluid_pipe"
+    result: { id: create:mechanical_pump, count: 1 }
+  create:cyan_seat:
+    type: shapeless
+    ingredients:
+      - "minecraft:cyan_wool"
+      - "#minecraft:wooden_slabs"
+    result: { id: create:cyan_seat, count: 1 }
+  create:light_gray_seat:
+    type: shapeless
+    ingredients:
+      - "minecraft:light_gray_wool"
+      - "#minecraft:wooden_slabs"
+    result: { id: create:light_gray_seat, count: 1 }
+  create:placard:
+    type: shapeless
+    ingredients:
+      - "minecraft:item_frame"
+      - "create:brass_sheet"
+    result: { id: create:placard, count: 1 }
+  create:linear_chassis:
+    type: shapeless
+    ingredients:
+      - "create:secondary_linear_chassis"
+    result: { id: create:linear_chassis, count: 1 }
+  create:basin:
+    type: shaped
+    pattern:
+      - "A A"
+      - "AAA"
+    ingredients:
+      "A": "create:andesite_alloy"
+    result: { id: create:basin, count: 1 }
+  create:gantry_shaft:
+    type: shaped
+    pattern:
+      - "A"
+      - "R"
+      - "A"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "R": "minecraft:redstone"
+    result: { id: create:gantry_shaft, count: 8 }
+  create:sail_frame:
+    type: shapeless
+    ingredients:
+      - "create:white_sail"
+    result: { id: create:sail_frame, count: 1 }
+  create:millstone:
+    type: shaped
+    pattern:
+      - "C"
+      - "S"
+      - "I"
+    ingredients:
+      "C": "create:cogwheel"
+      "I": "minecraft:stone"
+      "S": "create:andesite_casing"
+    result: { id: create:millstone, count: 1 }
+  create:mechanical_drill:
+    type: shaped
+    pattern:
+      - " A "
+      - "AIA"
+      - " C "
+    ingredients:
+      "A": "create:andesite_alloy"
+      "C": "create:andesite_casing"
+      "I": "minecraft:iron_ingot"
+    result: { id: create:mechanical_drill, count: 1 }
+  create:rope_pulley:
+    type: shaped
+    pattern:
+      - "B"
+      - "C"
+      - "I"
+    ingredients:
+      "B": "create:andesite_casing"
+      "C": "#minecraft:wool"
+      "I": "create:iron_sheet"
+    result: { id: create:rope_pulley, count: 1 }
+  create:spout:
+    type: shaped
+    pattern:
+      - "T"
+      - "P"
+    ingredients:
+      "P": "minecraft:dried_kelp"
+      "T": "create:copper_casing"
+    result: { id: create:spout, count: 1 }
+  create:rose_quartz_lamp:
+    type: shapeless
+    ingredients:
+      - "create:polished_rose_quartz"
+      - "minecraft:redstone"
+      - "create:zinc_ingot"
+    result: { id: create:rose_quartz_lamp, count: 1 }
+  create:orange_seat:
+    type: shapeless
+    ingredients:
+      - "minecraft:orange_wool"
+      - "#minecraft:wooden_slabs"
+    result: { id: create:orange_seat, count: 1 }
+  create:light_blue_seat:
+    type: shapeless
+    ingredients:
+      - "minecraft:light_blue_wool"
+      - "#minecraft:wooden_slabs"
+    result: { id: create:light_blue_seat, count: 1 }
+  create:display_board:
+    type: shaped
+    pattern:
+      - "PAP"
+    ingredients:
+      "A": "create:electron_tube"
+      "P": "create:andesite_alloy"
+    result: { id: create:display_board, count: 2 }
+  create:weighted_ejector:
+    type: shaped
+    pattern:
+      - "A"
+      - "D"
+      - "I"
+    ingredients:
+      "A": "minecraft:gold_ingot"
+      "D": "create:depot"
+      "I": "create:cogwheel"
+    result: { id: create:weighted_ejector, count: 1 }
+  create:propeller:
+    type: shaped
+    pattern:
+      - " S "
+      - "SCS"
+      - " S "
+    ingredients:
+      "C": "create:andesite_alloy"
+      "S": "create:iron_sheet"
+    result: { id: create:propeller, count: 1 }
+  create:gray_seat:
+    type: shapeless
+    ingredients:
+      - "minecraft:gray_wool"
+      - "#minecraft:wooden_slabs"
+    result: { id: create:gray_seat, count: 1 }
+  create:adjustable_chain_gearshift:
+    type: shapeless
+    ingredients:
+      - "create:encased_chain_drive"
+      - "create:electron_tube"
+    result: { id: create:adjustable_chain_gearshift, count: 1 }
+  create:encased_fan:
+    type: shaped
+    pattern:
+      - "S"
+      - "A"
+      - "P"
+    ingredients:
+      "A": "create:andesite_casing"
+      "P": "create:propeller"
+      "S": "create:shaft"
+    result: { id: create:encased_fan, count: 1 }
+  create:magenta_seat:
+    type: shapeless
+    ingredients:
+      - "minecraft:magenta_wool"
+      - "#minecraft:wooden_slabs"
+    result: { id: create:magenta_seat, count: 1 }
+  create:whisk:
+    type: shaped
+    pattern:
+      - " C "
+      - "SCS"
+      - "SSS"
+    ingredients:
+      "C": "create:andesite_alloy"
+      "S": "create:iron_sheet"
+    result: { id: create:whisk, count: 1 }
+  create:radial_chassis:
+    type: shaped
+    pattern:
+      - " L "
+      - "PLP"
+      - " L "
+    ingredients:
+      "L": "#minecraft:logs"
+      "P": "create:andesite_alloy"
+    result: { id: create:radial_chassis, count: 3 }
+  create:nozzle:
+    type: shaped
+    pattern:
+      - " S "
+      - " C "
+      - "SSS"
+    ingredients:
+      "C": "#minecraft:wool"
+      "S": "create:andesite_alloy"
+    result: { id: create:nozzle, count: 1 }
+  create:flywheel:
+    type: shaped
+    pattern:
+      - "CCC"
+      - "CAC"
+      - "CCC"
+    ingredients:
+      "A": "create:shaft"
+      "C": "create:brass_ingot"
+    result: { id: create:flywheel, count: 1 }
+  create:blue_seat:
+    type: shapeless
+    ingredients:
+      - "minecraft:blue_wool"
+      - "#minecraft:wooden_slabs"
+    result: { id: create:blue_seat, count: 1 }
+  create:item_drain:
+    type: shaped
+    pattern:
+      - "P"
+      - "S"
+    ingredients:
+      "P": "minecraft:iron_bars"
+      "S": "create:copper_casing"
+    result: { id: create:item_drain, count: 1 }
+  create:white_seat:
+    type: shapeless
+    ingredients:
+      - "minecraft:white_wool"
+      - "#minecraft:wooden_slabs"
+    result: { id: create:white_seat, count: 1 }
+  create:gantry_carriage:
+    type: shaped
+    pattern:
+      - "B"
+      - "C"
+      - "I"
+    ingredients:
+      "B": "#minecraft:wooden_slabs"
+      "C": "create:andesite_casing"
+      "I": "create:cogwheel"
+    result: { id: create:gantry_carriage, count: 1 }
+  create:red_seat:
+    type: shapeless
+    ingredients:
+      - "minecraft:red_wool"
+      - "#minecraft:wooden_slabs"
+    result: { id: create:red_seat, count: 1 }
+  create:copper_door:
+    type: shapeless
+    ingredients:
+      - "#minecraft:wooden_doors"
+      - "create:copper_casing"
+    result: { id: create:copper_door, count: 1 }
+  create:nixie_tube:
+    type: shapeless
+    ingredients:
+      - "create:electron_tube"
+      - "create:electron_tube"
+    result: { id: create:nixie_tube, count: 4 }
+  create:large_water_wheel:
+    type: shaped
+    pattern:
+      - "SSS"
+      - "SCS"
+      - "SSS"
+    ingredients:
+      "C": "create:water_wheel"
+      "S": "#minecraft:planks"
+    result: { id: create:large_water_wheel, count: 1 }
+  create:yellow_seat:
+    type: shapeless
+    ingredients:
+      - "minecraft:yellow_wool"
+      - "#minecraft:wooden_slabs"
+    result: { id: create:yellow_seat, count: 1 }
+  create:goggles:
+    type: shaped
+    pattern:
+      - " S "
+      - "GPG"
+    ingredients:
+      "G": "minecraft:glass"
+      "P": "minecraft:gold_ingot"
+      "S": "minecraft:string"
+    result: { id: create:goggles, count: 1 }
+  create:mechanical_arm:
+    type: shaped
+    pattern:
+      - "LLA"
+      - "L  "
+      - "IC "
+    ingredients:
+      "A": "create:andesite_alloy"
+      "C": "create:brass_casing"
+      "I": "create:precision_mechanism"
+      "L": "create:brass_sheet"
+    result: { id: create:mechanical_arm, count: 1 }
+  create:yellow_table_cloth:
+    type: shapeless
+    ingredients:
+      - "minecraft:yellow_wool"
+      - "create:andesite_alloy"
+    result: { id: create:yellow_table_cloth, count: 2 }
+  create:light_gray_table_cloth:
+    type: shapeless
+    ingredients:
+      - "minecraft:light_gray_wool"
+      - "create:andesite_alloy"
+    result: { id: create:light_gray_table_cloth, count: 2 }
+  create:brown_table_cloth:
+    type: shapeless
+    ingredients:
+      - "minecraft:brown_wool"
+      - "create:andesite_alloy"
+    result: { id: create:brown_table_cloth, count: 2 }
+  create:white_postbox:
+    type: shaped
+    pattern:
+      - "D"
+      - "B"
+      - "A"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "B": "minecraft:barrel"
+      "D": "minecraft:white_dye"
+    result: { id: create:white_postbox, count: 1 }
+  create:lime_table_cloth:
+    type: shapeless
+    ingredients:
+      - "create:lime_table_cloth"
+    result: { id: create:lime_table_cloth, count: 1 }
+  create:yellow_postbox:
+    type: shaped
+    pattern:
+      - "D"
+      - "B"
+      - "A"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "B": "minecraft:barrel"
+      "D": "minecraft:yellow_dye"
+    result: { id: create:yellow_postbox, count: 1 }
+  create:light_blue_postbox:
+    type: shaped
+    pattern:
+      - "D"
+      - "B"
+      - "A"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "B": "minecraft:barrel"
+      "D": "minecraft:light_blue_dye"
+    result: { id: create:light_blue_postbox, count: 1 }
+  create:blue_table_cloth:
+    type: shapeless
+    ingredients:
+      - "create:blue_table_cloth"
+    result: { id: create:blue_table_cloth, count: 1 }
+  create:gray_postbox:
+    type: shaped
+    pattern:
+      - "D"
+      - "B"
+      - "A"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "B": "minecraft:barrel"
+      "D": "minecraft:gray_dye"
+    result: { id: create:gray_postbox, count: 1 }
+  create:redstone_requester:
+    type: shaped
+    pattern:
+      - "C"
+      - "A"
+      - "B"
+    ingredients:
+      "A": "create:stock_link"
+      "B": "minecraft:iron_ingot"
+      "C": "minecraft:redstone"
+    result: { id: create:redstone_requester, count: 1 }
+  create:cyan_postbox:
+    type: shaped
+    pattern:
+      - "D"
+      - "B"
+      - "A"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "B": "minecraft:barrel"
+      "D": "minecraft:cyan_dye"
+    result: { id: create:cyan_postbox, count: 1 }
+  create:light_blue_table_cloth:
+    type: shapeless
+    ingredients:
+      - "create:light_blue_table_cloth"
+    result: { id: create:light_blue_table_cloth, count: 1 }
+  create:green_postbox:
+    type: shaped
+    pattern:
+      - "D"
+      - "B"
+      - "A"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "B": "minecraft:barrel"
+      "D": "minecraft:green_dye"
+    result: { id: create:green_postbox, count: 1 }
+  create:stock_link:
+    type: shaped
+    pattern:
+      - "C"
+      - "B"
+    ingredients:
+      "B": "create:item_vault"
+      "C": "create:transmitter"
+    result: { id: create:stock_link, count: 1 }
+  create:purple_postbox:
+    type: shaped
+    pattern:
+      - "D"
+      - "B"
+      - "A"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "B": "minecraft:barrel"
+      "D": "minecraft:purple_dye"
+    result: { id: create:purple_postbox, count: 1 }
+  create:red_table_cloth:
+    type: shapeless
+    ingredients:
+      - "minecraft:red_wool"
+      - "create:andesite_alloy"
+    result: { id: create:red_table_cloth, count: 2 }
+  create:repackager:
+    type: shapeless
+    ingredients:
+      - "create:packager"
+    result: { id: create:repackager, count: 1 }
+  create:content_observer:
+    type: shaped
+    pattern:
+      - "R"
+      - "B"
+      - "I"
+    ingredients:
+      "B": "create:brass_casing"
+      "I": "minecraft:observer"
+      "R": "create:electron_tube"
+    result: { id: create:content_observer, count: 1 }
+  create:pulse_timer:
+    type: shaped
+    pattern:
+      - "RCT"
+      - "SSS"
+    ingredients:
+      "C": "create:brass_sheet"
+      "R": "minecraft:amethyst_shard"
+      "S": "minecraft:stone"
+      "T": "minecraft:redstone_torch"
+    result: { id: create:pulse_timer, count: 1 }
+  create:gray_table_cloth:
+    type: shapeless
+    ingredients:
+      - "minecraft:gray_wool"
+      - "create:andesite_alloy"
+    result: { id: create:gray_table_cloth, count: 2 }
+  create:brown_postbox:
+    type: shaped
+    pattern:
+      - "D"
+      - "B"
+      - "A"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "B": "minecraft:barrel"
+      "D": "minecraft:brown_dye"
+    result: { id: create:brown_postbox, count: 1 }
+  create:orange_table_cloth:
+    type: shapeless
+    ingredients:
+      - "create:orange_table_cloth"
+    result: { id: create:orange_table_cloth, count: 1 }
+  create:stock_ticker:
+    type: shaped
+    pattern:
+      - "C"
+      - "A"
+      - "B"
+    ingredients:
+      "A": "create:stock_link"
+      "B": "minecraft:gold_ingot"
+      "C": "minecraft:glass"
+    result: { id: create:stock_ticker, count: 1 }
+  create:black_table_cloth:
+    type: shapeless
+    ingredients:
+      - "create:black_table_cloth"
+    result: { id: create:black_table_cloth, count: 1 }
+  create:factory_gauge:
+    type: shapeless
+    ingredients:
+      - "create:factory_gauge"
+    result: { id: create:factory_gauge, count: 1 }
+  create:magenta_postbox:
+    type: shaped
+    pattern:
+      - "D"
+      - "B"
+      - "A"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "B": "minecraft:barrel"
+      "D": "minecraft:magenta_dye"
+    result: { id: create:magenta_postbox, count: 1 }
+  create:purple_table_cloth:
+    type: shapeless
+    ingredients:
+      - "minecraft:purple_wool"
+      - "create:andesite_alloy"
+    result: { id: create:purple_table_cloth, count: 2 }
+  create:pulse_repeater:
+    type: shaped
+    pattern:
+      - "RCT"
+      - "SSS"
+    ingredients:
+      "C": "create:brass_sheet"
+      "R": "minecraft:redstone"
+      "S": "minecraft:stone"
+      "T": "minecraft:redstone_torch"
+    result: { id: create:pulse_repeater, count: 1 }
+  create:blue_postbox:
+    type: shaped
+    pattern:
+      - "D"
+      - "B"
+      - "A"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "B": "minecraft:barrel"
+      "D": "minecraft:blue_dye"
+    result: { id: create:blue_postbox, count: 1 }
+  create:display_link:
+    type: shaped
+    pattern:
+      - "C"
+      - "S"
+    ingredients:
+      "C": "create:transmitter"
+      "S": "create:brass_casing"
+    result: { id: create:display_link, count: 1 }
+  create:pink_table_cloth:
+    type: shapeless
+    ingredients:
+      - "create:pink_table_cloth"
+    result: { id: create:pink_table_cloth, count: 1 }
+  create:orange_postbox:
+    type: shaped
+    pattern:
+      - "D"
+      - "B"
+      - "A"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "B": "minecraft:barrel"
+      "D": "minecraft:orange_dye"
+    result: { id: create:orange_postbox, count: 1 }
+  create:brass_tunnel:
+    type: shaped
+    pattern:
+      - "E "
+      - "AA"
+      - "KK"
+    ingredients:
+      "A": "create:brass_ingot"
+      "E": "create:electron_tube"
+      "K": "minecraft:dried_kelp"
+    result: { id: create:brass_tunnel, count: 2 }
+  create:green_table_cloth:
+    type: shapeless
+    ingredients:
+      - "create:green_table_cloth"
+    result: { id: create:green_table_cloth, count: 1 }
+  create:redstone_contact:
+    type: shaped
+    pattern:
+      - " S "
+      - "CWC"
+      - "CCC"
+    ingredients:
+      "C": "minecraft:cobblestone"
+      "S": "create:iron_sheet"
+      "W": "minecraft:redstone"
+    result: { id: create:redstone_contact, count: 2 }
+  create:andesite_funnel:
+    type: shaped
+    pattern:
+      - "A"
+      - "K"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "K": "minecraft:dried_kelp"
+    result: { id: create:andesite_funnel, count: 2 }
+  create:cyan_table_cloth:
+    type: shapeless
+    ingredients:
+      - "minecraft:cyan_wool"
+      - "create:andesite_alloy"
+    result: { id: create:cyan_table_cloth, count: 2 }
+  create:packager:
+    type: shaped
+    pattern:
+      - " C "
+      - "CAC"
+      - "RCR"
+    ingredients:
+      "A": "create:cardboard_block"
+      "C": "minecraft:iron_ingot"
+      "R": "minecraft:redstone"
+    result: { id: create:packager, count: 1 }
+  create:copper_table_cloth:
+    type: shapeless
+    ingredients:
+      - "create:copper_table_cloth"
+    result: { id: create:copper_table_cloth, count: 1 }
+  create:stockpile_switch:
+    type: shaped
+    pattern:
+      - "R"
+      - "B"
+      - "I"
+    ingredients:
+      "B": "create:brass_casing"
+      "I": "minecraft:comparator"
+      "R": "create:electron_tube"
+    result: { id: create:stockpile_switch, count: 1 }
+  create:black_postbox:
+    type: shaped
+    pattern:
+      - "D"
+      - "B"
+      - "A"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "B": "minecraft:barrel"
+      "D": "minecraft:black_dye"
+    result: { id: create:black_postbox, count: 1 }
+  create:brass_funnel:
+    type: shaped
+    pattern:
+      - "E"
+      - "A"
+      - "K"
+    ingredients:
+      "A": "create:brass_ingot"
+      "E": "create:electron_tube"
+      "K": "minecraft:dried_kelp"
+    result: { id: create:brass_funnel, count: 2 }
+  create:light_gray_postbox:
+    type: shaped
+    pattern:
+      - "D"
+      - "B"
+      - "A"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "B": "minecraft:barrel"
+      "D": "minecraft:light_gray_dye"
+    result: { id: create:light_gray_postbox, count: 1 }
+  create:powered_toggle_latch:
+    type: shaped
+    pattern:
+      - " T "
+      - " C "
+      - "SSS"
+    ingredients:
+      "C": "minecraft:lever"
+      "S": "minecraft:stone"
+      "T": "minecraft:redstone_torch"
+    result: { id: create:powered_toggle_latch, count: 1 }
+  create:redstone_link:
+    type: shaped
+    pattern:
+      - "C"
+      - "S"
+    ingredients:
+      "C": "create:transmitter"
+      "S": "create:andesite_casing"
+    result: { id: create:redstone_link, count: 2 }
+  create:red_postbox:
+    type: shaped
+    pattern:
+      - "D"
+      - "B"
+      - "A"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "B": "minecraft:barrel"
+      "D": "minecraft:red_dye"
+    result: { id: create:red_postbox, count: 1 }
+  create:magenta_table_cloth:
+    type: shapeless
+    ingredients:
+      - "create:magenta_table_cloth"
+    result: { id: create:magenta_table_cloth, count: 1 }
+  create:brass_table_cloth:
+    type: shapeless
+    ingredients:
+      - "create:brass_table_cloth"
+    result: { id: create:brass_table_cloth, count: 1 }
+  create:andesite_table_cloth:
+    type: shapeless
+    ingredients:
+      - "create:andesite_table_cloth"
+    result: { id: create:andesite_table_cloth, count: 1 }
+  create:lime_postbox:
+    type: shaped
+    pattern:
+      - "D"
+      - "B"
+      - "A"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "B": "minecraft:barrel"
+      "D": "minecraft:lime_dye"
+    result: { id: create:lime_postbox, count: 1 }
+  create:white_table_cloth:
+    type: shapeless
+    ingredients:
+      - "minecraft:white_wool"
+      - "create:andesite_alloy"
+    result: { id: create:white_table_cloth, count: 2 }
+  create:pink_postbox:
+    type: shaped
+    pattern:
+      - "D"
+      - "B"
+      - "A"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "B": "minecraft:barrel"
+      "D": "minecraft:pink_dye"
+    result: { id: create:pink_postbox, count: 1 }
+  create:item_hatch:
+    type: shapeless
+    ingredients:
+      - "create:andesite_alloy"
+      - "minecraft:iron_trapdoor"
+    result: { id: create:item_hatch, count: 1 }
+  create:package_frogport:
+    type: shaped
+    pattern:
+      - "B"
+      - "A"
+      - "C"
+    ingredients:
+      "A": "create:item_vault"
+      "B": "minecraft:slime_ball"
+      "C": "create:andesite_alloy"
+    result: { id: create:package_frogport, count: 1 }
+  create:pulse_extender:
+    type: shaped
+    pattern:
+      - "  T"
+      - "RCT"
+      - "SSS"
+    ingredients:
+      "C": "create:brass_sheet"
+      "R": "minecraft:redstone"
+      "S": "minecraft:stone"
+      "T": "minecraft:redstone_torch"
+    result: { id: create:pulse_extender, count: 1 }
+  create:desk_bell:
+    type: shapeless
+    ingredients:
+      - "create:andesite_casing"
+      - "minecraft:gold_ingot"
+    result: { id: create:desk_bell, count: 1 }
+  create:andesite_tunnel:
+    type: shaped
+    pattern:
+      - "AA"
+      - "KK"
+    ingredients:
+      "A": "create:andesite_alloy"
+      "K": "minecraft:dried_kelp"
+    result: { id: create:andesite_tunnel, count: 2 }
+  create:powered_latch:
+    type: shaped
+    pattern:
+      - " T "
+      - "RCR"
+      - "SSS"
+    ingredients:
+      "C": "minecraft:lever"
+      "R": "minecraft:redstone"
+      "S": "minecraft:stone"
+      "T": "minecraft:redstone_torch"
+    result: { id: create:powered_latch, count: 1 }
+  create:schematic_table:
+    type: shaped
+    pattern:
+      - "WWW"
+      - " S "
+      - " S "
+    ingredients:
+      "S": "minecraft:smooth_stone"
+      "W": "#minecraft:wooden_slabs"
+    result: { id: create:schematic_table, count: 1 }
+  create:schematicannon:
+    type: shaped
+    pattern:
+      - " I "
+      - "LIL"
+      - "SDS"
+    ingredients:
+      "D": "minecraft:dispenser"
+      "I": "minecraft:iron_block"
+      "L": "#minecraft:logs"
+      "S": "minecraft:smooth_stone"
+    result: { id: create:schematicannon, count: 1 }

@@ -1,0 +1,501 @@
+# 机械动力 · 加工与动力（按 ce-resource-smith 规范逐条手写，取代 items/generated.yml 中同 id 条目）
+#
+# 口径：
+# * 物品 id、lang 键、model 路径、behavior 与 generated.yml 原条目一致（插件按 id 引用，勿改）。
+# * 全部为家具物品（furniture_item → 同 id 家具），地面四向放置、居中对齐。
+# * 例外：encased_fluid_pipe / steam_whistle_extension 用 minecraft:select 按 display_context 分流
+#   （none＝家具展示用方块模型；其余＝背包/手持/掉落用 create:item/<id>，逐字取自 jar）。
+# * 动力部件的转动件/外壳（clutch、gearshift、mechanical_press…）由测试按 items/generated.yml 路径读取，
+#   仍留在 generated.yml，不在本文件。
+
+items:
+  create:basin:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.basin></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/basin/block
+    behavior:
+      type: block_item
+      block: create:basin
+
+  create:black_nixie_tube:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.black_nixie_tube></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/nixie_tube
+    behavior:
+      type: furniture_item
+      furniture: create:black_nixie_tube
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:blue_nixie_tube:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.blue_nixie_tube></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/nixie_tube
+    behavior:
+      type: furniture_item
+      furniture: create:blue_nixie_tube
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:brown_nixie_tube:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.brown_nixie_tube></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/nixie_tube
+    behavior:
+      type: furniture_item
+      furniture: create:brown_nixie_tube
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:copper_backtank:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.copper_backtank></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/copper_backtank/item
+    behavior:
+      type: furniture_item
+      furniture: create:copper_backtank
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:creative_fluid_tank:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.creative_fluid_tank></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/fluid_tank/block_single_window
+    behavior:
+      type: furniture_item
+      furniture: create:creative_fluid_tank
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:cyan_nixie_tube:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.cyan_nixie_tube></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/nixie_tube
+    behavior:
+      type: furniture_item
+      furniture: create:cyan_nixie_tube
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:display_board:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.display_board></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/display_board/item
+    behavior:
+      type: furniture_item
+      furniture: create:display_board
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:encased_fluid_pipe:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.encased_fluid_pipe></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model:
+            type: minecraft:model
+            path: create:block/encased_fluid_pipe/block_flat
+      fallback:
+        type: minecraft:model
+        path: create:item/encased_fluid_pipe
+    behavior:
+      type: furniture_item
+      furniture: create:encased_fluid_pipe
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:factory_gauge:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.factory_gauge></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/factory_gauge/item
+    behavior:
+      type: furniture_item
+      furniture: create:factory_gauge
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:fluid_pipe:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.fluid_pipe></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/fluid_pipe/item
+    behavior:
+      type: furniture_item
+      furniture: create:fluid_pipe
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:fluid_tank:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.fluid_tank></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/fluid_tank/block_single_window
+    behavior:
+      type: furniture_item
+      furniture: create:fluid_tank
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:fluid_valve:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.fluid_valve></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/fluid_valve/item
+    behavior:
+      type: furniture_item
+      furniture: create:fluid_valve
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:glass_fluid_pipe:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.glass_fluid_pipe></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/fluid_pipe/window
+    behavior:
+      type: furniture_item
+      furniture: create:glass_fluid_pipe
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:gray_nixie_tube:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.gray_nixie_tube></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/nixie_tube
+    behavior:
+      type: furniture_item
+      furniture: create:gray_nixie_tube
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:green_nixie_tube:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.green_nixie_tube></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/nixie_tube
+    behavior:
+      type: furniture_item
+      furniture: create:green_nixie_tube
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:item_drain:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.item_drain></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/item_drain
+    behavior:
+      type: furniture_item
+      furniture: create:item_drain
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:item_hatch:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.item_hatch></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/item_hatch/block_closed
+    behavior:
+      type: furniture_item
+      furniture: create:item_hatch
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:light_blue_nixie_tube:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.light_blue_nixie_tube></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/nixie_tube
+    behavior:
+      type: furniture_item
+      furniture: create:light_blue_nixie_tube
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:light_gray_nixie_tube:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.light_gray_nixie_tube></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/nixie_tube
+    behavior:
+      type: furniture_item
+      furniture: create:light_gray_nixie_tube
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:lime_nixie_tube:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.lime_nixie_tube></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/nixie_tube
+    behavior:
+      type: furniture_item
+      furniture: create:lime_nixie_tube
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:magenta_nixie_tube:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.magenta_nixie_tube></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/nixie_tube
+    behavior:
+      type: furniture_item
+      furniture: create:magenta_nixie_tube
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:netherite_backtank:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.netherite_backtank></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/netherite_backtank/item
+    behavior:
+      type: furniture_item
+      furniture: create:netherite_backtank
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:nixie_tube:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.nixie_tube></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/nixie_tube
+    behavior:
+      type: furniture_item
+      furniture: create:nixie_tube
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:pink_nixie_tube:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.pink_nixie_tube></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/nixie_tube
+    behavior:
+      type: furniture_item
+      furniture: create:pink_nixie_tube
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:purple_nixie_tube:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.purple_nixie_tube></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/nixie_tube
+    behavior:
+      type: furniture_item
+      furniture: create:purple_nixie_tube
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:red_nixie_tube:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.red_nixie_tube></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/nixie_tube
+    behavior:
+      type: furniture_item
+      furniture: create:red_nixie_tube
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:smart_fluid_pipe:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.smart_fluid_pipe></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/smart_fluid_pipe/item
+    behavior:
+      type: furniture_item
+      furniture: create:smart_fluid_pipe
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:spout:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.spout></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/spout/item
+    behavior:
+      type: furniture_item
+      furniture: create:spout
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:steam_engine:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.steam_engine></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/steam_engine/item
+    behavior:
+      type: furniture_item
+      furniture: create:steam_engine
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:steam_whistle:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.steam_whistle></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/steam_whistle/item
+    behavior:
+      type: furniture_item
+      furniture: create:steam_whistle
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:steam_whistle_extension:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.steam_whistle_extension></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model:
+            type: minecraft:model
+            path: create:block/steam_whistle/extension/large_double
+      fallback:
+        type: minecraft:model
+        path: create:item/steam_whistle_extension
+    behavior:
+      type: furniture_item
+      furniture: create:steam_whistle_extension
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:white_nixie_tube:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.white_nixie_tube></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/nixie_tube
+    behavior:
+      type: furniture_item
+      furniture: create:white_nixie_tube
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:yellow_nixie_tube:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.yellow_nixie_tube></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/nixie_tube
+    behavior:
+      type: furniture_item
+      furniture: create:yellow_nixie_tube
+      rules: {ground: {rotation: four, alignment: center}}

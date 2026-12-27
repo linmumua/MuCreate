@@ -1,0 +1,58 @@
+# Create 第 1 阶段：家具的承载物品
+#
+# 口径：`behavior.type: furniture_item` 把物品与家具绑定；
+#       模型走 create:item/<id>（本阶段暂无独立 item 模型时，直接复用方块模型，
+#       避免凭空造一个不存在的路径 —— 见 build/create_subset.json 的实测清单）。
+
+items:
+  create:cuckoo_clock:
+    material: paper
+    data:
+      item_name: '<!i><#9ad0ff><lang:item.create.cuckoo_clock></#9ad0ff>'
+      lore:
+        - '<gray>会报时的布谷鸟闹钟</gray>'
+        - '<dark_gray>右键放置</dark_gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model:
+            type: minecraft:model
+            path: create:block/cuckoo_clock/block
+      fallback:
+        type: minecraft:model
+        path: create:item/cuckoo_clock
+    behavior:
+      type: furniture_item
+      furniture: create:cuckoo_clock
+      rules:
+        ground:
+          rotation: four
+          alignment: center
+
+  create:mysterious_cuckoo_clock:
+    material: paper
+    data:
+      item_name: '<!i><#c9a0ff><lang:item.create.mysterious_cuckoo_clock></#c9a0ff>'
+      lore:
+        - '<gray>来历不明的布谷鸟闹钟</gray>'
+        - '<dark_gray>右键放置</dark_gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model:
+            type: minecraft:model
+            path: create:block/cuckoo_clock/block
+      fallback:
+        type: minecraft:model
+        path: create:item/cuckoo_clock
+    behavior:
+      type: furniture_item
+      furniture: create:mysterious_cuckoo_clock
+      rules:
+        ground:
+          rotation: four
+          alignment: center

@@ -1,0 +1,60 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "create:gui/pointer_up.png",
+      "height": 16,
+      "ascent": 16,
+      "chars": [
+        "\uE000\uE001"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "create:gui/pointer_down.png",
+      "height": 16,
+      "ascent": 0,
+      "chars": [
+        "\uE002\uE003"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "create:gui/pointer_up.png",
+      "height": 16,
+      "ascent": -8392703,
+      "chars": [
+        "\uE004\uE005"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "create:gui/pointer_down.png",
+      "height": 16,
+      "ascent": -8392703,
+      "chars": [
+        "\uE006\uE007"
+      ]
+    },
+    {
+      "type": "space",
+      "advances": {
+        " ": 4,
+        "\uE100": -64,
+        "\uE101": -32,
+        "\uE102": -16,
+        "\uE103": -8,
+        "\uE104": -4,
+        "\uE105": -2,
+        "\uE106": -1,
+        "\uE107": 1,
+        "\uE108": 2,
+        "\uE109": 4,
+        "\uE10A": 8,
+        "\uE10B": 16,
+        "\uE10C": 32,
+        "\uE10D": 64
+      }
+    }
+  ]
+}

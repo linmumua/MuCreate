@@ -1,0 +1,43 @@
+# 方块悬停面板文案（Create「工程师护目镜」风格）。
+# 服主可复制到 plugins/MuCreate/messages/hover.yml 覆盖。
+# 取值顺序：本文件（plugins/MuCreate/messages/hover.yml）> jar 内置默认 > 代码兜底。
+# 文案一律使用 MiniMessage 标签（<gray> / <color:#RRGGBB> 等），面板最终用 MiniMessage 反序列化渲染。
+# 占位符：{icon}{title}{caption}{rpm}{dir}{stress}{name}{text} 等，由代码按行替换。
+# 改完需重载插件生效。
+
+hover:
+  # 标题行：齿轮图标 + 「动力学状态：」+ 被指向部件的暗灰小注（caption，可为空）
+  header:
+    icon: "⚙"
+    title: "动力学状态"
+    # {caption} 为空串时不会留下多余内容
+    line: "<color:#E8B464><b>{icon} {title}：</b></color>{caption}"
+    caption: " <dark_gray>{name}</dark_gray>"
+
+  # 数据行：值带单位、值用醒目颜色（SU 青蓝 #4FC3F7、转速青绿 #8FE3D2），后跟灰色说明
+  line:
+    rpm: "<gray>转速：</gray><color:#8FE3D2>{rpm} RPM</color>{dir} <dark_gray>当前转速</dark_gray>"
+    stress: "<gray>应力影响：</gray><color:#4FC3F7>{stress} SU</color> <dark_gray>当前速度应力值</dark_gray>"
+    capacity: "<gray>应力容量：</gray><color:#4FC3F7>{stress} SU</color> <dark_gray>当前速度应力容量</dark_gray>"
+    consume: "<gray>应力影响：</gray><color:#4FC3F7>{stress} SU</color> <dark_gray>当前速度应力值</dark_gray>"
+    # 仪表无网络应力数据时的占位行
+    unavailable: "<gray>应力：</gray><dark_gray>未接入</dark_gray>"
+
+  # 转速方向后缀（含前导空格，拼接在 {dir} 处）
+  dir:
+    forward: " <gray>（正转）</gray>"
+    reversed: " <gray>（反转）</gray>"
+
+  # 需要目标但没有目标时的替代块（机械手 / 动力臂等）：橙色标题行 + 多行灰色说明
+  # {name} 为该部件中文名，按实际部件生成，不硬套某一件
+  placeholder:
+    heading: "没有目标"
+    title: "<color:#F5A623>{heading}</color>"
+    line1: "<gray>看起来这个{name}没有被分配任何目标。</gray>"
+    line2: "<gray>手持{name}，右键选取传送带、置物台、漏斗或其他元件来设置目标。</gray>"
+
+  # 护目镜门槛：头部（头盔槽）必须装备此物品才显示面板。
+  # 现已提供 CE 物品 create:goggles（工程师护目镜，头盔槽可佩戴）。
+  # 判定见 GogglesGate.kt / GogglesRule：CE 物品按 CeItemId 取到的 path（"goggles"）比对。
+  goggles:
+    item: "create:goggles"

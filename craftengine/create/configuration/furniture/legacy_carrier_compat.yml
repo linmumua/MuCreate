@@ -1,0 +1,1659 @@
+# ============================================================================
+# 临时兼容层：座椅 / 工具箱 / 邮箱（16 色 × 3 类 = 48 条）的**旧家具身份**
+# ============================================================================
+#
+# ⚠ 与 legacy_sail_compat.yml 同一套两阶段机制，不是"退役包冒充已删除"。
+#
+# ## 为什么保留
+#   这些 id 现在是 CE 真实方块（blocks/carriers.yml 的透明整格载体），新放置不再走家具。
+#   但旧世界已放下的仍是**家具实体**；配置里一旦没有这些定义，CE 就解析不了旧实体
+#   （A4 已实测取证），既看不到也拆不掉，迁移无从执行。
+#
+# ## 阶段 1（现在）
+#   * 旧家具可加载、可拆除；
+#   * `settings.item` / looot 指向 `create:<color>_seat|_toolbox|_postbox`，
+#     而该 id 现在是方块物品 → **拆旧掉新**，无损；
+#   * 这些 id 无配方、不进任何分类 → 玩家无法再合成/再放置成家具形态。
+#   * 座椅碰撞盒按用户明确许可由 0.98 提到 1.0（与工具箱/邮箱一致），
+#     仅影响**旧存量**的点击/阻挡手感，新放置由方块自身整格碰撞承担。
+#
+# ## 阶段 2（存量归零后）
+#   撤销动作 = 删除本文件。判据：48 个 id 的旧家具实体计数 == 0。
+#   门禁与计数归 A12（r18-impl-resource）；**不能只扫"当前已加载区块里没有"就撤销** ——
+#   未加载区块、离线世界、备份恢复都可能仍有存量，必须按可信归属做完整覆盖声明。
+#
+# 来源：从 furniture/generated.yml 逐字迁出（未改写内容，仅移动位置）
+# ============================================================================
+
+furniture:
+  create:black_postbox:
+    settings:
+      item: create:black_postbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:black_postbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0312,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:black_postbox
+
+  create:black_seat:
+    settings:
+      item: create:black_seat
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:black_seat
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:black_seat
+
+  create:black_toolbox:
+    settings:
+      item: create:black_toolbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:black_toolbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0312
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:black_toolbox
+
+  create:blue_postbox:
+    settings:
+      item: create:blue_postbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:blue_postbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0312,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:blue_postbox
+
+  create:blue_seat:
+    settings:
+      item: create:blue_seat
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:blue_seat
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:blue_seat
+
+  create:blue_toolbox:
+    settings:
+      item: create:blue_toolbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:blue_toolbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0312
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:blue_toolbox
+
+  create:brown_postbox:
+    settings:
+      item: create:brown_postbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:brown_postbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0312,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:brown_postbox
+
+  create:brown_seat:
+    settings:
+      item: create:brown_seat
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:brown_seat
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:brown_seat
+
+  create:brown_toolbox:
+    settings:
+      item: create:brown_toolbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:brown_toolbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0312
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:brown_toolbox
+
+  create:cyan_postbox:
+    settings:
+      item: create:cyan_postbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:cyan_postbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0312,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:cyan_postbox
+
+  create:cyan_seat:
+    settings:
+      item: create:cyan_seat
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:cyan_seat
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:cyan_seat
+
+  create:cyan_toolbox:
+    settings:
+      item: create:cyan_toolbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:cyan_toolbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0312
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:cyan_toolbox
+
+  create:gray_postbox:
+    settings:
+      item: create:gray_postbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:gray_postbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0312,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:gray_postbox
+
+  create:gray_seat:
+    settings:
+      item: create:gray_seat
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:gray_seat
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:gray_seat
+
+  create:gray_toolbox:
+    settings:
+      item: create:gray_toolbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:gray_toolbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0312
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:gray_toolbox
+
+  create:green_postbox:
+    settings:
+      item: create:green_postbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:green_postbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0312,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:green_postbox
+
+  create:green_seat:
+    settings:
+      item: create:green_seat
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:green_seat
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:green_seat
+
+  create:green_toolbox:
+    settings:
+      item: create:green_toolbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:green_toolbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0312
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:green_toolbox
+
+  create:light_blue_postbox:
+    settings:
+      item: create:light_blue_postbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:light_blue_postbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0312,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:light_blue_postbox
+
+  create:light_blue_seat:
+    settings:
+      item: create:light_blue_seat
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:light_blue_seat
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:light_blue_seat
+
+  create:light_blue_toolbox:
+    settings:
+      item: create:light_blue_toolbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:light_blue_toolbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0312
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:light_blue_toolbox
+
+  create:light_gray_postbox:
+    settings:
+      item: create:light_gray_postbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:light_gray_postbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0312,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:light_gray_postbox
+
+  create:light_gray_seat:
+    settings:
+      item: create:light_gray_seat
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:light_gray_seat
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:light_gray_seat
+
+  create:light_gray_toolbox:
+    settings:
+      item: create:light_gray_toolbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:light_gray_toolbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0312
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:light_gray_toolbox
+
+  create:lime_postbox:
+    settings:
+      item: create:lime_postbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:lime_postbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0312,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:lime_postbox
+
+  create:lime_seat:
+    settings:
+      item: create:lime_seat
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:lime_seat
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:lime_seat
+
+  create:lime_toolbox:
+    settings:
+      item: create:lime_toolbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:lime_toolbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0312
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:lime_toolbox
+
+  create:magenta_postbox:
+    settings:
+      item: create:magenta_postbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:magenta_postbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0312,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:magenta_postbox
+
+  create:magenta_seat:
+    settings:
+      item: create:magenta_seat
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:magenta_seat
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:magenta_seat
+
+  create:magenta_toolbox:
+    settings:
+      item: create:magenta_toolbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:magenta_toolbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0312
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:magenta_toolbox
+
+  create:orange_postbox:
+    settings:
+      item: create:orange_postbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:orange_postbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0312,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:orange_postbox
+
+  create:orange_seat:
+    settings:
+      item: create:orange_seat
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:orange_seat
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:orange_seat
+
+  create:orange_toolbox:
+    settings:
+      item: create:orange_toolbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:orange_toolbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0312
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:orange_toolbox
+
+  create:pink_postbox:
+    settings:
+      item: create:pink_postbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:pink_postbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0312,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:pink_postbox
+
+  create:pink_seat:
+    settings:
+      item: create:pink_seat
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:pink_seat
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:pink_seat
+
+  create:pink_toolbox:
+    settings:
+      item: create:pink_toolbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:pink_toolbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0312
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:pink_toolbox
+
+  create:purple_postbox:
+    settings:
+      item: create:purple_postbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:purple_postbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0312,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:purple_postbox
+
+  create:purple_seat:
+    settings:
+      item: create:purple_seat
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:purple_seat
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:purple_seat
+
+  create:purple_toolbox:
+    settings:
+      item: create:purple_toolbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:purple_toolbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0312
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:purple_toolbox
+
+  create:red_postbox:
+    settings:
+      item: create:red_postbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:red_postbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0312,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:red_postbox
+
+  create:red_seat:
+    settings:
+      item: create:red_seat
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:red_seat
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:red_seat
+
+  create:red_toolbox:
+    settings:
+      item: create:red_toolbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:red_toolbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0312
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:red_toolbox
+
+  create:white_postbox:
+    settings:
+      item: create:white_postbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:white_postbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0312,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:white_postbox
+
+  create:white_seat:
+    settings:
+      item: create:white_seat
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:white_seat
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:white_seat
+
+  create:white_toolbox:
+    settings:
+      item: create:white_toolbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:white_toolbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0312
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:white_toolbox
+
+  create:yellow_postbox:
+    settings:
+      item: create:yellow_postbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:yellow_postbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0312,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:yellow_postbox
+
+  create:yellow_seat:
+    settings:
+      item: create:yellow_seat
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:yellow_seat
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:yellow_seat
+
+  create:yellow_toolbox:
+    settings:
+      item: create:yellow_toolbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:yellow_toolbox
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.5,0.0312
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:yellow_toolbox

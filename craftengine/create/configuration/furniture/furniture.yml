@@ -1,0 +1,78 @@
+# Create 第 1 阶段：家具（CE-3：展示实体承载，不注册方块、不占方块状态）
+#
+# 结构铁律：`settings:` / `variants:` / `loot:` 三者同级，`loot:` 不嵌在 variant 内。
+# 元素引用口径：`elements[].item` 写**承载物品 ID**，渲染模型由该物品的 model.path 决定。
+# 坐标系：item_display（display_transform: none）把模型中心 (8,8,8) 对齐到实体原点，
+#         而地面家具原点在格底面中心，所以 0..16 的方块模型必须写 translation 0,0.5,0，
+#         否则模型下沉半格（布谷鸟钟曾因此卡在地下）。
+
+furniture:
+  create:cuckoo_clock:
+    settings:
+      item: create:cuckoo_clock
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:cuckoo_clock
+            display_transform: none
+            billboard: fixed
+            # 模型坐标 0..16（y0..20），display_transform none 以模型中心为原点 → 需上移半格落到格内
+            translation: 0,0.5,0
+            shadow_radius: 0.35
+            shadow_strength: 0.3
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 0.9
+            height: 1.5
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:cuckoo_clock
+
+  create:mysterious_cuckoo_clock:
+    settings:
+      item: create:mysterious_cuckoo_clock
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:mysterious_cuckoo_clock
+            display_transform: none
+            billboard: fixed
+            # 模型坐标 0..16（y0..20），display_transform none 以模型中心为原点 → 需上移半格落到格内
+            translation: 0,0.5,0
+            shadow_radius: 0.35
+            shadow_strength: 0.3
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 0.9
+            height: 1.5
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:mysterious_cuckoo_clock

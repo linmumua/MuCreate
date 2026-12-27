@@ -1,0 +1,774 @@
+# 机械动力 · 装饰与陈设（按 ce-resource-smith 规范逐条手写，取代 items/generated.yml 中同 id 条目）
+#
+# 口径：
+# * 物品 id、lang 键与 generated.yml 原条目一致（插件按 id 引用，勿改）；名称走 <lang:item.create.*>（上游 zh_cn），<!i> 取消斜体。
+# * 物品**不再全部是家具**（第 18 轮 P3 起分批迁移，勿整类假设）：
+#     - 仍在册的家具物品 → `furniture_item` + 同 id 家具，地面四向放置、居中对齐；
+#     - 已迁「插件托管」的零碰撞装饰 → **普通自定义物品**（无 `behavior:`），右键由 preserve 独占：
+#         17 件窗/栏杆（14 窗 + andesite/brass/copper_bars，`copycat_bars` 明确不在此列）；
+#     - 帆/帆框 → 已改为 `block_item`，绑定 blocks/carriers.yml 的六态载体方块（不属本文件口径）。
+#   判断某条现在是哪一种，**看该条目自身有没有 behavior**，不要按文件或后缀推断。
+# * 上游原版物品是 2D 图标的（栏杆 / 门 / 伪装栏杆）用 minecraft:select 按 display_context 分流：
+#     none（家具 item_display，display_transform: none）→ 方块模型，保证放置外观不变；
+#     其余（背包 / 手持 / 掉落）→ create:item/<id>，逐字取自 jar 的 models/item/<id>.json。
+# * 其余条目的方块模型自带或继承 gui / 手持 display，直接引用。
+# * ochrum_pillar 仍留在 generated.yml：CEConfigIntegrationTest 按文件路径读取它。
+
+items:
+  # ---------------------------------------------------------------- 窗户
+  create:acacia_window:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.acacia_window></#e8b464>'
+      lore:
+        - '<gray>窗户 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/acacia_window
+  create:bamboo_window:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.bamboo_window></#e8b464>'
+      lore:
+        - '<gray>窗户 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/bamboo_window
+  create:birch_window:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.birch_window></#e8b464>'
+      lore:
+        - '<gray>窗户 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/birch_window
+  create:cherry_window:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.cherry_window></#e8b464>'
+      lore:
+        - '<gray>窗户 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cherry_window
+  create:crimson_window:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.crimson_window></#e8b464>'
+      lore:
+        - '<gray>窗户 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/crimson_window
+  create:dark_oak_window:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.dark_oak_window></#e8b464>'
+      lore:
+        - '<gray>窗户 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/dark_oak_window
+  create:industrial_iron_window:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.industrial_iron_window></#e8b464>'
+      lore:
+        - '<gray>窗户 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/industrial_iron_window
+  create:jungle_window:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.jungle_window></#e8b464>'
+      lore:
+        - '<gray>窗户 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/jungle_window
+  create:mangrove_window:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.mangrove_window></#e8b464>'
+      lore:
+        - '<gray>窗户 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mangrove_window
+  create:oak_window:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.oak_window></#e8b464>'
+      lore:
+        - '<gray>窗户 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/oak_window
+  create:ornate_iron_window:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.ornate_iron_window></#e8b464>'
+      lore:
+        - '<gray>窗户 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/ornate_iron_window
+  create:spruce_window:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.spruce_window></#e8b464>'
+      lore:
+        - '<gray>窗户 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/spruce_window
+  create:warped_window:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.warped_window></#e8b464>'
+      lore:
+        - '<gray>窗户 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/warped_window
+  create:weathered_iron_window:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.weathered_iron_window></#e8b464>'
+      lore:
+        - '<gray>窗户 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/weathered_iron_window_1
+  create:andesite_pillar:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.andesite_pillar></#e8b464>'
+      lore:
+        - '<gray>石柱 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/andesite_pillar
+    behavior:
+      type: furniture_item
+      furniture: create:andesite_pillar
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:asurine_pillar:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.asurine_pillar></#e8b464>'
+      lore:
+        - '<gray>石柱 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/asurine_pillar
+    behavior:
+      type: furniture_item
+      furniture: create:asurine_pillar
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:calcite_pillar:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.calcite_pillar></#e8b464>'
+      lore:
+        - '<gray>石柱 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/calcite_pillar
+    behavior:
+      type: furniture_item
+      furniture: create:calcite_pillar
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:crimsite_pillar:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.crimsite_pillar></#e8b464>'
+      lore:
+        - '<gray>石柱 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/crimsite_pillar
+    behavior:
+      type: furniture_item
+      furniture: create:crimsite_pillar
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:deepslate_pillar:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.deepslate_pillar></#e8b464>'
+      lore:
+        - '<gray>石柱 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/deepslate_pillar
+    behavior:
+      type: furniture_item
+      furniture: create:deepslate_pillar
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:diorite_pillar:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.diorite_pillar></#e8b464>'
+      lore:
+        - '<gray>石柱 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/diorite_pillar
+    behavior:
+      type: furniture_item
+      furniture: create:diorite_pillar
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:dripstone_pillar:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.dripstone_pillar></#e8b464>'
+      lore:
+        - '<gray>石柱 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/dripstone_pillar
+    behavior:
+      type: furniture_item
+      furniture: create:dripstone_pillar
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:granite_pillar:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.granite_pillar></#e8b464>'
+      lore:
+        - '<gray>石柱 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/granite_pillar
+    behavior:
+      type: furniture_item
+      furniture: create:granite_pillar
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:limestone_pillar:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.limestone_pillar></#e8b464>'
+      lore:
+        - '<gray>石柱 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/limestone_pillar
+    behavior:
+      type: furniture_item
+      furniture: create:limestone_pillar
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:scorchia_pillar:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.scorchia_pillar></#e8b464>'
+      lore:
+        - '<gray>石柱 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/scorchia_pillar
+    behavior:
+      type: furniture_item
+      furniture: create:scorchia_pillar
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:scoria_pillar:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.scoria_pillar></#e8b464>'
+      lore:
+        - '<gray>石柱 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/scoria_pillar
+    behavior:
+      type: furniture_item
+      furniture: create:scoria_pillar
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:tuff_pillar:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.tuff_pillar></#e8b464>'
+      lore:
+        - '<gray>石柱 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/tuff_pillar
+    behavior:
+      type: furniture_item
+      furniture: create:tuff_pillar
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:veridium_pillar:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.veridium_pillar></#e8b464>'
+      lore:
+        - '<gray>石柱 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/veridium_pillar
+    behavior:
+      type: furniture_item
+      furniture: create:veridium_pillar
+      rules: {ground: {rotation: four, alignment: center}}
+
+  # ---------------------------------------------------------------- 风帆（碰撞载体方块，非家具）
+  # 口径变更（第 18 轮 P3）：16 色帆**不再是 CE 家具**，而是 blocks/carriers.yml 里的真实方块
+  # （六态 normal、transparent: true、真实活板门薄板碰撞）。原因见该文件头部的状态预算说明。
+  #   * 物品仍叫 create:<color>_sail，图标仍取方块模型 create:block/<color>_sail（外观不变）；
+  #   * 物品用 block_item 绑方块，不再走 furniture_item；
+  #   * furniture/generated.yml 里对应的 16 个家具条目已同步移除，避免同 id 双注册；
+  #   * create:sail_frame 保持不变，仍是独立身份的家具。
+  # 旧世界存量迁移：已放置的旧帆家具是 item_display 家具实体，不带方块碰撞。
+  #   升级后这些格子不是新方块的形态，需要由风帆域（A4）的兼容层按记录的 color+normal
+  #   重建为 create:<color>_sail 方块后再拆卸旧根，不允许直接删根造成帆块丢失。
+  create:white_sail:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.white_sail></#e8b464>'
+      lore:
+        - '<gray>风帆 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/white_sail
+    behavior:
+      type: block_item
+      block: create:white_sail
+
+  create:orange_sail:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.orange_sail></#e8b464>'
+      lore:
+        - '<gray>风帆 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/orange_sail
+    behavior:
+      type: block_item
+      block: create:orange_sail
+
+  create:magenta_sail:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.magenta_sail></#e8b464>'
+      lore:
+        - '<gray>风帆 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/magenta_sail
+    behavior:
+      type: block_item
+      block: create:magenta_sail
+
+  create:light_blue_sail:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.light_blue_sail></#e8b464>'
+      lore:
+        - '<gray>风帆 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/light_blue_sail
+    behavior:
+      type: block_item
+      block: create:light_blue_sail
+
+  create:yellow_sail:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.yellow_sail></#e8b464>'
+      lore:
+        - '<gray>风帆 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/yellow_sail
+    behavior:
+      type: block_item
+      block: create:yellow_sail
+
+  create:lime_sail:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.lime_sail></#e8b464>'
+      lore:
+        - '<gray>风帆 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/lime_sail
+    behavior:
+      type: block_item
+      block: create:lime_sail
+
+  create:pink_sail:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.pink_sail></#e8b464>'
+      lore:
+        - '<gray>风帆 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/pink_sail
+    behavior:
+      type: block_item
+      block: create:pink_sail
+
+  create:gray_sail:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.gray_sail></#e8b464>'
+      lore:
+        - '<gray>风帆 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/gray_sail
+    behavior:
+      type: block_item
+      block: create:gray_sail
+
+  create:light_gray_sail:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.light_gray_sail></#e8b464>'
+      lore:
+        - '<gray>风帆 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/light_gray_sail
+    behavior:
+      type: block_item
+      block: create:light_gray_sail
+
+  create:cyan_sail:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.cyan_sail></#e8b464>'
+      lore:
+        - '<gray>风帆 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cyan_sail
+    behavior:
+      type: block_item
+      block: create:cyan_sail
+
+  create:purple_sail:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.purple_sail></#e8b464>'
+      lore:
+        - '<gray>风帆 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/purple_sail
+    behavior:
+      type: block_item
+      block: create:purple_sail
+
+  create:blue_sail:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.blue_sail></#e8b464>'
+      lore:
+        - '<gray>风帆 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/blue_sail
+    behavior:
+      type: block_item
+      block: create:blue_sail
+
+  create:brown_sail:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.brown_sail></#e8b464>'
+      lore:
+        - '<gray>风帆 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/brown_sail
+    behavior:
+      type: block_item
+      block: create:brown_sail
+
+  create:green_sail:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.green_sail></#e8b464>'
+      lore:
+        - '<gray>风帆 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/green_sail
+    behavior:
+      type: block_item
+      block: create:green_sail
+
+  create:red_sail:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.red_sail></#e8b464>'
+      lore:
+        - '<gray>风帆 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/red_sail
+    behavior:
+      type: block_item
+      block: create:red_sail
+
+  create:black_sail:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.black_sail></#e8b464>'
+      lore:
+        - '<gray>风帆 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/black_sail
+    behavior:
+      type: block_item
+      block: create:black_sail
+
+  # ---------------------------------------------------------------- 栏杆（上游物品为 2D 图标）
+  create:andesite_bars:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.andesite_bars></#e8b464>'
+      lore:
+        - '<gray>栏杆 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model: {type: minecraft:model, path: create:block/andesite_cap}
+      fallback: {type: minecraft:model, path: create:item/andesite_bars}
+  create:brass_bars:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.brass_bars></#e8b464>'
+      lore:
+        - '<gray>栏杆 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model: {type: minecraft:model, path: create:block/brass_cap}
+      fallback: {type: minecraft:model, path: create:item/brass_bars}
+  create:copper_bars:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.copper_bars></#e8b464>'
+      lore:
+        - '<gray>栏杆 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model: {type: minecraft:model, path: create:block/copper_cap}
+      fallback: {type: minecraft:model, path: create:item/copper_bars}
+  create:copycat_bars:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.copycat_bars></#e8b464>'
+      lore:
+        - '<gray>栏杆 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model: {type: minecraft:model, path: create:block/copycat_panel/bars}
+      fallback: {type: minecraft:model, path: create:item/copycat_bars}
+    behavior:
+      type: furniture_item
+      furniture: create:copycat_bars
+      rules: {ground: {rotation: four, alignment: center}}
+
+  # ---------------------------------------------------------------- 门（上游物品为 2D 图标）
+  create:andesite_door:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.andesite_door></#e8b464>'
+      lore:
+        - '<gray>门 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model: {type: minecraft:model, path: create:block/andesite_door/block_bottom}
+      fallback: {type: minecraft:model, path: create:item/andesite_door}
+    behavior:
+      type: furniture_item
+      furniture: create:andesite_door
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:brass_door:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.brass_door></#e8b464>'
+      lore:
+        - '<gray>门 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model: {type: minecraft:model, path: create:block/brass_door/block_bottom}
+      fallback: {type: minecraft:model, path: create:item/brass_door}
+    behavior:
+      type: furniture_item
+      furniture: create:brass_door
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:copper_door:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.copper_door></#e8b464>'
+      lore:
+        - '<gray>门 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model: {type: minecraft:model, path: create:block/copper_door/block_bottom}
+      fallback: {type: minecraft:model, path: create:item/copper_door}
+    behavior:
+      type: furniture_item
+      furniture: create:copper_door
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:framed_glass_door:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.framed_glass_door></#e8b464>'
+      lore:
+        - '<gray>门 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model: {type: minecraft:model, path: create:block/framed_glass_door/block_bottom}
+      fallback: {type: minecraft:model, path: create:item/framed_glass_door}
+    behavior:
+      type: furniture_item
+      furniture: create:framed_glass_door
+      rules: {ground: {rotation: four, alignment: center}}
+
+  # ---------------------------------------------------------------- 玻璃 / 灯 / 伪装板
+  create:framed_glass:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.framed_glass></#e8b464>'
+      lore:
+        - '<gray>玻璃 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/framed_glass
+    behavior:
+      type: furniture_item
+      furniture: create:framed_glass
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:horizontal_framed_glass:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.horizontal_framed_glass></#e8b464>'
+      lore:
+        - '<gray>玻璃 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/horizontal_framed_glass
+    behavior:
+      type: furniture_item
+      furniture: create:horizontal_framed_glass
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:vertical_framed_glass:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.vertical_framed_glass></#e8b464>'
+      lore:
+        - '<gray>玻璃 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/vertical_framed_glass
+    behavior:
+      type: furniture_item
+      furniture: create:vertical_framed_glass
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:tiled_glass:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.tiled_glass></#e8b464>'
+      lore:
+        - '<gray>玻璃 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/tiled_glass
+    behavior:
+      type: furniture_item
+      furniture: create:tiled_glass
+      rules: {ground: {rotation: four, alignment: center}}
+
+  # 父模型为原版 block/thin_block，继承原版 gui / 手持 display
+  create:framed_glass_trapdoor:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.framed_glass_trapdoor></#e8b464>'
+      lore:
+        - '<gray>活板门 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/framed_glass_trapdoor
+    behavior:
+      type: furniture_item
+      furniture: create:framed_glass_trapdoor
+      rules: {ground: {rotation: four, alignment: center}}
+
+  # 父模型为原版 block/thin_block，继承原版 gui / 手持 display
+  create:copycat_panel:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.copycat_panel></#e8b464>'
+      lore:
+        - '<gray>伪装板 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/copycat_base/panel
+    behavior:
+      type: furniture_item
+      furniture: create:copycat_panel
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:rose_quartz_lamp:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.rose_quartz_lamp></#c9c9c9>'
+      lore:
+        - '<gray>灯具 · 装饰与陈设</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/rose_quartz_lamp
+    behavior:
+      type: block_item
+      block: create:rose_quartz_lamp

@@ -1,0 +1,176 @@
+# Create 第 1 阶段：传动部件（不规则方块）
+#
+# 这 5 个 id（cogwheel / large_cogwheel / shaft / gearbox / hand_crank）作为 CE 透明方块：
+#   * auto_state: non_tintable_leaves[id=transparent]（所有传动件共用同一个原版树叶状态）
+#   * transparent: true（客户端渲染空模型，画面全由 BetterModel 动画显示）
+#   * 完整碰撞（整格）、不窒息 / 不遮挡视线 / 不剔除邻面（settings 照 generated.yml）
+#   * item: create:<id>（物品 ID 与方块 ID 相同，物品模型在 items/components.yml 里）
+# 
+# 家具定义已废弃（只保留在 furniture/components.yml 中给旧锚点兼容）。
+# gearbox_casing 物品独立定义（非 _casing 命名规则不在生成器里），引用方块模型。
+
+blocks:
+  create:cogwheel:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:cogwheel
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'wooden_pickaxe'
+        - 'stone_pickaxe'
+        - 'iron_pickaxe'
+        - 'golden_pickaxe'
+        - 'diamond_pickaxe'
+        - 'netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:large_cogwheel:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:large_cogwheel
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'wooden_pickaxe'
+        - 'stone_pickaxe'
+        - 'iron_pickaxe'
+        - 'golden_pickaxe'
+        - 'diamond_pickaxe'
+        - 'netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:shaft:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:shaft
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'wooden_pickaxe'
+        - 'stone_pickaxe'
+        - 'iron_pickaxe'
+        - 'golden_pickaxe'
+        - 'diamond_pickaxe'
+        - 'netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:gearbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:gearbox
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'wooden_pickaxe'
+        - 'stone_pickaxe'
+        - 'iron_pickaxe'
+        - 'golden_pickaxe'
+        - 'diamond_pickaxe'
+        - 'netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+
+  create:hand_crank:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      item: create:hand_crank
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'wooden_pickaxe'
+        - 'stone_pickaxe'
+        - 'iron_pickaxe'
+        - 'golden_pickaxe'
+        - 'diamond_pickaxe'
+        - 'netherite_pickaxe'
+    loot:
+      template: default:loot_table/self

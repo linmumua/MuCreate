@@ -1,0 +1,1122 @@
+# 机械动力 · 物流与运输（按 ce-resource-smith 规范逐条手写，取代 items/generated.yml 中同 id 条目）
+#
+# 口径：
+# * 物品 id、lang 键、model 路径、behavior 与 generated.yml 原条目一致（插件按 id 引用，勿改）。
+# * 全部为家具物品（furniture_item → 同 id 家具），地面四向放置、居中对齐。
+# * 注意：items/logistics.yml 已由「传送带物流」子代理占用（belt 方块），本文件使用 logistics_items.yml 以免覆盖。
+
+items:
+  create:andesite_belt_funnel:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.andesite_belt_funnel></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/andesite_belt_funnel_extended_powered
+    behavior:
+      type: furniture_item
+      furniture: create:andesite_belt_funnel
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:andesite_funnel:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.andesite_funnel></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/funnel/item
+    behavior:
+      type: furniture_item
+      furniture: create:andesite_funnel
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:andesite_table_cloth:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.andesite_table_cloth></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/table_cloth/item
+  create:black_postbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.black_postbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/package_postbox/item
+    behavior:
+      type: block_item
+      block: create:black_postbox
+
+  create:black_seat:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.black_seat></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/black_seat
+    behavior:
+      type: block_item
+      block: create:black_seat
+
+  create:black_table_cloth:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.black_table_cloth></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/table_cloth/item
+  create:black_toolbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.black_toolbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/toolbox/item
+    behavior:
+      type: block_item
+      block: create:black_toolbox
+
+  create:blue_postbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.blue_postbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/package_postbox/item
+    behavior:
+      type: block_item
+      block: create:blue_postbox
+
+  create:blue_seat:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.blue_seat></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/blue_seat
+    behavior:
+      type: block_item
+      block: create:blue_seat
+
+  create:blue_table_cloth:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.blue_table_cloth></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/table_cloth/item
+  create:blue_toolbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.blue_toolbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/toolbox/item
+    behavior:
+      type: block_item
+      block: create:blue_toolbox
+
+  create:brass_belt_funnel:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.brass_belt_funnel></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/brass_belt_funnel_extended_powered
+    behavior:
+      type: furniture_item
+      furniture: create:brass_belt_funnel
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:brass_funnel:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.brass_funnel></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/funnel/item
+    behavior:
+      type: furniture_item
+      furniture: create:brass_funnel
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:brass_table_cloth:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.brass_table_cloth></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/table_cloth/item
+  create:brown_postbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.brown_postbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/package_postbox/item
+    behavior:
+      type: block_item
+      block: create:brown_postbox
+
+  create:brown_seat:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.brown_seat></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/brown_seat
+    behavior:
+      type: block_item
+      block: create:brown_seat
+
+  create:brown_table_cloth:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.brown_table_cloth></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/table_cloth/item
+  create:brown_toolbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.brown_toolbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/toolbox/item
+    behavior:
+      type: block_item
+      block: create:brown_toolbox
+
+  create:chute:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.chute></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/chute/block
+    behavior:
+      type: block_item
+      block: create:chute
+
+  create:content_observer:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.content_observer></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/content_observer/block
+    behavior:
+      type: furniture_item
+      furniture: create:content_observer
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:contraption_controls:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.contraption_controls></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/contraption_controls/item
+    behavior:
+      type: furniture_item
+      furniture: create:contraption_controls
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:copper_table_cloth:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.copper_table_cloth></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/table_cloth/item
+  create:cyan_postbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.cyan_postbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/package_postbox/item
+    behavior:
+      type: block_item
+      block: create:cyan_postbox
+
+  create:cyan_seat:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.cyan_seat></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cyan_seat
+    behavior:
+      type: block_item
+      block: create:cyan_seat
+
+  create:cyan_table_cloth:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.cyan_table_cloth></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/table_cloth/item
+  create:cyan_toolbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.cyan_toolbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/toolbox/item
+    behavior:
+      type: block_item
+      block: create:cyan_toolbox
+
+  create:depot:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.depot></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/depot/block
+    behavior:
+      type: block_item
+      block: create:depot
+
+  create:gray_postbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.gray_postbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/package_postbox/item
+    behavior:
+      type: block_item
+      block: create:gray_postbox
+
+  create:gray_seat:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.gray_seat></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/gray_seat
+    behavior:
+      type: block_item
+      block: create:gray_seat
+
+  create:gray_table_cloth:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.gray_table_cloth></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/table_cloth/item
+  create:gray_toolbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.gray_toolbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/toolbox/item
+    behavior:
+      type: block_item
+      block: create:gray_toolbox
+
+  create:green_postbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.green_postbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/package_postbox/item
+    behavior:
+      type: block_item
+      block: create:green_postbox
+
+  create:green_seat:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.green_seat></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/green_seat
+    behavior:
+      type: block_item
+      block: create:green_seat
+
+  create:green_table_cloth:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.green_table_cloth></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/table_cloth/item
+  create:green_toolbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.green_toolbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/toolbox/item
+    behavior:
+      type: block_item
+      block: create:green_toolbox
+
+  create:light_blue_postbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.light_blue_postbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/package_postbox/item
+    behavior:
+      type: block_item
+      block: create:light_blue_postbox
+
+  create:light_blue_seat:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.light_blue_seat></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/light_blue_seat
+    behavior:
+      type: block_item
+      block: create:light_blue_seat
+
+  create:light_blue_table_cloth:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.light_blue_table_cloth></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/table_cloth/item
+  create:light_blue_toolbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.light_blue_toolbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/toolbox/item
+    behavior:
+      type: block_item
+      block: create:light_blue_toolbox
+
+  create:light_gray_postbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.light_gray_postbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/package_postbox/item
+    behavior:
+      type: block_item
+      block: create:light_gray_postbox
+
+  create:light_gray_seat:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.light_gray_seat></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/light_gray_seat
+    behavior:
+      type: block_item
+      block: create:light_gray_seat
+
+  create:light_gray_table_cloth:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.light_gray_table_cloth></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/table_cloth/item
+  create:light_gray_toolbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.light_gray_toolbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/toolbox/item
+    behavior:
+      type: block_item
+      block: create:light_gray_toolbox
+
+  create:lime_postbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.lime_postbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/package_postbox/item
+    behavior:
+      type: block_item
+      block: create:lime_postbox
+
+  create:lime_seat:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.lime_seat></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/lime_seat
+    behavior:
+      type: block_item
+      block: create:lime_seat
+
+  create:lime_table_cloth:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.lime_table_cloth></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/table_cloth/item
+  create:lime_toolbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.lime_toolbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/toolbox/item
+    behavior:
+      type: block_item
+      block: create:lime_toolbox
+
+  create:magenta_postbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.magenta_postbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/package_postbox/item
+    behavior:
+      type: block_item
+      block: create:magenta_postbox
+
+  create:magenta_seat:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.magenta_seat></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/magenta_seat
+    behavior:
+      type: block_item
+      block: create:magenta_seat
+
+  create:magenta_table_cloth:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.magenta_table_cloth></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/table_cloth/item
+  create:magenta_toolbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.magenta_toolbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/toolbox/item
+    behavior:
+      type: block_item
+      block: create:magenta_toolbox
+
+  create:orange_postbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.orange_postbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/package_postbox/item
+    behavior:
+      type: block_item
+      block: create:orange_postbox
+
+  create:orange_seat:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.orange_seat></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/orange_seat
+    behavior:
+      type: block_item
+      block: create:orange_seat
+
+  create:orange_table_cloth:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.orange_table_cloth></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/table_cloth/item
+  create:orange_toolbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.orange_toolbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/toolbox/item
+    behavior:
+      type: block_item
+      block: create:orange_toolbox
+
+  create:package_frogport:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.package_frogport></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/package_frogport/item
+    behavior:
+      type: furniture_item
+      furniture: create:package_frogport
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:packager:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.packager></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/packager/item
+    behavior:
+      type: furniture_item
+      furniture: create:packager
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:pink_postbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.pink_postbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/package_postbox/item
+    behavior:
+      type: block_item
+      block: create:pink_postbox
+
+  create:pink_seat:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.pink_seat></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/pink_seat
+    behavior:
+      type: block_item
+      block: create:pink_seat
+
+  create:pink_table_cloth:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.pink_table_cloth></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/table_cloth/item
+  create:pink_toolbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.pink_toolbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/toolbox/item
+    behavior:
+      type: block_item
+      block: create:pink_toolbox
+
+  create:powered_latch:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.powered_latch></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/powered_latch
+    behavior:
+      type: furniture_item
+      furniture: create:powered_latch
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:powered_toggle_latch:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.powered_toggle_latch></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/diodes/latch_off
+    behavior:
+      type: furniture_item
+      furniture: create:powered_toggle_latch
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:pulse_extender:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.pulse_extender></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/diodes/pulse_extender
+    behavior:
+      type: furniture_item
+      furniture: create:pulse_extender
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:pulse_repeater:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.pulse_repeater></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/diodes/pulse_repeater
+    behavior:
+      type: furniture_item
+      furniture: create:pulse_repeater
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:pulse_timer:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.pulse_timer></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/diodes/pulse_timer
+    behavior:
+      type: furniture_item
+      furniture: create:pulse_timer
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:purple_postbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.purple_postbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/package_postbox/item
+    behavior:
+      type: block_item
+      block: create:purple_postbox
+
+  create:purple_seat:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.purple_seat></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/purple_seat
+    behavior:
+      type: block_item
+      block: create:purple_seat
+
+  create:purple_table_cloth:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.purple_table_cloth></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/table_cloth/item
+  create:purple_toolbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.purple_toolbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/toolbox/item
+    behavior:
+      type: block_item
+      block: create:purple_toolbox
+
+  create:red_postbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.red_postbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/package_postbox/item
+    behavior:
+      type: block_item
+      block: create:red_postbox
+
+  create:red_seat:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.red_seat></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/red_seat
+    behavior:
+      type: block_item
+      block: create:red_seat
+
+  create:red_table_cloth:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.red_table_cloth></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/table_cloth/item
+  create:red_toolbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.red_toolbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/toolbox/item
+    behavior:
+      type: block_item
+      block: create:red_toolbox
+
+  create:redstone_contact:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.redstone_contact></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/redstone_contact/block
+    behavior:
+      type: furniture_item
+      furniture: create:redstone_contact
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:redstone_link:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.redstone_link></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/redstone_link/transmitter
+    behavior:
+      type: furniture_item
+      furniture: create:redstone_link
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:redstone_requester:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.redstone_requester></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/redstone_requester/block
+    behavior:
+      type: furniture_item
+      furniture: create:redstone_requester
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:repackager:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.repackager></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/repackager/item
+    behavior:
+      type: furniture_item
+      furniture: create:repackager
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:schematicannon:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.schematicannon></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/schematicannon/item
+    behavior:
+      type: furniture_item
+      furniture: create:schematicannon
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:smart_chute:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.smart_chute></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/smart_chute/block
+    behavior:
+      type: furniture_item
+      furniture: create:smart_chute
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:stock_link:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.stock_link></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/stock_link
+    behavior:
+      type: furniture_item
+      furniture: create:stock_link
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:stock_ticker:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.stock_ticker></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/stock_ticker
+    behavior:
+      type: furniture_item
+      furniture: create:stock_ticker
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:white_postbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.white_postbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/package_postbox/item
+    behavior:
+      type: block_item
+      block: create:white_postbox
+
+  create:white_seat:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.white_seat></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/white_seat
+    behavior:
+      type: block_item
+      block: create:white_seat
+
+  create:white_table_cloth:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.white_table_cloth></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/table_cloth/item
+  create:white_toolbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.white_toolbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/toolbox/item
+    behavior:
+      type: block_item
+      block: create:white_toolbox
+
+  create:yellow_postbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.yellow_postbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/package_postbox/item
+    behavior:
+      type: block_item
+      block: create:yellow_postbox
+
+  create:yellow_seat:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.yellow_seat></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/yellow_seat
+    behavior:
+      type: block_item
+      block: create:yellow_seat
+
+  create:yellow_table_cloth:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.yellow_table_cloth></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/table_cloth/item
+  create:yellow_toolbox:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.yellow_toolbox></#e8b464>'
+      lore:
+        - '<gray>物流与运输</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/toolbox/item
+    behavior:
+      type: block_item
+      block: create:yellow_toolbox

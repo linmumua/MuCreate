@@ -1,0 +1,337 @@
+# ⚠ DEPRECATED：这些传动件已改为 CE 透明方块（blocks/components.yml，物品 block_item）。
+#   本文件的家具定义只为让旧世界里已放下的家具锚点还能加载，新放置不再走家具。
+
+# Create 第 1 阶段：传动部件 —— **furniture 形态**（不占用任何原版方块状态）
+#
+# 设计口径（按需求定）：
+#   1. 齿轮/轴/齿轮箱一律走 furniture：展示实体承载，**不注册方块、不占原版状态**，
+#      避免和别的包抢 `note_block` / `tripwire` 这类稀缺状态组；
+#   2. 只有**完整立方体**（如 `andesite_casing`）才进 blocks + `auto_state: note_block`；
+#   3. 朝向由 `furniture_item` 的 `rules.ground.rotation: four` 负责（四向水平旋转），
+#      不手写 states/appearances —— 那份逻辑留给第 2 阶段的轴向玩法。
+#
+# 坐标系（沿用本服已验证口径）：
+#   elements[].item 写**承载物品 ID**，模型由该物品的 model.path 决定；
+#   方块模型（models/block/*）原点在方块底面、填满 0..16 → 统一 `translation: 0,0.5,0`
+#   把模型抬到方块底面（漏写会整体下沉半格）。
+#
+# 碰撞：一律 `interaction` —— 齿轮是薄片，**不应该**有实体碰撞，
+#   用 shulker 会把玩家挡在齿轮外面（实测口径见 docs/02）。
+#
+# ⚠ 上面这条 `interaction` 口径已被下面的 shulker 方案取代（原记录保留备查）。
+#
+# 为什么改用 shulker 而不是 interaction：
+#   `interaction` 实体只做**点击/交互命中检测**，本身没有 AABB 碰撞体，
+#   玩家和生物会直接穿过它 —— 站不住、踩不上去、也无法用碰撞挡住物品；
+#   视觉上看着是齿轮，走过去却像空气，手感不对。
+#   `shulker` 是真正的立方体碰撞体，peek: 0 时碰撞盒高度 = `scale`，
+#   因此 scale 就是"这个零件占多高"的唯一参数：
+#     cogwheel / large_cogwheel / gearbox 按自身厚度/边长给 0.875 ~ 1.0，
+#     shaft 按轴的细度给 0.4375（约 7/16 格）。
+# 配合 `invisible: true` 隐藏外壳、`blocks_building: true` 让它参与
+#   建筑判定，即可得到"看得见、踩得到、挡得住"的实体零件。
+#
+# ---------------------------------------------------------------- 三向变体
+#
+# 每个传动件现在有 ground / wall / ceiling 三个变体，名字必须与
+# `AnchorType.variantName()` 完全一致（字节码已验）：CE 按点击面选变体，
+# EAST/WEST/NORTH/SOUTH → wall、UP → ground、DOWN → ceiling，变体缺失即放置失败。
+#
+# 坐标口径（全部来自 CE 字节码，不是猜的）：
+#   * `FurniturePlacement.position(pos, xRot, yRot)`：
+#       world = origin + rotate(pos)，且 **z 分量是减**（`origin.z - pos.z`），
+#       xRot/yRot 则直接与元素自己的 pitch/yaw 相加，成为展示实体的俯仰/偏航。
+#   * `FurnitureItemBehavior.place` 算出的 origin：
+#       ground  → (对齐后的 x/z 中心, 点击面高度(即目标格底面), 对齐后的 z/x)
+#       ceiling → (对齐后的 x/z 中心, 点击面高度(即目标格顶面), ...)
+#       wall    → 落在**墙面**上：法线方向 = 点击点，切向 = 对齐后的方块中心，y = 被点方块中心
+#   * 所以局部 +Z 恒指向"目标格内部"（wall 用 0,0,0.5 就能落到目标格中心，
+#     与 furniture/hand_crank.yml 的 wall 写法同源）。
+#   * `ItemDisplay` 的物品模型是**绕展示实体居中**渲染的（0..16 的方块模型 →
+#     entity ±0.5），因此 ground 必须 `translation: 0,0.5,0` 才能填满目标格
+#     （少了会整体下沉半格 —— 这就是本文件 ground 变体一直在用的口径）。
+#   * `position` 是旋转**之外**的位移（FurniturePlacement 里直接加在 origin 上），
+#     `translation` 是展示实体自己的 Transformation（DisplayData.Translation，
+#     T·Rl·S·Rr 里的 T，会被实体 yaw 带转）。所以凡是要落进目标格的位移一律用 `position`。
+#
+# 朝向必须与 BetterModel 的 clip 一致（不许出现"竖着的静态齿轮 + 横着的动画齿轮"）：
+#   * axis=Y → clip `spin`，根骨骼 rotation (0,0,0)   → 静态元素不旋转
+#   * wall 的朝向：家具 yaw 由点击面决定（South=0 / West=90 / North=180 / East=270），
+#     元素再补一个 `rotation: 90,0,0`（3 数字 = 欧拉角，单位度，已验 ConfigValue.getAsQuaternion
+#     → Math.toRadians → QuaternionUtils.toQuaternionf，只 X 非零即纯绕 X 转 90°）把 Y 轴放倒：
+#       Y → Rx(90) → Z → 再被 yaw 转到 ±X（东西墙）/保持 ±Z（南北墙）
+#     正好等于 GearAxis.of(点击面) 的结果，也就是 spin_x / spin_z 的姿态（根骨骼是绕 Z/X 转 90°，
+#     与绕 X 转 90° 再绕 Y 转 90° 只差一个绕齿轮自身轴的转角，对四重对称的齿轮无差别）。
+#   用 `rotation` 而不是 `pitch: 90`：`rotation` 是展示实体的 LeftRotation，
+#   作用在实体 yaw **之内**（T·Rl·S·Rr），结果恒为 Ry(墙 yaw)·Rx(90)，
+#   不必依赖客户端「先 yaw 后 pitch」还是「先 pitch 后 yaw」这种我们无法在服务端取证的顺序。
+#
+# 碰撞箱：`Furniture.rotateHitboxOffset(yaw, position)` 与元素的 position 同一坐标系，
+#   且 y 是箱体**底面**、x/z 是箱体中心（ShulkerFurnitureHitboxConfig.createAABB 已验：
+#   box = x±scale/2, y..y+scale, z±scale/2）。所以：
+#     ground  箱底 = origin.y（目标格底面）→ position.y = 0
+#     wall    origin.y 是被点方块中心（=目标格竖向中心）→ position.y = -0.5 才落到格底
+#     ceiling origin.y 是目标格顶面 → position.y = -0.5
+#   x/z 用 0（wall 的 z 用 +0.5）即可让箱体整体落在目标格内。
+
+# ---------------------------------------------------------------- 重影修复
+#
+# cogwheel / large_cogwheel / shaft 整只都在转（BetterModel 的 spin 骨骼里就是整颗齿轮/整根轴），
+# 所以**不放 item_display**，只留碰撞箱；否则就是"一颗不转的齿轮 + 一颗转动的齿轮"叠在一起。
+# 上面关于 rotation / position 的说明保留给 gearbox（它显示的是上游静态外壳 gearbox/block）
+# 与放置预览：预览按同一份姿态显示手持物品模型（plugin 的 FurnitureVisuals.rotorElement）。
+
+furniture:
+  create:cogwheel:
+    settings:
+      item: create:cogwheel
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 0.875
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+      wall:
+        loot_spawn_offset: 0,0,0.5
+        hitboxes:
+          - type: shulker
+            position: 0,-0.5,0.5
+            direction: up
+            scale: 0.875
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+      ceiling:
+        loot_spawn_offset: 0,-0.5,0
+        hitboxes:
+          - type: shulker
+            position: 0,-0.5,0
+            direction: up
+            scale: 0.875
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:cogwheel
+
+  create:large_cogwheel:
+    settings:
+      item: create:large_cogwheel
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+      wall:
+        loot_spawn_offset: 0,0,0.5
+        hitboxes:
+          - type: shulker
+            position: 0,-0.5,0.5
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+      ceiling:
+        loot_spawn_offset: 0,-0.5,0
+        hitboxes:
+          - type: shulker
+            position: 0,-0.5,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:large_cogwheel
+
+  create:shaft:
+    settings:
+      item: create:shaft
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 0.4375
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+      wall:
+        loot_spawn_offset: 0,0,0.5
+        hitboxes:
+          - type: shulker
+            position: 0,-0.5,0.5
+            direction: up
+            scale: 0.4375
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+      # 挂顶：轴保持 Y
+      ceiling:
+        loot_spawn_offset: 0,-0.5,0
+        hitboxes:
+          - type: shulker
+            position: 0,-0.5,0
+            direction: up
+            scale: 0.4375
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:shaft
+
+  create:gearbox:
+    settings:
+      item: create:gearbox
+      hit_times: 1
+      sounds:
+        break: minecraft:block.stone.break
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:gearbox
+            display_transform: none
+            billboard: fixed
+            translation: 0,0.5,0
+            shadow_radius: 0.4
+            shadow_strength: 0.25
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+      # 贴墙：齿轮箱是立方体，转 90° 后外观仍是整格立方体，只是朝向跟着墙面法线走
+      wall:
+        loot_spawn_offset: 0,0,0.5
+        elements:
+          - type: item_display
+            item: create:gearbox
+            display_transform: none
+            billboard: fixed
+            position: 0,0,0.5
+            rotation: 90,0,0
+            translation: 0,0,0
+            shadow_radius: 0.4
+            shadow_strength: 0.25
+        hitboxes:
+          - type: shulker
+            position: 0,-0.5,0.5
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+      # 挂顶：轴保持 Y
+      ceiling:
+        loot_spawn_offset: 0,-0.5,0
+        elements:
+          - type: item_display
+            item: create:gearbox
+            display_transform: none
+            billboard: fixed
+            position: 0,-0.5,0
+            translation: 0,0,0
+            shadow_radius: 0.4
+            shadow_strength: 0.25
+        hitboxes:
+          - type: shulker
+            position: 0,-0.5,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: false
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:gearbox

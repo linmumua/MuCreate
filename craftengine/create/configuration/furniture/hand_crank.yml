@@ -1,0 +1,87 @@
+# ⚠ DEPRECATED：手摇曲柄已改为 CE 透明方块（blocks/components.yml，物品 block_item）。
+#   本文件的家具定义只为让旧世界里已放下的家具锚点还能加载，新放置不再走家具。
+
+# 手摇曲柄的放置姿态（手写精调，生成器会跳过本文件已声明的 id）
+#
+# 为什么手写：generated.yml 只产出 ground 变体——因为通用生成器按「is_full_cube /
+# item 模型」路由，而曲柄需要 wall / ceiling 变体才能贴墙与挂顶（Create 原版
+# blockstate 里 facing=up/down/east/... 六向都有）。自动生成器没有这个知识，
+# 所以这里按上游 blockstate 的旋转口径手工补齐。
+#
+# 上游 blockstate（assets/create/blockstates/hand_crank.json）的旋转口径：
+#   facing=up    → x=0          （立式，轴朝上，手柄在侧面）
+#   facing=down  → x=180        （挂顶，轴朝下）
+#   facing=north → x=90 y=0     （贴北墙）
+#   facing=south → x=90 y=180
+#   facing=east  → x=90 y=90
+#   facing=west  → x=90 y=270
+#
+# CE 的 wall 变体由「放置时点击的面」自动选择，rotation: four 由玩家朝向决定水平角，
+# 所以 wall 里只需给出与 ground 不同的**俯仰姿态**（pitch 90°，让轴贴到墙面上）。
+#
+# 物品侧同样要声明 wall 支持吗——不需要：furniture_item 的 rules 按变体名匹配，
+# 有 wall 变体时 CE 自然允许对墙面放置。
+
+furniture:
+  create:hand_crank:
+    settings:
+      item: create:hand_crank
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    # **不放 item_display**：曲柄整只都在转（轴、连接件、摇臂、握把全在 BetterModel 的 spin 骨骼里），
+    # CE 再放一份静态曲柄就是"一只不转的曲柄 + 一只转动的曲柄"的重影。家具只留碰撞箱。
+    # 放置预览没有元素可读，改用手持物品模型按原先的 CE 姿态摆
+    # （见 plugin 的 FurnitureVisuals.rotorElement：ground X+90 / wall Y180 / ceiling X-90）。
+    variants:
+      ground:
+        # 放在地上：碰撞箱占目标格（origin 在格底面）。
+        loot_spawn_offset: 0,0.5,0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      wall:
+        # 贴墙：origin 在墙面上，箱底 y=-0.5、z 推进半格落到目标格。
+        loot_spawn_offset: 0,0,0.5
+        hitboxes:
+          - type: shulker
+            position: 0,-0.5,0.5
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      ceiling:
+        # 挂顶：origin 在格顶面，箱底 y=-1 占满目标格。
+        loot_spawn_offset: 0,-0.5,0
+        hitboxes:
+          - type: shulker
+            position: 0,-1,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:hand_crank

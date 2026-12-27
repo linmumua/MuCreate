@@ -1,0 +1,2144 @@
+# 由 tools/gen_belt_scroll.py 生成，勿手改。
+# 传送带分段家具（由 MuCreate 插件 machine/logistics 通过 API 放置，玩家不能直接放）
+#
+# 口径：
+# * 一段传送带 = 每格一件 create:belt 家具，部位 start / middle / end 由插件按位置选择；
+#   中段插了传动杆的格子另有 middle_shaft 族（带面 + 两端同款原木包环）；
+#   滚动状态拼在变体名后（start_p1 / middle_n1x8 ...），插件只在档位变化时 setVariant；
+#   档位表见插件 BeltMath.SCROLL_RUNGS（1 px/tick = 30 RPM，1x32 = 1 px / 32 tick）；
+# * 两端/中段轴格的变体，原木外套**已经烘焙进分段模型**（见 bake_pulley），不再是独立 item_display：
+#   每格恒定一个 item_display，避免一格两个同位置展示实体叠出两份包环；
+#   包环的轴垂直于带走向（带局部 X），不是顺着带 —— 顺着带会把原木躺倒、板子立成门框，
+#   还会和带端包边穿插（用户报的「两头两个传动件重叠错位」）；
+# * 模型 +Z = 传送带 start → end，插件放置时用 yaw 对齐走向；
+# * rotation 0,180,0：原版 ItemDisplayRenderer 渲染物品前固定绕 Y 转 180°，
+#   不补这一下模型 +Z 会落到实体 -Z，整条带掉头（左右侧面反、两端圆头朝内）；
+# * translation 0,0.5,0：item_display 绕实体居中渲染，抬半格后模型 0..16 正好落在本格；
+# * 拆除由插件负责（拆任一端传动杆或任一格 → 整条带移除并退还 1 个 belt_connector）。
+
+furniture:
+  create:belt:
+    settings:
+      item: create:belt_connector
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wool.break
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+    variants:
+      start:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_p1x48:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_p1x48
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_p1x32:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_p1x32
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_p1x24:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_p1x24
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_p1x16:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_p1x16
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_p1x12:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_p1x12
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_p1x8:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_p1x8
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_p1x6:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_p1x6
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_p1x4:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_p1x4
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_p1x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_p1x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_p1x2:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_p1x2
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_p2x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_p2x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_p1:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_p1
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_p4x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_p4x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_p2:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_p2
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_p4:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_p4
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_p8:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_p8
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_n1x48:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_n1x48
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_n1x32:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_n1x32
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_n1x24:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_n1x24
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_n1x16:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_n1x16
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_n1x12:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_n1x12
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_n1x8:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_n1x8
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_n1x6:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_n1x6
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_n1x4:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_n1x4
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_n1x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_n1x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_n1x2:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_n1x2
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_n2x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_n2x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_n1:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_n1
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_n4x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_n4x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_n2:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_n2
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_n4:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_n4
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      start_n8:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_start_n8
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_p1x48:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_p1x48
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_p1x32:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_p1x32
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_p1x24:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_p1x24
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_p1x16:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_p1x16
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_p1x12:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_p1x12
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_p1x8:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_p1x8
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_p1x6:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_p1x6
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_p1x4:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_p1x4
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_p1x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_p1x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_p1x2:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_p1x2
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_p2x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_p2x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_p1:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_p1
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_p4x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_p4x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_p2:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_p2
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_p4:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_p4
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_p8:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_p8
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_n1x48:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_n1x48
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_n1x32:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_n1x32
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_n1x24:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_n1x24
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_n1x16:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_n1x16
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_n1x12:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_n1x12
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_n1x8:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_n1x8
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_n1x6:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_n1x6
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_n1x4:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_n1x4
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_n1x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_n1x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_n1x2:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_n1x2
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_n2x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_n2x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_n1:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_n1
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_n4x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_n4x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_n2:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_n2
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_n4:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_n4
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_n8:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_n8
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_p1x48:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_p1x48
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_p1x32:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_p1x32
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_p1x24:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_p1x24
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_p1x16:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_p1x16
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_p1x12:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_p1x12
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_p1x8:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_p1x8
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_p1x6:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_p1x6
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_p1x4:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_p1x4
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_p1x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_p1x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_p1x2:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_p1x2
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_p2x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_p2x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_p1:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_p1
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_p4x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_p4x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_p2:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_p2
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_p4:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_p4
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_p8:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_p8
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_n1x48:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_n1x48
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_n1x32:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_n1x32
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_n1x24:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_n1x24
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_n1x16:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_n1x16
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_n1x12:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_n1x12
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_n1x8:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_n1x8
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_n1x6:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_n1x6
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_n1x4:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_n1x4
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_n1x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_n1x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_n1x2:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_n1x2
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_n2x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_n2x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_n1:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_n1
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_n4x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_n4x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_n2:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_n2
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_n4:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_n4
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      middle_shaft_n8:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_middle_shaft_n8
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_p1x48:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_p1x48
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_p1x32:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_p1x32
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_p1x24:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_p1x24
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_p1x16:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_p1x16
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_p1x12:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_p1x12
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_p1x8:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_p1x8
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_p1x6:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_p1x6
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_p1x4:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_p1x4
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_p1x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_p1x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_p1x2:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_p1x2
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_p2x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_p2x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_p1:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_p1
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_p4x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_p4x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_p2:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_p2
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_p4:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_p4
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_p8:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_p8
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_n1x48:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_n1x48
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_n1x32:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_n1x32
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_n1x24:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_n1x24
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_n1x16:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_n1x16
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_n1x12:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_n1x12
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_n1x8:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_n1x8
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_n1x6:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_n1x6
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_n1x4:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_n1x4
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_n1x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_n1x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_n1x2:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_n1x2
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_n2x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_n2x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_n1:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_n1
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_n4x3:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_n4x3
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_n2:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_n2
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_n4:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_n4
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+      end_n8:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:belt_segment_end_n8
+            display_transform: none
+            billboard: fixed
+            rotation: 0,180,0
+            translation: 0,0.5,0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1
+            height: 1.0
+            blocks_building: true
+            interactive: true
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:belt_connector

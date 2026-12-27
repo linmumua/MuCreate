@@ -1,0 +1,166 @@
+# Create 加工产物（粉碎轮 / 石磨），手写，非生成器产出
+#
+# 用途：ProcessingRecipes.CRUSHING / MILLING 里 Output.ce("<id>") 引用的物品，
+#       驱动层用 CraftEngineItems.byId(create:<id>) 构建。改 id 必须同步改配方表。
+# 贴图：逐字节取自 create-1.21.1-6.0.10.jar 的 assets/create/textures/item/，
+#       已在 resourcepack/assets/create/textures/item/ 下。
+# 模型：上游即 minecraft:item/generated + layer0，这里用 generation 让 CE 生成同样的模型 JSON。
+# 名称：中文取自上游 assets/create/lang/zh_cn.json 的 item.create.*，逐字对齐。
+# material: paper 与 ProcessingRecipes.Output.CE_BASE 一致。
+
+items:
+  create:crushed_raw_iron:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.crushed_raw_iron></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/crushed_raw_iron
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/crushed_raw_iron
+
+  create:crushed_raw_gold:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.crushed_raw_gold></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/crushed_raw_gold
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/crushed_raw_gold
+
+  create:crushed_raw_copper:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.crushed_raw_copper></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/crushed_raw_copper
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/crushed_raw_copper
+
+  # 锌矿本身是 Create 方块，当前配方表未移植，但碎锌是其标准产物，先备好物品
+  create:crushed_raw_zinc:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.crushed_raw_zinc></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/crushed_raw_zinc
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/crushed_raw_zinc
+
+  # 上游右键可兑换经验（ExperienceNuggetItem）；本项目暂只作为产物，不实现右键吸收
+  create:experience_nugget:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.experience_nugget></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/experience_nugget
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/experience_nugget
+
+  create:copper_nugget:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.copper_nugget></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/copper_nugget
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/copper_nugget
+
+  create:zinc_nugget:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.zinc_nugget></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/zinc_nugget
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/zinc_nugget
+
+  create:powdered_obsidian:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.powdered_obsidian></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/powdered_obsidian
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/powdered_obsidian
+
+  create:wheat_flour:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.wheat_flour></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/wheat_flour
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/wheat_flour
+
+  # 下界岩粉碎产物（上游条件为「未装 exnihilosequentia 时生效」，按默认口径移植）
+  create:cinder_flour:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cinder_flour></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/cinder_flour
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/cinder_flour
+
+lang:
+  zh_cn:
+    'item.create.crushed_raw_iron': '粉碎粗铁'
+    'item.create.crushed_raw_gold': '粉碎粗金'
+    'item.create.crushed_raw_copper': '粉碎粗铜'
+    'item.create.crushed_raw_zinc': '粉碎粗锌'
+    'item.create.experience_nugget': '经验颗粒'
+    'item.create.copper_nugget': '铜粒'
+    'item.create.zinc_nugget': '锌粒'
+    'item.create.powdered_obsidian': '黑曜石粉末'
+    'item.create.wheat_flour': '小麦面粉'
+    'item.create.cinder_flour': '余烬面粉'

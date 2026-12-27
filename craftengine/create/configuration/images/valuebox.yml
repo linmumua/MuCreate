@@ -1,0 +1,22 @@
+# 数值框（Create ValueBox）边框：6×6 白色四角括号（线宽 1 像素，每边中间 2 像素镂空），插件用 TextDisplay 以固定码位绘制。
+# 码位写死：插件代码 ValueBoxRenderer.CORNER_CHAR 直接发送该字符，不能用自动分配。
+# height/ascent 必须与 ValueBoxRenderer 的 CORNER_PX / CORNER_ASCENT 一致，否则框不居中。
+#
+# 注意：本文件在 `configuration/` 下，`CraftEngineResources.release` 对普通资源**永不覆盖**
+# （只补缺失），所以已部署服务器上改这里不会自动生效，需要手工删掉服务端的
+# `plugins/CraftEngine/resources/create/configuration/images/valuebox.yml` 再重启/重载。
+#
+# CE 会把这些条目编译进 assets/create/font/valuebox.json（providers 列表），
+# 资源包由 ./gradlew bundleCePack 整目录打进插件 jar，再由 CE 统一下发给客户端。
+#
+# Paper Dialog 调值面板**不再使用**这里的任何字形：标题已改回纯原版文字。
+# 原因见 ValueBoxDialogPanel.title —— 字形依赖在已部署服务器上不可靠（上面那条永不覆盖）。
+images:
+  # 6×6 白色四角括号（线宽 1 像素，每边中间 2 像素镂空）。
+  # height/ascent 必须与 ValueBoxRenderer 的 CORNER_PX / CORNER_ASCENT 一致。
+  create:valuebox_corner:
+    height: 6
+    ascent: 6
+    font: create:valuebox
+    file: create:font/valuebox/corner.png
+    char: '\ue200'

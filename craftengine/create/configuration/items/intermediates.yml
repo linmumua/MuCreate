@@ -1,0 +1,212 @@
+# 中间产物物品（由 tools/gen_recipes.py 生成，勿手改）
+# 这些是 Create 合成树里被引用、但本包原先未定义的中间物品，贴图已存在于
+# resourcepack/assets/create/textures/item/<id>.png。
+items:
+  create:andesite_alloy:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9>安山合金</#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/andesite_alloy
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/andesite_alloy
+  create:brass_sheet:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9>黄铜板</#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/brass_sheet
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/brass_sheet
+  create:brass_ingot:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9>黄铜锭</#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/brass_ingot
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/brass_ingot
+  create:zinc_ingot:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9>锌锭</#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/zinc_ingot
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/zinc_ingot
+  create:brass_nugget:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9>黄铜粒</#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/brass_nugget
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/brass_nugget
+  create:cardboard:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9>纸板</#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/cardboard
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/cardboard
+  create:raw_zinc:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9>粗锌</#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/raw_zinc
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/raw_zinc
+  create:precision_mechanism:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9>精密构件</#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/precision_mechanism
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/precision_mechanism
+  create:iron_sheet:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9>铁板</#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/iron_sheet
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/iron_sheet
+  create:electron_tube:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9>电子管</#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/electron_tube
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/electron_tube
+  create:whisk:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9>搅拌器</#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/whisk
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/whisk
+  create:copper_sheet:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9>铜板</#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/copper_sheet
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/copper_sheet
+  create:brass_hand:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9>黄铜手部零件</#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/brass_hand
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/brass_hand
+  create:polished_rose_quartz:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9>磨制玫瑰石英</#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/polished_rose_quartz
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/polished_rose_quartz
+  create:propeller:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9>扇叶</#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/propeller
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/propeller
+  create:transmitter:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9>发信线圈</#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/transmitter
+      generation:
+        parent: minecraft:item/generated
+        textures:
+          layer0: create:item/transmitter

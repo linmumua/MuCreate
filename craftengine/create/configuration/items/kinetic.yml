@@ -1,0 +1,309 @@
+# 机械动力 · 传动部件（可迁移部分；按 ce-resource-smith 规范逐条手写，取代 items/generated.yml 中同 id 条目）
+#
+# 口径：
+# * 物品 id、lang 键、model 路径、behavior 与 generated.yml 原条目一致（插件按 id 引用，勿改）。
+# * 测试（KineticCasingCEConfigTest / CEConfigIntegrationTest）按 items/generated.yml 路径读取的传动件/外壳
+#   （如 clutch、gearshift、mechanical_press、各 _casing、ochrum_pillar…）仍在 generated.yml 原地保留，不在本文件。
+# * 例外：andesite_ladder / brass_ladder / copper_ladder / powered_shaft / radial_chassis 用 minecraft:select
+#   按 display_context 分流（none＝家具展示用方块模型；其余＝背包/手持/掉落用 create:item/<id>）。
+# * linear_chassis / secondary_linear_chassis / mechanical_roller 为方块物品；mechanical_roller_casing 仅为外壳承载物（无 behavior）。
+
+items:
+  create:andesite_ladder:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.andesite_ladder></#e8b464>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model:
+            type: minecraft:model
+            path: create:block/andesite_ladder
+      fallback:
+        type: minecraft:model
+        path: create:item/andesite_ladder
+    behavior:
+      type: furniture_item
+      furniture: create:andesite_ladder
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:andesite_scaffolding:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.andesite_scaffolding></#e8b464>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/andesite_scaffolding
+    behavior:
+      type: furniture_item
+      furniture: create:andesite_scaffolding
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:brass_ladder:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.brass_ladder></#e8b464>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model:
+            type: minecraft:model
+            path: create:block/brass_ladder
+      fallback:
+        type: minecraft:model
+        path: create:item/brass_ladder
+    behavior:
+      type: furniture_item
+      furniture: create:brass_ladder
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:brass_scaffolding:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.brass_scaffolding></#e8b464>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/brass_scaffolding
+    behavior:
+      type: furniture_item
+      furniture: create:brass_scaffolding
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:copper_ladder:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.copper_ladder></#e8b464>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model:
+            type: minecraft:model
+            path: create:block/copper_ladder
+      fallback:
+        type: minecraft:model
+        path: create:item/copper_ladder
+    behavior:
+      type: furniture_item
+      furniture: create:copper_ladder
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:copper_scaffolding:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.copper_scaffolding></#e8b464>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/copper_scaffolding
+    behavior:
+      type: furniture_item
+      furniture: create:copper_scaffolding
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:gantry_carriage:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.gantry_carriage></#e8b464>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/gantry_carriage/item
+    behavior:
+      type: furniture_item
+      furniture: create:gantry_carriage
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:linear_chassis:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.linear_chassis></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/linear_chassis
+    behavior:
+      type: block_item
+      block: create:linear_chassis
+
+  create:mechanical_piston_head:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.mechanical_piston_head></#e8b464>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_piston/normal/head
+    behavior:
+      type: furniture_item
+      furniture: create:mechanical_piston_head
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:mechanical_roller:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.mechanical_roller></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/mechanical_roller
+    behavior:
+      type: block_item
+      block: create:mechanical_roller
+
+  create:mechanical_roller_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.mechanical_roller></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+        - '<dark_gray>家具外壳（转动件由动画显示）</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_roller/block
+
+  create:piston_extension_pole:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.piston_extension_pole></#e8b464>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/piston_extension_pole
+    behavior:
+      type: furniture_item
+      furniture: create:piston_extension_pole
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:powered_shaft:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.powered_shaft></#e8b464>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model:
+            type: minecraft:model
+            path: create:block/powered_shaft
+      fallback:
+        type: minecraft:model
+        path: create:item/powered_shaft
+    behavior:
+      type: furniture_item
+      furniture: create:powered_shaft
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:pulley_magnet:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.pulley_magnet></#e8b464>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/rope_pulley/pulley_magnet
+    behavior:
+      type: furniture_item
+      furniture: create:pulley_magnet
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:radial_chassis:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.radial_chassis></#e8b464>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model:
+            type: minecraft:model
+            path: create:block/radial_chassis/base
+      fallback:
+        type: minecraft:model
+        path: create:item/radial_chassis
+    behavior:
+      type: furniture_item
+      furniture: create:radial_chassis
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:rope:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.rope></#e8b464>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/rope_pulley/rope
+    behavior:
+      type: furniture_item
+      furniture: create:rope
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:sail_frame:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.sail_frame></#e8b464>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/sail_frame
+    behavior:
+      type: block_item
+      block: create:sail_frame
+
+  create:secondary_linear_chassis:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.secondary_linear_chassis></#c9c9c9>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/secondary_linear_chassis
+    behavior:
+      type: block_item
+      block: create:secondary_linear_chassis
+
+  create:sticker:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.sticker></#e8b464>'
+      lore:
+        - '<gray>传动部件</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/sticker/item
+    behavior:
+      type: furniture_item
+      furniture: create:sticker
+      rules: {ground: {rotation: four, alignment: center}}

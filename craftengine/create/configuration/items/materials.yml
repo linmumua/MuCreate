@@ -1,0 +1,1492 @@
+# 机械动力 · 材料与建材（按 ce-resource-smith 规范逐条手写，取代 items/generated.yml 中同 id 条目）
+#
+# 口径：
+# * 物品 id、lang 键、model 路径、behavior 与 generated.yml 原条目一致（插件按 id 引用，勿改）。
+# * 绝大多数为方块物品（block_item → 同 id 方块）；andesite_tunnel / brass_tunnel / rose_quartz_block
+#   为家具物品（furniture_item → 同 id 家具，地面四向、居中）。
+
+items:
+  create:andesite_alloy_block:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.andesite_alloy_block></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/andesite_alloy_block
+    behavior:
+      type: block_item
+      block: create:andesite_alloy_block
+
+  create:andesite_tunnel:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.andesite_tunnel></#e8b464>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/belt_tunnel/item
+    behavior:
+      type: furniture_item
+      furniture: create:andesite_tunnel
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:asurine:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.asurine></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/asurine_natural_0
+    behavior:
+      type: block_item
+      block: create:asurine
+
+  create:bound_cardboard_block:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.bound_cardboard_block></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/bound_cardboard_block
+    behavior:
+      type: block_item
+      block: create:bound_cardboard_block
+
+  create:brass_block:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.brass_block></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/brass_block
+    behavior:
+      type: block_item
+      block: create:brass_block
+
+  create:brass_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.brass_casing></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/brass_casing
+    behavior:
+      type: block_item
+      block: create:brass_casing
+
+  create:brass_tunnel:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.brass_tunnel></#e8b464>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/belt_tunnel/item
+    behavior:
+      type: furniture_item
+      furniture: create:brass_tunnel
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:cardboard_block:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cardboard_block></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cardboard_block
+    behavior:
+      type: block_item
+      block: create:cardboard_block
+
+  create:copper_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.copper_casing></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/copper_casing
+    behavior:
+      type: block_item
+      block: create:copper_casing
+
+  create:copper_shingles:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.copper_shingles></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/copper_shingles
+    behavior:
+      type: block_item
+      block: create:copper_shingles
+
+  create:copper_tiles:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.copper_tiles></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/copper_tiles
+    behavior:
+      type: block_item
+      block: create:copper_tiles
+
+  create:crimsite:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.crimsite></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/crimsite_natural_0
+    behavior:
+      type: block_item
+      block: create:crimsite
+
+  create:cut_andesite:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_andesite></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_andesite
+    behavior:
+      type: block_item
+      block: create:cut_andesite
+
+  create:cut_andesite_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_andesite_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_andesite_bricks
+    behavior:
+      type: block_item
+      block: create:cut_andesite_bricks
+
+  create:cut_asurine:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_asurine></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_asurine
+    behavior:
+      type: block_item
+      block: create:cut_asurine
+
+  create:cut_asurine_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_asurine_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_asurine_bricks
+    behavior:
+      type: block_item
+      block: create:cut_asurine_bricks
+
+  create:cut_calcite:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_calcite></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_calcite
+    behavior:
+      type: block_item
+      block: create:cut_calcite
+
+  create:cut_calcite_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_calcite_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_calcite_bricks
+    behavior:
+      type: block_item
+      block: create:cut_calcite_bricks
+
+  create:cut_crimsite:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_crimsite></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_crimsite
+    behavior:
+      type: block_item
+      block: create:cut_crimsite
+
+  create:cut_crimsite_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_crimsite_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_crimsite_bricks
+    behavior:
+      type: block_item
+      block: create:cut_crimsite_bricks
+
+  create:cut_deepslate:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_deepslate></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_deepslate
+    behavior:
+      type: block_item
+      block: create:cut_deepslate
+
+  create:cut_deepslate_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_deepslate_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_deepslate_bricks
+    behavior:
+      type: block_item
+      block: create:cut_deepslate_bricks
+
+  create:cut_diorite:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_diorite></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_diorite
+    behavior:
+      type: block_item
+      block: create:cut_diorite
+
+  create:cut_diorite_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_diorite_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_diorite_bricks
+    behavior:
+      type: block_item
+      block: create:cut_diorite_bricks
+
+  create:cut_dripstone:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_dripstone></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_dripstone
+    behavior:
+      type: block_item
+      block: create:cut_dripstone
+
+  create:cut_dripstone_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_dripstone_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_dripstone_bricks
+    behavior:
+      type: block_item
+      block: create:cut_dripstone_bricks
+
+  create:cut_granite:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_granite></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_granite
+    behavior:
+      type: block_item
+      block: create:cut_granite
+
+  create:cut_granite_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_granite_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_granite_bricks
+    behavior:
+      type: block_item
+      block: create:cut_granite_bricks
+
+  create:cut_limestone:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_limestone></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_limestone
+    behavior:
+      type: block_item
+      block: create:cut_limestone
+
+  create:cut_limestone_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_limestone_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_limestone_bricks
+    behavior:
+      type: block_item
+      block: create:cut_limestone_bricks
+
+  create:cut_ochrum:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_ochrum></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_ochrum
+    behavior:
+      type: block_item
+      block: create:cut_ochrum
+
+  create:cut_ochrum_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_ochrum_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_ochrum_bricks
+    behavior:
+      type: block_item
+      block: create:cut_ochrum_bricks
+
+  create:cut_scorchia:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_scorchia></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_scorchia
+    behavior:
+      type: block_item
+      block: create:cut_scorchia
+
+  create:cut_scorchia_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_scorchia_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_scorchia_bricks
+    behavior:
+      type: block_item
+      block: create:cut_scorchia_bricks
+
+  create:cut_scoria:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_scoria></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_scoria
+    behavior:
+      type: block_item
+      block: create:cut_scoria
+
+  create:cut_scoria_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_scoria_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_scoria_bricks
+    behavior:
+      type: block_item
+      block: create:cut_scoria_bricks
+
+  create:cut_tuff:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_tuff></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_tuff
+    behavior:
+      type: block_item
+      block: create:cut_tuff
+
+  create:cut_tuff_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_tuff_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_tuff_bricks
+    behavior:
+      type: block_item
+      block: create:cut_tuff_bricks
+
+  create:cut_veridium:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_veridium></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_veridium
+    behavior:
+      type: block_item
+      block: create:cut_veridium
+
+  create:cut_veridium_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.cut_veridium_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/cut_veridium_bricks
+    behavior:
+      type: block_item
+      block: create:cut_veridium_bricks
+
+  create:deepslate_zinc_ore:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.deepslate_zinc_ore></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/deepslate_zinc_ore
+    behavior:
+      type: block_item
+      block: create:deepslate_zinc_ore
+
+  create:experience_block:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.experience_block></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/experience_block
+    behavior:
+      type: block_item
+      block: create:experience_block
+
+  create:exposed_copper_shingles:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.exposed_copper_shingles></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/exposed_copper_shingles
+    behavior:
+      type: block_item
+      block: create:exposed_copper_shingles
+
+  create:exposed_copper_tiles:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.exposed_copper_tiles></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/exposed_copper_tiles
+    behavior:
+      type: block_item
+      block: create:exposed_copper_tiles
+
+  create:industrial_iron_block:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.industrial_iron_block></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/industrial_iron_block
+    behavior:
+      type: block_item
+      block: create:industrial_iron_block
+
+  create:layered_andesite:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.layered_andesite></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/layered_andesite
+    behavior:
+      type: block_item
+      block: create:layered_andesite
+
+  create:layered_asurine:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.layered_asurine></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/layered_asurine
+    behavior:
+      type: block_item
+      block: create:layered_asurine
+
+  create:layered_calcite:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.layered_calcite></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/layered_calcite
+    behavior:
+      type: block_item
+      block: create:layered_calcite
+
+  create:layered_crimsite:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.layered_crimsite></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/layered_crimsite
+    behavior:
+      type: block_item
+      block: create:layered_crimsite
+
+  create:layered_deepslate:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.layered_deepslate></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/layered_deepslate
+    behavior:
+      type: block_item
+      block: create:layered_deepslate
+
+  create:layered_diorite:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.layered_diorite></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/layered_diorite
+    behavior:
+      type: block_item
+      block: create:layered_diorite
+
+  create:layered_dripstone:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.layered_dripstone></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/layered_dripstone
+    behavior:
+      type: block_item
+      block: create:layered_dripstone
+
+  create:layered_granite:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.layered_granite></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/layered_granite
+    behavior:
+      type: block_item
+      block: create:layered_granite
+
+  create:layered_limestone:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.layered_limestone></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/layered_limestone
+    behavior:
+      type: block_item
+      block: create:layered_limestone
+
+  create:layered_ochrum:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.layered_ochrum></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/layered_ochrum
+    behavior:
+      type: block_item
+      block: create:layered_ochrum
+
+  create:layered_scorchia:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.layered_scorchia></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/layered_scorchia
+    behavior:
+      type: block_item
+      block: create:layered_scorchia
+
+  create:layered_scoria:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.layered_scoria></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/layered_scoria
+    behavior:
+      type: block_item
+      block: create:layered_scoria
+
+  create:layered_tuff:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.layered_tuff></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/layered_tuff
+    behavior:
+      type: block_item
+      block: create:layered_tuff
+
+  create:layered_veridium:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.layered_veridium></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/layered_veridium
+    behavior:
+      type: block_item
+      block: create:layered_veridium
+
+  create:limestone:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.limestone></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/limestone
+    behavior:
+      type: block_item
+      block: create:limestone
+
+  create:ochrum:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.ochrum></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/ochrum_natural_0
+    behavior:
+      type: block_item
+      block: create:ochrum
+
+  create:oxidized_copper_shingles:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.oxidized_copper_shingles></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/oxidized_copper_shingles
+    behavior:
+      type: block_item
+      block: create:oxidized_copper_shingles
+
+  create:oxidized_copper_tiles:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.oxidized_copper_tiles></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/oxidized_copper_tiles
+    behavior:
+      type: block_item
+      block: create:oxidized_copper_tiles
+
+  create:polished_cut_andesite:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.polished_cut_andesite></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/polished_cut_andesite
+    behavior:
+      type: block_item
+      block: create:polished_cut_andesite
+
+  create:polished_cut_asurine:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.polished_cut_asurine></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/polished_cut_asurine
+    behavior:
+      type: block_item
+      block: create:polished_cut_asurine
+
+  create:polished_cut_calcite:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.polished_cut_calcite></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/polished_cut_calcite
+    behavior:
+      type: block_item
+      block: create:polished_cut_calcite
+
+  create:polished_cut_crimsite:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.polished_cut_crimsite></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/polished_cut_crimsite
+    behavior:
+      type: block_item
+      block: create:polished_cut_crimsite
+
+  create:polished_cut_deepslate:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.polished_cut_deepslate></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/polished_cut_deepslate
+    behavior:
+      type: block_item
+      block: create:polished_cut_deepslate
+
+  create:polished_cut_diorite:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.polished_cut_diorite></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/polished_cut_diorite
+    behavior:
+      type: block_item
+      block: create:polished_cut_diorite
+
+  create:polished_cut_dripstone:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.polished_cut_dripstone></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/polished_cut_dripstone
+    behavior:
+      type: block_item
+      block: create:polished_cut_dripstone
+
+  create:polished_cut_granite:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.polished_cut_granite></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/polished_cut_granite
+    behavior:
+      type: block_item
+      block: create:polished_cut_granite
+
+  create:polished_cut_limestone:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.polished_cut_limestone></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/polished_cut_limestone
+    behavior:
+      type: block_item
+      block: create:polished_cut_limestone
+
+  create:polished_cut_ochrum:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.polished_cut_ochrum></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/polished_cut_ochrum
+    behavior:
+      type: block_item
+      block: create:polished_cut_ochrum
+
+  create:polished_cut_scorchia:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.polished_cut_scorchia></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/polished_cut_scorchia
+    behavior:
+      type: block_item
+      block: create:polished_cut_scorchia
+
+  create:polished_cut_scoria:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.polished_cut_scoria></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/polished_cut_scoria
+    behavior:
+      type: block_item
+      block: create:polished_cut_scoria
+
+  create:polished_cut_tuff:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.polished_cut_tuff></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/polished_cut_tuff
+    behavior:
+      type: block_item
+      block: create:polished_cut_tuff
+
+  create:polished_cut_veridium:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.polished_cut_veridium></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/polished_cut_veridium
+    behavior:
+      type: block_item
+      block: create:polished_cut_veridium
+
+  create:railway_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.railway_casing></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/railway_casing
+    behavior:
+      type: block_item
+      block: create:railway_casing
+
+  create:raw_zinc_block:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.raw_zinc_block></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/raw_zinc_block
+    behavior:
+      type: block_item
+      block: create:raw_zinc_block
+
+  create:refined_radiance_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.refined_radiance_casing></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/refined_radiance_casing
+    behavior:
+      type: block_item
+      block: create:refined_radiance_casing
+
+  create:rose_quartz_block:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.rose_quartz_block></#e8b464>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/rose_quartz_block
+    behavior:
+      type: furniture_item
+      furniture: create:rose_quartz_block
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:rose_quartz_tiles:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.rose_quartz_tiles></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/rose_quartz_tiles
+    behavior:
+      type: block_item
+      block: create:rose_quartz_tiles
+
+  create:scorchia:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.scorchia></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/scorchia
+    behavior:
+      type: block_item
+      block: create:scorchia
+
+  create:scoria:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.scoria></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/scoria
+    behavior:
+      type: block_item
+      block: create:scoria
+
+  create:shadow_steel_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.shadow_steel_casing></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/shadow_steel_casing
+    behavior:
+      type: block_item
+      block: create:shadow_steel_casing
+
+  create:small_andesite_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.small_andesite_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/small_andesite_bricks
+    behavior:
+      type: block_item
+      block: create:small_andesite_bricks
+
+  create:small_asurine_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.small_asurine_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/small_asurine_bricks
+    behavior:
+      type: block_item
+      block: create:small_asurine_bricks
+
+  create:small_calcite_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.small_calcite_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/small_calcite_bricks
+    behavior:
+      type: block_item
+      block: create:small_calcite_bricks
+
+  create:small_crimsite_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.small_crimsite_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/small_crimsite_bricks
+    behavior:
+      type: block_item
+      block: create:small_crimsite_bricks
+
+  create:small_deepslate_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.small_deepslate_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/small_deepslate_bricks
+    behavior:
+      type: block_item
+      block: create:small_deepslate_bricks
+
+  create:small_diorite_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.small_diorite_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/small_diorite_bricks
+    behavior:
+      type: block_item
+      block: create:small_diorite_bricks
+
+  create:small_dripstone_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.small_dripstone_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/small_dripstone_bricks
+    behavior:
+      type: block_item
+      block: create:small_dripstone_bricks
+
+  create:small_granite_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.small_granite_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/small_granite_bricks
+    behavior:
+      type: block_item
+      block: create:small_granite_bricks
+
+  create:small_limestone_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.small_limestone_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/small_limestone_bricks
+    behavior:
+      type: block_item
+      block: create:small_limestone_bricks
+
+  create:small_ochrum_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.small_ochrum_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/small_ochrum_bricks
+    behavior:
+      type: block_item
+      block: create:small_ochrum_bricks
+
+  create:small_rose_quartz_tiles:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.small_rose_quartz_tiles></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/small_rose_quartz_tiles
+    behavior:
+      type: block_item
+      block: create:small_rose_quartz_tiles
+
+  create:small_scorchia_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.small_scorchia_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/small_scorchia_bricks
+    behavior:
+      type: block_item
+      block: create:small_scorchia_bricks
+
+  create:small_scoria_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.small_scoria_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/small_scoria_bricks
+    behavior:
+      type: block_item
+      block: create:small_scoria_bricks
+
+  create:small_tuff_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.small_tuff_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/small_tuff_bricks
+    behavior:
+      type: block_item
+      block: create:small_tuff_bricks
+
+  create:small_veridium_bricks:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.small_veridium_bricks></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/small_veridium_bricks
+    behavior:
+      type: block_item
+      block: create:small_veridium_bricks
+
+  create:veridium:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.veridium></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/veridium_natural_0
+    behavior:
+      type: block_item
+      block: create:veridium
+
+  create:waxed_copper_shingles:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.waxed_copper_shingles></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/waxed_copper_shingles
+    behavior:
+      type: block_item
+      block: create:waxed_copper_shingles
+
+  create:waxed_copper_tiles:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.waxed_copper_tiles></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/waxed_copper_tiles
+    behavior:
+      type: block_item
+      block: create:waxed_copper_tiles
+
+  create:waxed_exposed_copper_shingles:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.waxed_exposed_copper_shingles></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/waxed_exposed_copper_shingles
+    behavior:
+      type: block_item
+      block: create:waxed_exposed_copper_shingles
+
+  create:waxed_exposed_copper_tiles:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.waxed_exposed_copper_tiles></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/waxed_exposed_copper_tiles
+    behavior:
+      type: block_item
+      block: create:waxed_exposed_copper_tiles
+
+  create:waxed_oxidized_copper_shingles:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.waxed_oxidized_copper_shingles></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/waxed_oxidized_copper_shingles
+    behavior:
+      type: block_item
+      block: create:waxed_oxidized_copper_shingles
+
+  create:waxed_oxidized_copper_tiles:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.waxed_oxidized_copper_tiles></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/waxed_oxidized_copper_tiles
+    behavior:
+      type: block_item
+      block: create:waxed_oxidized_copper_tiles
+
+  create:waxed_weathered_copper_shingles:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.waxed_weathered_copper_shingles></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/waxed_weathered_copper_shingles
+    behavior:
+      type: block_item
+      block: create:waxed_weathered_copper_shingles
+
+  create:waxed_weathered_copper_tiles:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.waxed_weathered_copper_tiles></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/waxed_weathered_copper_tiles
+    behavior:
+      type: block_item
+      block: create:waxed_weathered_copper_tiles
+
+  create:weathered_copper_shingles:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.weathered_copper_shingles></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/weathered_copper_shingles
+    behavior:
+      type: block_item
+      block: create:weathered_copper_shingles
+
+  create:weathered_copper_tiles:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.weathered_copper_tiles></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/weathered_copper_tiles
+    behavior:
+      type: block_item
+      block: create:weathered_copper_tiles
+
+  create:weathered_iron_block:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.weathered_iron_block></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/weathered_iron_block
+    behavior:
+      type: block_item
+      block: create:weathered_iron_block
+
+  create:zinc_block:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.zinc_block></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/zinc_block
+    behavior:
+      type: block_item
+      block: create:zinc_block
+
+  create:zinc_ore:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.zinc_ore></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/zinc_ore
+    behavior:
+      type: block_item
+      block: create:zinc_ore

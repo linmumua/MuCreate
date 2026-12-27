@@ -1,0 +1,368 @@
+# 机械动力 · 其他杂项（按 ce-resource-smith 规范逐条手写，取代 items/generated.yml 中同 id 条目）
+#
+# 口径：
+# * 物品 id、lang 键、model 路径、behavior 与 generated.yml 原条目一致（插件按 id 引用，勿改）。
+# * 全部为家具物品（furniture_item → 同 id 家具），地面四向放置、居中对齐。
+# * 例外：chocolate / clipboard / honey 用 minecraft:select 按 display_context 分流
+#   （none＝家具展示用方块模型；其余＝背包/手持/掉落用 create:item/<id>，逐字取自 jar）。
+# * mechanical_crafter / weighted_ejector（及其 _casing）属动力部件，测试按 generated.yml 路径读取，仍留在 generated.yml。
+
+items:
+  create:analog_lever:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.analog_lever></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/analog_lever/item
+    behavior:
+      type: furniture_item
+      furniture: create:analog_lever
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:chocolate:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.chocolate></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model:
+            type: minecraft:model
+            path: create:block/chocolate
+      fallback:
+        type: minecraft:model
+        path: create:item/chocolate
+    behavior:
+      type: furniture_item
+      furniture: create:chocolate
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:clipboard:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.clipboard></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model:
+            type: minecraft:model
+            path: create:block/clipboard/block_empty
+      fallback:
+        type: minecraft:model
+        path: create:item/clipboard_0
+    behavior:
+      type: furniture_item
+      furniture: create:clipboard
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:controls:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.controls></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/controls/item
+    behavior:
+      type: furniture_item
+      furniture: create:controls
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:copycat_base:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.copycat_base></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/copycat_base/block
+    behavior:
+      type: furniture_item
+      furniture: create:copycat_base
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:copycat_step:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.copycat_step></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/copycat_base/step
+    behavior:
+      type: furniture_item
+      furniture: create:copycat_step
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:creative_crate:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.creative_crate></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/crate/creative/single
+    behavior:
+      type: furniture_item
+      furniture: create:creative_crate
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:desk_bell:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.desk_bell></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/desk_bell/block
+    behavior:
+      type: furniture_item
+      furniture: create:desk_bell
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:display_link:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.display_link></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/display_link
+    behavior:
+      type: furniture_item
+      furniture: create:display_link
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:elevator_contact:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.elevator_contact></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/elevator_contact/block
+    behavior:
+      type: furniture_item
+      furniture: create:elevator_contact
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:haunted_bell:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.haunted_bell></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/haunted_bell
+    behavior:
+      type: furniture_item
+      furniture: create:haunted_bell
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:honey:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.honey></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model:
+            type: minecraft:model
+            path: create:block/honey
+      fallback:
+        type: minecraft:model
+        path: create:item/honey
+    behavior:
+      type: furniture_item
+      furniture: create:honey
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:item_vault:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.item_vault></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/item_vault
+    behavior:
+      type: furniture_item
+      furniture: create:item_vault
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:mechanical_arm:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.mechanical_arm></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_arm/item
+    behavior:
+      type: block_item
+      block: create:mechanical_arm
+
+  create:mechanical_harvester:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.mechanical_harvester></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_harvester/item
+    behavior:
+      type: furniture_item
+      furniture: create:mechanical_harvester
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:mechanical_plough:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.mechanical_plough></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/mechanical_plough
+    behavior:
+      type: furniture_item
+      furniture: create:mechanical_plough
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:metal_bracket:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.metal_bracket></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/bracket/item
+    behavior:
+      type: furniture_item
+      furniture: create:metal_bracket
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:metal_girder:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.metal_girder></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/metal_girder/item
+    behavior:
+      type: furniture_item
+      furniture: create:metal_girder
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:nozzle:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.nozzle></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/nozzle/item
+    behavior:
+      type: furniture_item
+      furniture: create:nozzle
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:peculiar_bell:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.peculiar_bell></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/peculiar_bell
+    behavior:
+      type: furniture_item
+      furniture: create:peculiar_bell
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:placard:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.placard></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/placard
+    behavior:
+      type: furniture_item
+      furniture: create:placard
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:schematic_table:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.schematic_table></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/schematic_table
+    behavior:
+      type: furniture_item
+      furniture: create:schematic_table
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:stockpile_switch:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.stockpile_switch></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/threshold_switch/block_wall
+    behavior:
+      type: furniture_item
+      furniture: create:stockpile_switch
+      rules: {ground: {rotation: four, alignment: center}}
+
+  create:wooden_bracket:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.wooden_bracket></#e8b464>'
+      lore:
+        - '<gray>其他</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/bracket/item
+    behavior:
+      type: furniture_item
+      furniture: create:wooden_bracket
+      rules: {ground: {rotation: four, alignment: center}}

@@ -1,0 +1,1224 @@
+# ============================================================================
+# 临时兼容层：帆（16 色 + 帆框）的**旧家具身份**
+# ============================================================================
+#
+# ⚠ 这不是「退役包冒充已删除」，而是**无损两阶段迁移的第一阶段**，有明确撤销条件。
+#
+# ## 为什么必须有这个文件
+#   第 18 轮 P3 把 16 色帆与 sail_frame 从 CE 家具改成真实方块（blocks/carriers.yml）。
+#   A4 实际取证：一旦 furniture 段里没有这些 id，CE 就**无法解析旧世界里已存在的家具实体**
+#   —— 旧帆块不是"变成空气"，而是加载失败、既看不到也拆不掉，迁移根本无从执行。
+#   所以在旧存量清零之前，这些家具定义**必须留在配置里**。
+#
+# ## 两阶段怎么走
+#   阶段 1（现在）：本文件存在。
+#     * 旧家具实体能正常加载、能被玩家/插件拆除；
+#     * 它们 `settings.item` / loot 仍指向 `create:<color>_sail`，而该 id 现在是**方块物品**，
+#       所以**拆掉旧帆家具 = 掉落对应的新帆方块物品**（无损，不掉空气、不掉旧家具物品）；
+#     * 这些 id 不进任何分类、没有配方 → 玩家**无法再合成/再放置**成家具形态。
+#   阶段 2（存量归零后）：**删除本文件这一件事**即完成撤销。
+#     * 撤销判据：`create:<16色>_sail` / `create:sail_frame` 的旧家具实体计数 == 0。
+#     * 计数与门禁由 A12（r18-impl-resource）负责：它有 release/迁移门禁的执行权，
+#       A5 只提供配置形态与本契约。
+#
+# ## 明确不做的事
+#   * 不按坐标猜测或重建未知对象（不扫世界、不按位置凭空生成新方块）；
+#   * 不把本文件写成 configuration 内的 `.new.yml`（那会产生重复 ID）；
+#   * 不永久保留本文件却对外宣称"已经删除" —— 撤销是删除本文件这一具体动作。
+#
+# ## 与既有设计的一致性
+#   本包对 46 个传动件（cogwheel / shaft / gearbox / millstone / bearing …）本来就同时保留
+#   furniture 与 blocks 两份定义，同样是为了旧锚点能加载（见 furniture/components.yml 的
+#   DEPRECATED 说明）。本文件沿用同一模式，不是新发明的例外。
+#
+# 生成来源：.narrafork/backups/r18-20261107-164419/files/.../furniture/generated.yml
+#          （第 18 轮 P0 只读基线，逐字抽取，未改写内容）
+# ============================================================================
+
+furniture:
+  create:white_sail:
+    settings:
+      item: create:white_sail
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:white_sail
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.1875,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      wall:
+        loot_spawn_offset: 0,0,0.5
+        elements:
+          - type: item_display
+            item: create:white_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,0,0.5
+            rotation: 90,0,0
+            translation: 0.0,0.0,-0.3125
+        hitboxes:
+          - type: interaction
+            position: 0,-0.5,0.5
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      ceiling:
+        loot_spawn_offset: 0,-0.5,0
+        elements:
+          - type: item_display
+            item: create:white_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,-0.5,0
+            rotation: 180,0,0
+            translation: 0.0,0.3125,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,-1,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:white_sail
+
+  create:orange_sail:
+    settings:
+      item: create:orange_sail
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:orange_sail
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.1875,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      wall:
+        loot_spawn_offset: 0,0,0.5
+        elements:
+          - type: item_display
+            item: create:orange_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,0,0.5
+            rotation: 90,0,0
+            translation: 0.0,0.0,-0.3125
+        hitboxes:
+          - type: interaction
+            position: 0,-0.5,0.5
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      ceiling:
+        loot_spawn_offset: 0,-0.5,0
+        elements:
+          - type: item_display
+            item: create:orange_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,-0.5,0
+            rotation: 180,0,0
+            translation: 0.0,0.3125,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,-1,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:orange_sail
+
+  create:magenta_sail:
+    settings:
+      item: create:magenta_sail
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:magenta_sail
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.1875,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      wall:
+        loot_spawn_offset: 0,0,0.5
+        elements:
+          - type: item_display
+            item: create:magenta_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,0,0.5
+            rotation: 90,0,0
+            translation: 0.0,0.0,-0.3125
+        hitboxes:
+          - type: interaction
+            position: 0,-0.5,0.5
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      ceiling:
+        loot_spawn_offset: 0,-0.5,0
+        elements:
+          - type: item_display
+            item: create:magenta_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,-0.5,0
+            rotation: 180,0,0
+            translation: 0.0,0.3125,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,-1,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:magenta_sail
+
+  create:light_blue_sail:
+    settings:
+      item: create:light_blue_sail
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:light_blue_sail
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.1875,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      wall:
+        loot_spawn_offset: 0,0,0.5
+        elements:
+          - type: item_display
+            item: create:light_blue_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,0,0.5
+            rotation: 90,0,0
+            translation: 0.0,0.0,-0.3125
+        hitboxes:
+          - type: interaction
+            position: 0,-0.5,0.5
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      ceiling:
+        loot_spawn_offset: 0,-0.5,0
+        elements:
+          - type: item_display
+            item: create:light_blue_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,-0.5,0
+            rotation: 180,0,0
+            translation: 0.0,0.3125,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,-1,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:light_blue_sail
+
+  create:yellow_sail:
+    settings:
+      item: create:yellow_sail
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:yellow_sail
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.1875,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      wall:
+        loot_spawn_offset: 0,0,0.5
+        elements:
+          - type: item_display
+            item: create:yellow_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,0,0.5
+            rotation: 90,0,0
+            translation: 0.0,0.0,-0.3125
+        hitboxes:
+          - type: interaction
+            position: 0,-0.5,0.5
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      ceiling:
+        loot_spawn_offset: 0,-0.5,0
+        elements:
+          - type: item_display
+            item: create:yellow_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,-0.5,0
+            rotation: 180,0,0
+            translation: 0.0,0.3125,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,-1,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:yellow_sail
+
+  create:lime_sail:
+    settings:
+      item: create:lime_sail
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:lime_sail
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.1875,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      wall:
+        loot_spawn_offset: 0,0,0.5
+        elements:
+          - type: item_display
+            item: create:lime_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,0,0.5
+            rotation: 90,0,0
+            translation: 0.0,0.0,-0.3125
+        hitboxes:
+          - type: interaction
+            position: 0,-0.5,0.5
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      ceiling:
+        loot_spawn_offset: 0,-0.5,0
+        elements:
+          - type: item_display
+            item: create:lime_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,-0.5,0
+            rotation: 180,0,0
+            translation: 0.0,0.3125,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,-1,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:lime_sail
+
+  create:pink_sail:
+    settings:
+      item: create:pink_sail
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:pink_sail
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.1875,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      wall:
+        loot_spawn_offset: 0,0,0.5
+        elements:
+          - type: item_display
+            item: create:pink_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,0,0.5
+            rotation: 90,0,0
+            translation: 0.0,0.0,-0.3125
+        hitboxes:
+          - type: interaction
+            position: 0,-0.5,0.5
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      ceiling:
+        loot_spawn_offset: 0,-0.5,0
+        elements:
+          - type: item_display
+            item: create:pink_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,-0.5,0
+            rotation: 180,0,0
+            translation: 0.0,0.3125,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,-1,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:pink_sail
+
+  create:gray_sail:
+    settings:
+      item: create:gray_sail
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:gray_sail
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.1875,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      wall:
+        loot_spawn_offset: 0,0,0.5
+        elements:
+          - type: item_display
+            item: create:gray_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,0,0.5
+            rotation: 90,0,0
+            translation: 0.0,0.0,-0.3125
+        hitboxes:
+          - type: interaction
+            position: 0,-0.5,0.5
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      ceiling:
+        loot_spawn_offset: 0,-0.5,0
+        elements:
+          - type: item_display
+            item: create:gray_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,-0.5,0
+            rotation: 180,0,0
+            translation: 0.0,0.3125,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,-1,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:gray_sail
+
+  create:light_gray_sail:
+    settings:
+      item: create:light_gray_sail
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:light_gray_sail
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.1875,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      wall:
+        loot_spawn_offset: 0,0,0.5
+        elements:
+          - type: item_display
+            item: create:light_gray_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,0,0.5
+            rotation: 90,0,0
+            translation: 0.0,0.0,-0.3125
+        hitboxes:
+          - type: interaction
+            position: 0,-0.5,0.5
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      ceiling:
+        loot_spawn_offset: 0,-0.5,0
+        elements:
+          - type: item_display
+            item: create:light_gray_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,-0.5,0
+            rotation: 180,0,0
+            translation: 0.0,0.3125,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,-1,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:light_gray_sail
+
+  create:cyan_sail:
+    settings:
+      item: create:cyan_sail
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:cyan_sail
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.1875,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      wall:
+        loot_spawn_offset: 0,0,0.5
+        elements:
+          - type: item_display
+            item: create:cyan_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,0,0.5
+            rotation: 90,0,0
+            translation: 0.0,0.0,-0.3125
+        hitboxes:
+          - type: interaction
+            position: 0,-0.5,0.5
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      ceiling:
+        loot_spawn_offset: 0,-0.5,0
+        elements:
+          - type: item_display
+            item: create:cyan_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,-0.5,0
+            rotation: 180,0,0
+            translation: 0.0,0.3125,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,-1,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:cyan_sail
+
+  create:purple_sail:
+    settings:
+      item: create:purple_sail
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:purple_sail
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.1875,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      wall:
+        loot_spawn_offset: 0,0,0.5
+        elements:
+          - type: item_display
+            item: create:purple_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,0,0.5
+            rotation: 90,0,0
+            translation: 0.0,0.0,-0.3125
+        hitboxes:
+          - type: interaction
+            position: 0,-0.5,0.5
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      ceiling:
+        loot_spawn_offset: 0,-0.5,0
+        elements:
+          - type: item_display
+            item: create:purple_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,-0.5,0
+            rotation: 180,0,0
+            translation: 0.0,0.3125,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,-1,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:purple_sail
+
+  create:blue_sail:
+    settings:
+      item: create:blue_sail
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:blue_sail
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.1875,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      wall:
+        loot_spawn_offset: 0,0,0.5
+        elements:
+          - type: item_display
+            item: create:blue_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,0,0.5
+            rotation: 90,0,0
+            translation: 0.0,0.0,-0.3125
+        hitboxes:
+          - type: interaction
+            position: 0,-0.5,0.5
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      ceiling:
+        loot_spawn_offset: 0,-0.5,0
+        elements:
+          - type: item_display
+            item: create:blue_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,-0.5,0
+            rotation: 180,0,0
+            translation: 0.0,0.3125,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,-1,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:blue_sail
+
+  create:brown_sail:
+    settings:
+      item: create:brown_sail
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:brown_sail
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.1875,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      wall:
+        loot_spawn_offset: 0,0,0.5
+        elements:
+          - type: item_display
+            item: create:brown_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,0,0.5
+            rotation: 90,0,0
+            translation: 0.0,0.0,-0.3125
+        hitboxes:
+          - type: interaction
+            position: 0,-0.5,0.5
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      ceiling:
+        loot_spawn_offset: 0,-0.5,0
+        elements:
+          - type: item_display
+            item: create:brown_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,-0.5,0
+            rotation: 180,0,0
+            translation: 0.0,0.3125,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,-1,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:brown_sail
+
+  create:green_sail:
+    settings:
+      item: create:green_sail
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:green_sail
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.1875,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      wall:
+        loot_spawn_offset: 0,0,0.5
+        elements:
+          - type: item_display
+            item: create:green_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,0,0.5
+            rotation: 90,0,0
+            translation: 0.0,0.0,-0.3125
+        hitboxes:
+          - type: interaction
+            position: 0,-0.5,0.5
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      ceiling:
+        loot_spawn_offset: 0,-0.5,0
+        elements:
+          - type: item_display
+            item: create:green_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,-0.5,0
+            rotation: 180,0,0
+            translation: 0.0,0.3125,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,-1,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:green_sail
+
+  create:red_sail:
+    settings:
+      item: create:red_sail
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:red_sail
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.1875,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      wall:
+        loot_spawn_offset: 0,0,0.5
+        elements:
+          - type: item_display
+            item: create:red_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,0,0.5
+            rotation: 90,0,0
+            translation: 0.0,0.0,-0.3125
+        hitboxes:
+          - type: interaction
+            position: 0,-0.5,0.5
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      ceiling:
+        loot_spawn_offset: 0,-0.5,0
+        elements:
+          - type: item_display
+            item: create:red_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,-0.5,0
+            rotation: 180,0,0
+            translation: 0.0,0.3125,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,-1,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:red_sail
+
+  create:black_sail:
+    settings:
+      item: create:black_sail
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:black_sail
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.1875,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,0,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      wall:
+        loot_spawn_offset: 0,0,0.5
+        elements:
+          - type: item_display
+            item: create:black_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,0,0.5
+            rotation: 90,0,0
+            translation: 0.0,0.0,-0.3125
+        hitboxes:
+          - type: interaction
+            position: 0,-0.5,0.5
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+      ceiling:
+        loot_spawn_offset: 0,-0.5,0
+        elements:
+          - type: item_display
+            item: create:black_sail
+            display_transform: none
+            billboard: fixed
+            position: 0,-0.5,0
+            rotation: 180,0,0
+            translation: 0.0,0.3125,0.0
+        hitboxes:
+          - type: interaction
+            position: 0,-1,0
+            width: 1.0
+            height: 1.0
+            blocks_building: false
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:black_sail
+
+  create:sail_frame:
+    settings:
+      item: create:sail_frame
+      hit_times: 1
+      sounds:
+        break: minecraft:block.wood.break
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          - type: item_display
+            item: create:sail_frame
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.1875,0.0
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:sail_frame
+

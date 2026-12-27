@@ -1,0 +1,45 @@
+# 锌链烧炼配方（由工具人手工编写，对齐 Create 6.0.10 data/create/recipe/smelting/）
+#
+# 用途：让“锌矿 → 锌锭”在原版熔炉里闭环，从而：
+#   锌矿(CE 方块) --熔炉--> 锌锭 --合成(1→9)--> 锌粒 --合成(安山岩+锌粒)--> 安山合金 --涂木--> 安山机壳 --> 机器
+#
+# 口径（逐条对照 jar）：
+#   zinc_ingot_from_ore.json          ingredient tag c:ores/zinc        exp 1.0 time 200 -> create:zinc_ingot
+#   zinc_ingot_from_raw_ore.json      ingredient tag c:raw_materials/zinc exp 0.7 time 200 -> create:zinc_ingot
+#   zinc_ingot_from_crushed.json      ingredient create:crushed_raw_zinc exp 0.1 time 200 -> create:zinc_ingot
+# 本包没有 #c: 标签，故把 c:ores/zinc 展开为具体矿石方块物品、c:raw_materials/zinc 展开为 create:raw_zinc。
+#
+# 注：锌矿方块（create:zinc_ore / create:deepslate_zinc_ore）资源侧已存在，但**本包未配置世界生成**，
+#     自然世界里挖不到——这是“锌矿来源”的缺口（见汇报）。本条配方只在玩家已持有锌矿石时生效。
+recipes:
+  create:zinc_ingot_from_zinc_ore:
+    type: smelting
+    category: misc
+    experience: 1.0
+    time: 200
+    ingredient: "create:zinc_ore"
+    result: { id: "create:zinc_ingot", count: 1 }
+
+  create:zinc_ingot_from_deepslate_zinc_ore:
+    type: smelting
+    category: misc
+    experience: 1.0
+    time: 200
+    ingredient: "create:deepslate_zinc_ore"
+    result: { id: "create:zinc_ingot", count: 1 }
+
+  create:zinc_ingot_from_raw_zinc:
+    type: smelting
+    category: misc
+    experience: 0.7
+    time: 200
+    ingredient: "create:raw_zinc"
+    result: { id: "create:zinc_ingot", count: 1 }
+
+  create:zinc_ingot_from_crushed_zinc:
+    type: smelting
+    category: misc
+    experience: 0.1
+    time: 200
+    ingredient: "create:crushed_raw_zinc"
+    result: { id: "create:zinc_ingot", count: 1 }

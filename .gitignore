@@ -1,0 +1,26 @@
+# ---- 临时与反编译产物（不属于项目本体）----
+/.tmp_*
+/.narrafork/
+/.pytest_cache/
+/upstream/
+/build/
+/plugin_verify_crush_130743/
+tools/__pycache__/
+**/__pycache__/
+*.log
+
+# ---- 第三方二进制（从上游获取，不随仓库分发）----
+/create-1.21.1-*.jar
+/tools/cfr-0.152.jar
+
+# ---- Gradle ----
+plugin/.gradle/
+plugin/build/*
+!plugin/build/libs/
+plugin/build/libs/*
+!plugin/build/libs/MuCreate-0.1.0.jar
+plugin/.kotlin/
+
+# 残留备份
+*.bak
+*.orig

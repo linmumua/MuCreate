@@ -1,0 +1,22 @@
+# Create 第 1 阶段：客户端翻译（CE 落成 assets/minecraft/lang/zh_cn.json）
+#
+# 口径：
+# 1. 物品名一律用 <lang:item.create.<id>> 引用本文件，不在物品 YAML 里硬写中文；
+# 2. 颜色不写在本文件（本文件只负责「叫什么」），色值写在物品 YAML 的 item_name 外层；
+# 3. 中文名取自上游 assets/create/lang/zh_cn.json 的 block.create.* 键，逐字对齐，不自行润色；
+# 4. mysterious_cuckoo_clock 上游中文与普通钟同名（都是「布谷鸟闹钟」），
+#    为可区分，物品侧加「神秘的」前缀 —— 这是唯一一处与上游不同的名称，已显式记录。
+
+lang:
+  zh_cn:
+    'item.create.cogwheel': '齿轮'
+    'item.create.large_cogwheel': '大齿轮'
+    'item.create.shaft': '传动杆'
+    'item.create.gearbox': '十字齿轮箱'
+    # 竖十字齿轮箱：上游 zh_cn.json 的 item.create.vertical_gearbox 就是「十字齿轮箱」，
+    # 与普通齿轮箱同名；为在物品栏可区分，这里显式加「竖直」前缀（第 2 处偏离上游，已记录）。
+    'item.create.vertical_gearbox': '竖直十字齿轮箱'
+    'item.create.cuckoo_clock': '布谷鸟闹钟'
+    'item.create.mysterious_cuckoo_clock': '神秘的布谷鸟闹钟'
+    'item.create.andesite_casing': '安山机壳'
+    'item.create.goggles': '工程师护目镜'

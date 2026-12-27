@@ -1,0 +1,39 @@
+# 物流：传送带连接器 + 传送带分段的展示物品（由 MuCreate 插件 machine/logistics 管理）
+#
+# 口径：
+# * create:belt_connector 是普通物品（不放置任何东西），右键两根同轴传动杆由插件生成传送带；
+# * create:belt_segment_* 只作为家具 create:belt 的展示元素，不进分类、不给玩家；
+# * 分段模型 = 原版 start/middle/end + *_bottom 合并（见 tools/gen_belt_scroll.py）。
+# * create:belt_cell 是**内部碰撞载体物品**（对应 blocks/carriers.yml 的透明整格方块），
+#   同样不进分类、不给玩家、没有配方；它只为方块的 settings.item / 掉落表提供可解析落点，
+#   避免 CE 因「item 指向不存在的 id」报缺失。由 A2 传送带在中段格做 carrier↔shaft 互换时使用。
+
+items:
+  create:belt_connector:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.belt_connector></#e8b464>'
+      lore:
+        - '<gray>右键两根同轴的传动杆连接成传送带</gray>'
+        - '<dark_gray>距离小于 20 格，只支持水平直线</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:item/belt_connector
+
+  create:belt_cell:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.belt_cell></#e8b464>'
+      lore:
+        - '<dark_gray>内部碰撞载体，无配方</dark_gray>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/middle
+
+# create:belt_segment_*（含滚动档位）已移到 items/belt_segments.yml，由 tools/gen_belt_scroll.py 生成。
+
+lang:
+  zh_cn:
+    'item.create.belt_connector': '传送带'
+    # 内部件名称仅供诊断与 /ce 报错可读，正常玩家不会看到该物品。
+    'item.create.belt_cell': '传送带载体（内部）'

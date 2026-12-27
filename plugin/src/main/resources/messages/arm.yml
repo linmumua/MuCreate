@@ -1,0 +1,38 @@
+# MuCreate 动力臂（机械臂）取放播报文案
+#
+# 取值顺序：plugins/MuCreate/messages/arm.yml（服主可改）> jar 内置默认 > 代码兜底。
+# 服主只需写想改的那几条，没写到的键继续用内置值。
+# 文案一律 MiniMessage（<gray> / <color:#RRGGBB> 等）。改完 /mucreate reload 生效。
+#
+# 口径来自本地 create-1.21.1-6.0.10.jar 的 assets/create/lang/zh_cn.json：
+#   create.mechanical_arm.extract_from        = 从 %1$s 中拿取物品
+#   create.mechanical_arm.deposit_to          = 将物品存储至 %1$s
+#   create.mechanical_arm.summary             = 动力臂当前有 %1$s 个输入， %2$s 个输出。
+#   create.mechanical_arm.points_outside_range = 由于距离限制，%1$s 个已选定的交互点已被移除。
+# 强调色与官方一致：取（TAKE）#7FCDE0，放（DEPOSIT）#DDD9A6（见 MuCreateTheme.TAKE / DEPOSIT）。
+#
+# 占位符：{target} 目标格中文名（置物台/传送带/漏斗/溜槽/容器）、{inputs} 输入点数、
+#         {outputs} 输出点数、{count} 被移除的点数。
+
+arm:
+  # 「从 置物台 中拿取物品」——输入点的动作描述（TAKE）
+  extract_from: "<gray>从 </gray><color:#7FCDE0>{target}</color><gray> 中拿取物品</gray>"
+  # 「将物品存储至 置物台」——输出点的动作描述（DEPOSIT）
+  deposit_to: "<gray>将物品存储至 </gray><color:#DDD9A6>{target}</color>"
+  # 「动力臂当前有 2 个输入， 3 个输出。」
+  summary: "<gray>动力臂当前有 </gray><color:#8FE3D2>{inputs}</color><gray> 个输入， </gray><color:#8FE3D2>{outputs}</color><gray> 个输出。</gray>"
+  # 「由于距离限制，2 个已选定的交互点已被移除。」
+  points_outside_range: "<color:#FF5555>由于距离限制，{count} 个已选定的交互点已被移除。</color>"
+
+  # 单点超距：这一格离机械臂太远，不能选作目标
+  out_of_range: "<gray>目标点超出机械臂范围</gray><color:#7FCDE0>（{range} 格）</color>"
+  # 目标模型范围解析失败（bounds 未知时不许伪造满格）
+  bounds_unknown: "<color:#FF5555>无法读取 {target} 的模型范围</color><gray>（资源包可能未加载）</gray>"
+  # 边框物品取不到（CE 物品 / item_model / 贴图没就绪）——按会话+角色各播报一次
+  frame_resource_missing: "<color:#FF5555>边框资源未就绪</color><gray>，暂时无法显示 {target} 的选框（请检查 CraftEngine 资源包）</gray>"
+
+  # 角色名：取放点归属（颜色由 MuCreateTheme.TAKE / DEPOSIT 在外层套上）
+  role_take: "输入点"
+  role_deposit: "输出点"
+  # 左键删除一个已存在的点：「已删除 输入点 置物台」
+  point_removed: "<color:#FF5555>已删除</color> {role} <gray>{target}</gray>"

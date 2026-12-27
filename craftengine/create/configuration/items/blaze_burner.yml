@@ -1,0 +1,114 @@
+# 烈焰人燃烧室相关物品（手写，非生成器产出）
+#
+# - create:blaze_burner      燃烧室本体（家具物品，家具定义在 blocks/blaze_burner.yml）
+# - create:blaze_cake_base   烈焰蛋糕胚：工作盆 + 冲压机压缩配方产物（compacting/blaze_cake.json）
+# - create:blaze_cake        烈焰蛋糕：投入燃烧室 → 超热（SEETHING）
+# - create:blaze_*_display   **内部展示物品**：只给 CE furniture 的 item_display 与插件侧
+#                             BlazeBurnerDisplay 使用，不放进任何 categories，不在物品栏出现。
+# 模型：blaze_cake / blaze_cake_base 的 models/item/*.json 原样取自 create-1.21.1-6.0.10.jar；
+#       燃烧室物品用体素化模型 create:block/create_blaze_burner_item（上游是 OBJ，仅 GUI/手持）。
+#       世界内外观用 create:block/create_blaze_cage / create_blaze_campfire（同样由 OBJ 转换）。
+
+items:
+  create:blaze_burner:
+    material: paper
+    data:
+      item_name: '<!i><#e8b464><lang:item.create.blaze_burner></#e8b464>'
+      lore:
+        - '<gray>加工与动力</gray>'
+    model:
+      type: minecraft:select
+      property: minecraft:display_context
+      cases:
+        - when: none
+          model:
+            type: minecraft:model
+            path: create:block/create_blaze_burner_item
+      fallback:
+        type: minecraft:model
+        path: create:item/blaze_burner
+    behavior:
+      type: block_item
+      block: create:blaze_burner
+
+  create:blaze_cage_display:
+    material: paper
+    data:
+      item_name: '<!i><gray>烈焰人燃烧室：笼子（内部）</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/create_blaze_cage
+
+  create:blaze_campfire_display:
+    material: paper
+    data:
+      item_name: '<!i><gray>烈焰人燃烧室：笼子与火焰（内部）</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/create_blaze_campfire
+
+  create:blaze_display_inert:
+    material: paper
+    data:
+      item_name: '<!i><gray>烈焰人（无火，内部）</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/blaze_burner/blaze/inert
+
+  create:blaze_display_idle:
+    material: paper
+    data:
+      item_name: '<!i><gray>烈焰人（有火，内部）</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/blaze_burner/blaze/idle
+
+  create:blaze_display_active:
+    material: paper
+    data:
+      item_name: '<!i><gray>烈焰人（加热，内部）</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/blaze_burner/blaze/active
+
+  create:blaze_display_super:
+    material: paper
+    data:
+      item_name: '<!i><gray>烈焰人（超热，内部）</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/blaze_burner/blaze/super
+
+  create:blaze_display_super_active:
+    material: paper
+    data:
+      item_name: '<!i><gray>烈焰人（超热激活，内部）</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/blaze_burner/blaze/super_active
+
+  create:blaze_cake_base:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.blaze_cake_base></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/blaze_cake_base
+
+  create:blaze_cake:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.blaze_cake></#c9c9c9>'
+      lore:
+        - '<gray>材料与建材</gray>'
+    model:
+      type: minecraft:model
+      path: create:item/blaze_cake
+
+lang:
+  zh_cn:
+    'item.create.blaze_burner': '烈焰人燃烧室'
+    'item.create.blaze_cake_base': '烈焰蛋糕胚'
+    'item.create.blaze_cake': '烈焰蛋糕'

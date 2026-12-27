@@ -1,0 +1,76 @@
+# MuCreate 加工配方覆盖层（只用 SnakeYAML 解析）
+#
+# 内置配方表（Create 6.0.10 粉碎 / 研磨，及压制 / 搅拌近似）始终生效，是保底来源。
+# 这里的条目按"输入物品"覆盖或追加：同一输入写在这里就以这里为准。
+# 写错的条目只跳过该条并在控制台警告，不影响其它配方。
+#
+# 物品写法：IRON_INGOT / iron_ingot / minecraft:iron_ingot 均可；
+#           Create 物品写 create:<id>（必须是资源包里已有的 CE 物品）。
+# duration：基准时长（tick），按 32 RPM 计；实际时长 = duration × 32 / |RPM|。
+# chance：产物概率 (0,1]，缺省 1。
+
+# 粉碎轮（两轮之间的掉落物）
+crushing:
+  cobblestone:
+    duration: 250
+    outputs:
+      - { item: gravel }
+  gravel:
+    duration: 250
+    outputs:
+      - { item: sand }
+      - { item: flint, chance: 0.1 }
+      - { item: clay_ball, chance: 0.05 }
+
+# 石磨（右键放入 / 丢在顶面 / 上方容器供料）
+milling:
+  wheat:
+    duration: 150
+    outputs:
+      - { item: create:wheat_flour }
+      - { item: create:wheat_flour, amount: 2, chance: 0.25 }
+      - { item: wheat_seeds, chance: 0.25 }
+
+# 动力压机（下方置物台 / 容器 / 下方 1~2 格的掉落物）
+pressing:
+  sugar_cane:
+    duration: 30
+    outputs:
+      - { item: paper }
+
+# 动力搅拌器（下方没有工作盆时：下方容器 / 掉落物）
+mixing:
+  - inputs: { gunpowder: 1, sand: 1 }
+    duration: 100
+    outputs:
+      - { item: tnt }
+
+# 工作盆配方（搅拌器 / 压机悬在盆上方 1~2 格时）
+# kind: mixing | compacting；heat: none | heated | superheated（盆下方烈焰人燃烧室）
+# ingredients：物品 → 个数；多个候选用 | 分隔（任一即可）
+basin:
+  - kind: compacting
+    ingredients: { iron_nugget: 9 }
+    duration: 30
+    outputs:
+      - { item: iron_ingot }
+  - kind: compacting
+    ingredients: { gold_nugget: 9 }
+    duration: 30
+    outputs:
+      - { item: gold_ingot }
+  - kind: compacting
+    ingredients: { clay_ball: 4 }
+    duration: 30
+    outputs:
+      - { item: clay }
+  - kind: mixing
+    ingredients: { gravel: 1, sand: 1, dirt: 1 }
+    duration: 100
+    outputs:
+      - { item: coarse_dirt, amount: 2 }
+  - kind: mixing
+    ingredients: { blaze_powder: 1, ender_pearl: 1 }
+    duration: 100
+    outputs:
+      - { item: ender_eye }

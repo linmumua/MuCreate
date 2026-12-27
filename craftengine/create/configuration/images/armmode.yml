@@ -1,0 +1,106 @@
+# 机械臂「分配方法」面板的位图字形资源，由 CraftEngine 托管。
+#
+# ## 为什么这里是字形而不是 ArcMenu 图片
+#
+# 面板已从 ArcMenu（世界内画布，可以任意叠 image 节点）改为 **Paper Dialog**。
+# Dialog 的 body 只有「纯文本」与「物品」两种，**没有图片节点**，也没法把盘面和图标叠起来，
+# 所以贴图只能走位图字体：一张 PNG = 一个字符，用 MiniMessage 插进标题 / 正文里。
+#
+# ## 贴图来源：**沿用 ArcMenu 那套，没有重新画**
+#
+# `tools/bake_armmode_font.py` 从 `arcmenu/images/armmode/` 烘出本目录 PNG：
+#   * `badge_current_*` = `plate_lit`（亮金盘）+ 模式字形 → 「当前模式」的盘；
+#   * `badge_idle_*`    = `plate_dim`（暗盘）+ 模式字形（染暖灰金，否则深褐墨迹在近黑盘面上看不见）
+#     → 「其余模式」的盘；
+#   * `icon_*`          = 三张 `mode_*.png` 原图（标题 / 按钮里的模式图标）；
+#   * `glow`            = 原柔光带 `glow.png`（面板下沿那道外发光）。
+#
+# ## 码位与 height / ascent 写死，不能用自动分配
+#
+# 插件代码（`ArmModeDialogMath`）直接发送这些字符，所以 `char` 必须与 Kotlin 侧常量逐一对应：
+#   0xE400..0xE402 badge_current（ROUND_ROBIN / FORCED_ROUND_ROBIN / PREFER_FIRST）
+#   0xE403..0xE405 badge_idle（同上顺序）
+#   0xE406..0xE408 icon（同上顺序）
+#   0xE409        glow
+#
+# `height` 是字形渲染高度（px），源图是 64×64 / 16×16 / 256×32：
+#   * 盘 64 → height 32：半尺寸，两三个盘并排才不会把 Dialog 撑爆；
+#   * 图标 16 → height 16：原尺寸，与 9px 的文字同一行刚好是一个图标的大小；
+#   * 柔光 256×32 → height 12：渲染成 96×12 的一条光带。
+# `ascent` 取 height（整块都在基线之上），这样它和同一行的文字、其它字形按基线对齐，不会互相错位。
+#
+# 新增 / 改动请先改 `tools/bake_armmode_font.py` 再重跑它，别只改 PNG。
+images:
+  # ---- 当前模式的盘（亮金盘 + 深刻印） ----
+  create:armmode_badge_current_round_robin:
+    height: 32
+    ascent: 32
+    font: create:armmode
+    file: create:font/armmode/badge_current_round_robin.png
+    char: '\ue400'
+
+  create:armmode_badge_current_forced_round_robin:
+    height: 32
+    ascent: 32
+    font: create:armmode
+    file: create:font/armmode/badge_current_forced_round_robin.png
+    char: '\ue401'
+
+  create:armmode_badge_current_prefer_first:
+    height: 32
+    ascent: 32
+    font: create:armmode
+    file: create:font/armmode/badge_current_prefer_first.png
+    char: '\ue402'
+
+  # ---- 其余模式的盘（暗盘 + 暖金刻印） ----
+  create:armmode_badge_idle_round_robin:
+    height: 32
+    ascent: 32
+    font: create:armmode
+    file: create:font/armmode/badge_idle_round_robin.png
+    char: '\ue403'
+
+  create:armmode_badge_idle_forced_round_robin:
+    height: 32
+    ascent: 32
+    font: create:armmode
+    file: create:font/armmode/badge_idle_forced_round_robin.png
+    char: '\ue404'
+
+  create:armmode_badge_idle_prefer_first:
+    height: 32
+    ascent: 32
+    font: create:armmode
+    file: create:font/armmode/badge_idle_prefer_first.png
+    char: '\ue405'
+
+  # ---- 模式图标（标题 / 按钮） ----
+  create:armmode_icon_round_robin:
+    height: 16
+    ascent: 16
+    font: create:armmode
+    file: create:font/armmode/icon_round_robin.png
+    char: '\ue406'
+
+  create:armmode_icon_forced_round_robin:
+    height: 16
+    ascent: 16
+    font: create:armmode
+    file: create:font/armmode/icon_forced_round_robin.png
+    char: '\ue407'
+
+  create:armmode_icon_prefer_first:
+    height: 16
+    ascent: 16
+    font: create:armmode
+    file: create:font/armmode/icon_prefer_first.png
+    char: '\ue408'
+
+  # ---- 面板下沿柔光带 ----
+  create:armmode_glow:
+    height: 12
+    ascent: 12
+    font: create:armmode
+    file: create:font/armmode/glow.png
+    char: '\ue409'

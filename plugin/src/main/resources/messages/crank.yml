@@ -1,0 +1,15 @@
+# MuCreate 手摇曲柄吸附文案
+#
+# 取值顺序：本文件（plugins/MuCreate/messages/crank.yml）> jar 内置默认 > 代码兜底。
+# 不放在 lang/ 下：TabooLib 会把 lang/ 里的每个文件当语种文件加载并报「语言文件类型缺失」。
+# 占位符：{host} 宿主中文名、{axis} 曲柄轴向、{hostAxis} 宿主轴向、{faces} 可点击的面。
+# 改完需重载插件生效；颜色码用 § 后接单个字符。
+
+crank:
+  snap.success: '§a手摇曲柄已对接到§e{host}§a的轴端§7（轴向 §f{axis}§7，已接入传动网；右键曲柄即可摇动）'
+  reject.occupied: '§c§e{host}§c这一侧的轴端已被占用§7（换另一侧，或先拆掉那里的东西）'
+  reject.place-failed: '§c放置失败：CraftEngine 未能放出手摇曲柄§7（确认资源包已 /ce reload all；物品未消耗）'
+  reject.already-mounted: '§c这个§e{host}§c上已经装了一个手摇曲柄§7（一个转动件只能装一个）'
+  reject.host-is-crank: '§c手摇曲柄不能再吸附到另一个曲柄上§7（曲柄本身不是可安装的转动件）'
+  reject.axis-mismatch: '§c轴向不一致：曲柄要沿§e{axis}§c轴安装，而这个§e{host}§c的自转轴是§e{hostAxis}§c；请对准它的§e{faces}§c放置'
+  reject.model-unavailable: '§c吸附失败：曲柄模型不可用§7（请检查资源包是否已加载；物品未消耗）'

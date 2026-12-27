@@ -1,0 +1,82 @@
+schema-version: 1
+id: armmode-prototype
+permission: ''
+main-menu: false
+canvas:
+  width: 400.0
+  height: 160.0
+  pixels-per-block: 42.7
+  distance: 3.0
+  depth-mode: layered
+frontend:
+  glow:
+    type: image
+    source: /armmode/glow.png
+    width: 33.8
+    height: 7.28
+    offset:
+      x: 0.0
+      y: 3.64
+      z: -2.0
+  plate-current:
+    type: image
+    source: /armmode/plate_lit.png
+    width: 12.48
+    height: 12.48
+    offset:
+      x: -7.54
+      y: 22.88
+      z: -1.0
+  plate-next:
+    type: image
+    source: /armmode/plate_dim.png
+    width: 12.48
+    height: 12.48
+    offset:
+      x: 7.54
+      y: 22.88
+      z: -1.0
+  icon-current:
+    type: image
+    source: /armmode/mode_round_robin.png
+    width: 7.738
+    height: 7.738
+    offset:
+      x: -7.54
+      y: 22.88
+      z: 1.0
+  icon-next:
+    type: image
+    source: /armmode/mode_forced_round_robin.png
+    width: 7.738
+    height: 7.738
+    offset:
+      x: 7.54
+      y: 22.88
+      z: 1.0
+  title:
+    type: text
+    content: '&#E8B464分配方法'
+    size: 4.68
+    alignment: center
+    line-width: 400
+    offset:
+      x: 0.0
+      y: 34.002
+      z: 2.0
+  value:
+    type: text
+    content: '&#8FE3D2轮询调度'
+    size: 4.68
+    alignment: center
+    line-width: 400
+    offset:
+      x: 0.0
+      y: 9.562
+      z: 2.0
+backend:
+  panel:
+    x: 0.0
+    y: 24.96
+    width: 48.36
+    height: 35.36

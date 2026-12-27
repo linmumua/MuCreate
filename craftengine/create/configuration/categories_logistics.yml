@@ -1,0 +1,9 @@
+# 传送带分类入口 —— 已并入主分类树，本文件不再定义分类。
+#
+# 历史：create:logistics_belt 曾是独立**可见**分类（当时 categories.yml 不归本模块维护，
+# belt_connector 不在任何分类里，/ce 菜单拿不到）。
+# 第 18 轮 P3 重构后，create:root → 已接入 → 物流（create:connected_logistics）已经包含
+# create:belt_connector，继续保留这里会形成「第二个可见根分类」+ 同一物品重复出现，
+# 因此移除本分类定义（**只移除配置条目，未删除文件**，保留本说明以便回溯）。
+#
+# 若将来仍需独立入口，请把新分类挂在 create:root 的 source.list 上，不要新建可见根。

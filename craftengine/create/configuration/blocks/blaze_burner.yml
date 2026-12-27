@@ -1,0 +1,56 @@
+# 烈焰人燃烧室（手写，非生成器产出）
+#
+# 形态：与 create:basin 同口径的 CE 家具（item_display + 隐形潜影贝碰撞箱）。
+#   上游是带 heat_level 方块状态的方块实体，模型是 neoforge:obj，原版客户端渲染不了；
+#   这里用 tools/obj_to_panes_json.py 精确转换的 create_blaze_campfire（38 个笼子面片 +
+#   4 个 campfire 火焰面片）。世界内不再用 create_blaze_burner_item（那是 GUI/手持图标）。
+#   小烈焰人由插件侧 BlazeBurnerDisplay 用展示实体叠在笼子中央，按 HeatLevel 切换模型。
+# 落地：模型包围盒 minY = -0.5（像素），translation.y = (8 - (-0.5)) / 16 = 0.53125。
+# 发光：上游 BlazeBurnerBlock / LitBlazeBurnerBlock 都有 getLight —— 燃烧室本身是光源，
+#   任何光照条件下都比周围亮。item_display 默认 brightness = (-1,-1)「跟随世界光照」，
+#   于是夜晚/暗处整台机器被压暗：笼子糊成一圈黑框、blaze_idle 下半部（本来就是橙棕
+#   #b78424 的木纹感色块）沉成暗橙，看起来就像「黑框 + 橙色木头」的错贴图。
+#   CE 的 item_display 元素支持 brightness.block_light / sky_light（见
+#   ItemDisplayFurnitureElementConfig：两者都 != -1 才写 BrightnessOverride），
+#   这里直接锁满 15，等价于「一直亮着的燃烧室」。
+# 行为：右键投燃料 / 加热等级 / 持久化全部在插件 machine/heat 里，CE 侧只负责外观与掉落。
+
+furniture:
+  create:blaze_burner:
+    settings:
+      item: create:blaze_burner
+      hit_times: 1
+      sounds:
+        break: minecraft:block.metal.break
+        place: minecraft:block.metal.place
+        hit: minecraft:block.metal.hit
+    variants:
+      ground:
+        loot_spawn_offset: 0,0.5,0
+        elements:
+          # create_blaze_campfire = 笼子 38 面片 + campfire 火焰 4 面片，一套静态外观。
+          # 不用 create_blaze_cage 再叠一次：两者几何完全重合，会 z-fighting。
+          - type: item_display
+            item: create:blaze_campfire_display
+            display_transform: none
+            billboard: fixed
+            translation: 0.0,0.53125,0.0
+            brightness:
+              block_light: 15
+              sky_light: 15
+        hitboxes:
+          - type: shulker
+            position: 0,0,0
+            direction: up
+            scale: 1.0
+            peek: 0
+            invisible: true
+            blocks_building: true
+            interactive: true
+            interaction_entity: true
+            can_use_item_on: true
+            can_be_hit_by_projectile: false
+    loot:
+      template: default:loot_table/furniture
+      arguments:
+        item: create:blaze_burner

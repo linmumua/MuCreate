@@ -1,0 +1,221 @@
+{
+ "credit": "extracted from create-1.21.1-6.0.10 by tools/gen_arm_parts.py",
+ "parent": "block/block",
+ "textures": {
+  "5": "create:block/mechanical_arm"
+ },
+ "elements": [
+  {
+   "name": "Joint 4",
+   "from": [
+    5.5,
+    5,
+    5
+   ],
+   "to": [
+    10.5,
+    11,
+    11
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      3,
+      7,
+      5.5
+     ],
+     "rotation": 90,
+     "texture": "#5"
+    },
+    "east": {
+     "uv": [
+      4,
+      0,
+      7,
+      3
+     ],
+     "texture": "#5"
+    },
+    "south": {
+     "uv": [
+      7,
+      3,
+      4,
+      5.5
+     ],
+     "rotation": 90,
+     "texture": "#5"
+    },
+    "west": {
+     "uv": [
+      4,
+      0,
+      7,
+      3
+     ],
+     "texture": "#5"
+    },
+    "up": {
+     "uv": [
+      7,
+      3,
+      4,
+      5.5
+     ],
+     "rotation": 90,
+     "texture": "#5"
+    },
+    "down": {
+     "uv": [
+      4,
+      3,
+      7,
+      5.5
+     ],
+     "rotation": 90,
+     "texture": "#5"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    5,
+    3
+   ],
+   "to": [
+    11,
+    11,
+    5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7,
+      0,
+      10,
+      3
+     ],
+     "texture": "#5"
+    },
+    "east": {
+     "uv": [
+      10,
+      0,
+      11,
+      3
+     ],
+     "texture": "#5"
+    },
+    "south": {
+     "uv": [
+      7,
+      0,
+      10,
+      3
+     ],
+     "texture": "#5"
+    },
+    "west": {
+     "uv": [
+      11,
+      0,
+      10,
+      3
+     ],
+     "texture": "#5"
+    },
+    "up": {
+     "uv": [
+      11,
+      0,
+      10,
+      3
+     ],
+     "rotation": 90,
+     "texture": "#5"
+    },
+    "down": {
+     "uv": [
+      10,
+      0,
+      11,
+      3
+     ],
+     "rotation": 90,
+     "texture": "#5"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    3.5,
+    2
+   ],
+   "to": [
+    9,
+    12.5,
+    4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      11.5,
+      0,
+      12.5,
+      4.5
+     ],
+     "texture": "#5"
+    },
+    "east": {
+     "uv": [
+      11.5,
+      0,
+      12.5,
+      4.5
+     ],
+     "texture": "#5"
+    },
+    "south": {
+     "uv": [
+      11.5,
+      0,
+      12.5,
+      4.5
+     ],
+     "texture": "#5"
+    },
+    "west": {
+     "uv": [
+      11.5,
+      0,
+      12.5,
+      4.5
+     ],
+     "texture": "#5"
+    },
+    "up": {
+     "uv": [
+      11.5,
+      4.5,
+      12.5,
+      5.5
+     ],
+     "texture": "#5"
+    },
+    "down": {
+     "uv": [
+      11.5,
+      4.5,
+      12.5,
+      5.5
+     ],
+     "rotation": 90,
+     "texture": "#5"
+    }
+   }
+  }
+ ]
+}

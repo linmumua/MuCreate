@@ -1,0 +1,603 @@
+{
+ "schema-version": 1,
+ "id": "create_toolbox",
+ "permission": "create.use",
+ "main-menu": false,
+ "canvas": {
+  "width": 800.0,
+  "height": 450.0,
+  "pixels-per-block": 42.7,
+  "distance": 2.0
+ },
+ "frontend": {
+  "backdrop": {
+   "type": "rectangle",
+   "width": 220.416,
+   "height": 137.76,
+   "color": "#101010",
+   "offset": {
+    "x": 0.0,
+    "y": 6.888,
+    "z": -3
+   },
+   "opacity": 170
+  },
+  "panel": {
+   "type": "image",
+   "source": "/panel_toolbox.png",
+   "offset": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": -2
+   },
+   "width": 151.936,
+   "height": 119.861
+  },
+  "slot-bg-0-0": {
+   "type": "rectangle",
+   "width": 13.349,
+   "height": 14.832,
+   "color": "#8B8B8B",
+   "offset": {
+    "x": -61.738,
+    "y": 38.285,
+    "z": -1
+   },
+   "opacity": 200
+  },
+  "slot-bg-0-1": {
+   "type": "rectangle",
+   "width": 13.349,
+   "height": 14.832,
+   "color": "#8B8B8B",
+   "offset": {
+    "x": -46.721,
+    "y": 38.285,
+    "z": -1
+   },
+   "opacity": 200
+  },
+  "slot-bg-0-2": {
+   "type": "rectangle",
+   "width": 13.349,
+   "height": 14.832,
+   "color": "#8B8B8B",
+   "offset": {
+    "x": -31.703,
+    "y": 38.285,
+    "z": -1
+   },
+   "opacity": 200
+  },
+  "slot-bg-1-0": {
+   "type": "rectangle",
+   "width": 13.349,
+   "height": 14.832,
+   "color": "#8B8B8B",
+   "offset": {
+    "x": -61.738,
+    "y": 23.268,
+    "z": -1
+   },
+   "opacity": 200
+  },
+  "slot-bg-1-1": {
+   "type": "rectangle",
+   "width": 13.349,
+   "height": 14.832,
+   "color": "#8B8B8B",
+   "offset": {
+    "x": -46.721,
+    "y": 23.268,
+    "z": -1
+   },
+   "opacity": 200
+  },
+  "slot-bg-1-2": {
+   "type": "rectangle",
+   "width": 13.349,
+   "height": 14.832,
+   "color": "#8B8B8B",
+   "offset": {
+    "x": -31.703,
+    "y": 23.268,
+    "z": -1
+   },
+   "opacity": 200
+  },
+  "slot-bg-2-0": {
+   "type": "rectangle",
+   "width": 13.349,
+   "height": 14.832,
+   "color": "#8B8B8B",
+   "offset": {
+    "x": -61.738,
+    "y": 8.25,
+    "z": -1
+   },
+   "opacity": 200
+  },
+  "slot-bg-2-1": {
+   "type": "rectangle",
+   "width": 13.349,
+   "height": 14.832,
+   "color": "#8B8B8B",
+   "offset": {
+    "x": -46.721,
+    "y": 8.25,
+    "z": -1
+   },
+   "opacity": 200
+  },
+  "slot-bg-2-2": {
+   "type": "rectangle",
+   "width": 13.349,
+   "height": 14.832,
+   "color": "#8B8B8B",
+   "offset": {
+    "x": -31.703,
+    "y": 8.25,
+    "z": -1
+   },
+   "opacity": 200
+  },
+  "item-0-0": {
+   "type": "item",
+   "material": "create:cogwheel",
+   "context": "GUI",
+   "offset": {
+    "x": -60.339,
+    "y": 36.692,
+    "z": 1
+   },
+   "scale": {
+    "x": 13.699,
+    "y": 13.699,
+    "z": 1
+   }
+  },
+  "item-0-1": {
+   "type": "item",
+   "material": "create:shaft",
+   "context": "GUI",
+   "offset": {
+    "x": -45.662,
+    "y": 36.692,
+    "z": 1
+   },
+   "scale": {
+    "x": 13.699,
+    "y": 13.699,
+    "z": 1
+   }
+  },
+  "item-0-2": {
+   "type": "item",
+   "material": "create:gearbox",
+   "context": "GUI",
+   "offset": {
+    "x": -30.985,
+    "y": 36.692,
+    "z": 1
+   },
+   "scale": {
+    "x": 13.699,
+    "y": 13.699,
+    "z": 1
+   }
+  },
+  "item-1-0": {
+   "type": "item",
+   "material": "create:andesite_casing",
+   "context": "GUI",
+   "offset": {
+    "x": -60.339,
+    "y": 22.015,
+    "z": 1
+   },
+   "scale": {
+    "x": 13.699,
+    "y": 13.699,
+    "z": 1
+   }
+  },
+  "item-1-1": {
+   "type": "item",
+   "material": "create:large_cogwheel",
+   "context": "GUI",
+   "offset": {
+    "x": -45.662,
+    "y": 22.015,
+    "z": 1
+   },
+   "scale": {
+    "x": 13.699,
+    "y": 13.699,
+    "z": 1
+   }
+  },
+  "item-1-2": {
+   "type": "item",
+   "material": "create:brass_casing",
+   "context": "GUI",
+   "offset": {
+    "x": -30.985,
+    "y": 22.015,
+    "z": 1
+   },
+   "scale": {
+    "x": 13.699,
+    "y": 13.699,
+    "z": 1
+   }
+  },
+  "item-2-0": {
+   "type": "item",
+   "material": "create:copper_casing",
+   "context": "GUI",
+   "offset": {
+    "x": -60.339,
+    "y": 7.338,
+    "z": 1
+   },
+   "scale": {
+    "x": 13.699,
+    "y": 13.699,
+    "z": 1
+   }
+  },
+  "item-2-1": {
+   "type": "item",
+   "material": "minecraft:iron_ingot",
+   "context": "GUI",
+   "offset": {
+    "x": -45.662,
+    "y": 7.338,
+    "z": 1
+   },
+   "scale": {
+    "x": 13.699,
+    "y": 13.699,
+    "z": 1
+   }
+  },
+  "item-2-2": {
+   "type": "item",
+   "material": "minecraft:gold_ingot",
+   "context": "GUI",
+   "offset": {
+    "x": -30.985,
+    "y": 7.338,
+    "z": 1
+   },
+   "scale": {
+    "x": 13.699,
+    "y": 13.699,
+    "z": 1
+   }
+  },
+  "title": {
+   "type": "text",
+   "content": "&#404040工具箱",
+   "size": 2.341,
+   "alignment": "center",
+   "line-width": 400,
+   "offset": {
+    "x": -62.941,
+    "y": 51.207,
+    "z": 2
+   }
+  },
+  "hint": {
+   "type": "text",
+   "content": "&#5A5A5A右键槽位拖拽",
+   "size": 2.081,
+   "alignment": "center",
+   "line-width": 400,
+   "offset": {
+    "x": 0.0,
+    "y": 59.818,
+    "z": 2
+   }
+  }
+ },
+ "backend": {
+  "slot-0-0": {
+   "x": -61.03,
+   "y": 37.113,
+   "width": 13.196,
+   "height": 13.196,
+   "tooltip": [
+    "&#404040槽位 [0,0]",
+    "&#5A5A5A右键：拿起 / 放下"
+   ],
+   "actions": {
+    "right": [
+     "play-animation: drag-pick-0-0"
+    ],
+    "shift-right": [
+     "play-animation: drag-return-0-0"
+    ]
+   }
+  },
+  "drop-0-0": {
+   "x": 88.805,
+   "y": 51.958,
+   "width": 13.196,
+   "height": 13.196,
+   "tooltip": [
+    "&#404040拖到这里放下",
+    "&#5A5A5A右键：归位"
+   ],
+   "actions": {
+    "right": [
+     "play-animation: drag-return-0-0"
+    ]
+   }
+  },
+  "slot-0-1": {
+   "x": -46.185,
+   "y": 37.113,
+   "width": 13.196,
+   "height": 13.196,
+   "tooltip": [
+    "&#404040槽位 [0,1]",
+    "&#5A5A5A右键：拿起 / 放下"
+   ],
+   "actions": {
+    "right": [
+     "play-animation: drag-pick-0-1"
+    ],
+    "shift-right": [
+     "play-animation: drag-return-0-1"
+    ]
+   }
+  },
+  "drop-0-1": {
+   "x": 88.805,
+   "y": 36.634,
+   "width": 13.196,
+   "height": 13.196,
+   "tooltip": [
+    "&#404040拖到这里放下",
+    "&#5A5A5A右键：归位"
+   ],
+   "actions": {
+    "right": [
+     "play-animation: drag-return-0-1"
+    ]
+   }
+  },
+  "slot-0-2": {
+   "x": -31.34,
+   "y": 37.113,
+   "width": 13.196,
+   "height": 13.196,
+   "tooltip": [
+    "&#404040槽位 [0,2]",
+    "&#5A5A5A右键：拿起 / 放下"
+   ],
+   "actions": {
+    "right": [
+     "play-animation: drag-pick-0-2"
+    ],
+    "shift-right": [
+     "play-animation: drag-return-0-2"
+    ]
+   }
+  },
+  "drop-0-2": {
+   "x": 88.805,
+   "y": 21.31,
+   "width": 13.196,
+   "height": 13.196,
+   "tooltip": [
+    "&#404040拖到这里放下",
+    "&#5A5A5A右键：归位"
+   ],
+   "actions": {
+    "right": [
+     "play-animation: drag-return-0-2"
+    ]
+   }
+  },
+  "slot-1-0": {
+   "x": -61.03,
+   "y": 22.268,
+   "width": 13.196,
+   "height": 13.196,
+   "tooltip": [
+    "&#404040槽位 [1,0]",
+    "&#5A5A5A右键：拿起 / 放下"
+   ],
+   "actions": {
+    "right": [
+     "play-animation: drag-pick-1-0"
+    ],
+    "shift-right": [
+     "play-animation: drag-return-1-0"
+    ]
+   }
+  },
+  "drop-1-0": {
+   "x": 104.129,
+   "y": 51.958,
+   "width": 13.196,
+   "height": 13.196,
+   "tooltip": [
+    "&#404040拖到这里放下",
+    "&#5A5A5A右键：归位"
+   ],
+   "actions": {
+    "right": [
+     "play-animation: drag-return-1-0"
+    ]
+   }
+  },
+  "slot-1-1": {
+   "x": -46.185,
+   "y": 22.268,
+   "width": 13.196,
+   "height": 13.196,
+   "tooltip": [
+    "&#404040槽位 [1,1]",
+    "&#5A5A5A右键：拿起 / 放下"
+   ],
+   "actions": {
+    "right": [
+     "play-animation: drag-pick-1-1"
+    ],
+    "shift-right": [
+     "play-animation: drag-return-1-1"
+    ]
+   }
+  },
+  "drop-1-1": {
+   "x": 104.129,
+   "y": 36.634,
+   "width": 13.196,
+   "height": 13.196,
+   "tooltip": [
+    "&#404040拖到这里放下",
+    "&#5A5A5A右键：归位"
+   ],
+   "actions": {
+    "right": [
+     "play-animation: drag-return-1-1"
+    ]
+   }
+  },
+  "slot-1-2": {
+   "x": -31.34,
+   "y": 22.268,
+   "width": 13.196,
+   "height": 13.196,
+   "tooltip": [
+    "&#404040槽位 [1,2]",
+    "&#5A5A5A右键：拿起 / 放下"
+   ],
+   "actions": {
+    "right": [
+     "play-animation: drag-pick-1-2"
+    ],
+    "shift-right": [
+     "play-animation: drag-return-1-2"
+    ]
+   }
+  },
+  "drop-1-2": {
+   "x": 104.129,
+   "y": 21.31,
+   "width": 13.196,
+   "height": 13.196,
+   "tooltip": [
+    "&#404040拖到这里放下",
+    "&#5A5A5A右键：归位"
+   ],
+   "actions": {
+    "right": [
+     "play-animation: drag-return-1-2"
+    ]
+   }
+  },
+  "slot-2-0": {
+   "x": -61.03,
+   "y": 7.423,
+   "width": 13.196,
+   "height": 13.196,
+   "tooltip": [
+    "&#404040槽位 [2,0]",
+    "&#5A5A5A右键：拿起 / 放下"
+   ],
+   "actions": {
+    "right": [
+     "play-animation: drag-pick-2-0"
+    ],
+    "shift-right": [
+     "play-animation: drag-return-2-0"
+    ]
+   }
+  },
+  "drop-2-0": {
+   "x": 119.454,
+   "y": 51.958,
+   "width": 13.196,
+   "height": 13.196,
+   "tooltip": [
+    "&#404040拖到这里放下",
+    "&#5A5A5A右键：归位"
+   ],
+   "actions": {
+    "right": [
+     "play-animation: drag-return-2-0"
+    ]
+   }
+  },
+  "slot-2-1": {
+   "x": -46.185,
+   "y": 7.423,
+   "width": 13.196,
+   "height": 13.196,
+   "tooltip": [
+    "&#404040槽位 [2,1]",
+    "&#5A5A5A右键：拿起 / 放下"
+   ],
+   "actions": {
+    "right": [
+     "play-animation: drag-pick-2-1"
+    ],
+    "shift-right": [
+     "play-animation: drag-return-2-1"
+    ]
+   }
+  },
+  "drop-2-1": {
+   "x": 119.454,
+   "y": 36.634,
+   "width": 13.196,
+   "height": 13.196,
+   "tooltip": [
+    "&#404040拖到这里放下",
+    "&#5A5A5A右键：归位"
+   ],
+   "actions": {
+    "right": [
+     "play-animation: drag-return-2-1"
+    ]
+   }
+  },
+  "slot-2-2": {
+   "x": -31.34,
+   "y": 7.423,
+   "width": 13.196,
+   "height": 13.196,
+   "tooltip": [
+    "&#404040槽位 [2,2]",
+    "&#5A5A5A右键：拿起 / 放下"
+   ],
+   "actions": {
+    "right": [
+     "play-animation: drag-pick-2-2"
+    ],
+    "shift-right": [
+     "play-animation: drag-return-2-2"
+    ]
+   }
+  },
+  "drop-2-2": {
+   "x": 119.454,
+   "y": 21.31,
+   "width": 13.196,
+   "height": 13.196,
+   "tooltip": [
+    "&#404040拖到这里放下",
+    "&#5A5A5A右键：归位"
+   ],
+   "actions": {
+    "right": [
+     "play-animation: drag-return-2-2"
+    ]
+   }
+  }
+ }
+}

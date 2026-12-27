@@ -1,0 +1,2283 @@
+# 碰撞载体方块（手写，非生成器产出）
+#
+# 这些方块**客户端不画任何几何**（transparent: true 清空原版模型），只在服务端提供真实碰撞。
+# 视觉由插件侧的包显示（A4 sail/** 与 A2 传送带）负责，CE 侧只保留「能站、能挡、能红石隔离」的载体身份。
+#
+# 口径（与 blocks/components.yml 已跑通的透明载体一致）：
+#   * 复用同一个被清空模型的原版状态桶 non_tintable_leaves[id=transparent]，
+#     与已上线的 cogwheel / shaft / gearbox 等 5 个传动件、以及 generated.yml 的其它传动件共用；
+#     **核对结果：该桶当时已被 47 个自定义方块共用**（同一 type + 同一 id 即同一个原版状态；
+#     此后 mechanical_arm 改为固定前态、不再计入，见文件末尾机械件段），
+#     因此 belt_cell 加入**不新增任何原版状态占用**，不会去抢玩家可触及的完整方块状态
+#     （不是随手选 stone / barrier 之类）。这就是 CE 已有的「可分配完整碰撞状态」机制：
+#     `auto_state: {type, id}` 由插件从状态组里分配/复用，而不是手写一个具体的原版状态串。
+#   * transparent: true 去掉方块自身模型；碰撞来自原版方块形状（non_tintable_leaves 是完整立方体，
+#     碰撞即整格 1×1×1），不由 CE 伪造；
+#   * is_suffocating / is_view_blocking / can_occlude / is_redstone_conductor 全关：
+#     载体不该让玩家窒息、不该挡视线、不该剔除邻面、也不该把红石信号传过去；
+#   * push_reaction: IMMOVEABLE —— 活塞不可推不可拉。
+#     旧名 `BLOCK` 与之等价（CE block/settings 表：IMMOVEABLE ← BLOCK），这里用当前正式名。
+#
+# ⚠ 帆载体的原版状态占用（已按 26.3 反编译源码逐行核实，不是推测）
+#
+# 六态固定绑定 minecraft:iron_trapdoor 的 6 个具体状态，AABB 逐条对齐原版 TrapDoorBlock：
+#   BOTTOM_AABB       (0,0,0 → 16,3,16)      ← up
+#   TOP_AABB          (0,13,0 → 16,16,16)    ← down
+#   NORTH_OPEN_AABB   (0,0,13 → 16,16,16)    ← north
+#   SOUTH_OPEN_AABB   (0,0,0 → 16,16,3)      ← south
+#   WEST_OPEN_AABB    (13,0,0 → 16,16,16)    ← west
+#   EAST_OPEN_AABB    (0,0,0 → 3,16,16)      ← east
+#
+# 关键事实（源码依据，`.tmp_r18/mcsrc` = server-26.3.jar + CFR）：
+#   1. BlockSetType.IRON = (canOpenByHand=false, canOpenWithWindCharge=false)
+#      → TrapDoorBlock.useWithoutItem 在 `!type.canOpenByHand()` 时直接 return PASS，
+#        铁活板门**不能手开**；onExplosionHit 也要求 canOpenByWindCharge() → **风弹也不能开**。
+#   2. neighborChanged：`signal = hasNeighborSignal`，先 setValue(OPEN, signal) 再 setValue(POWERED, signal)
+#      → 红石路径恒满足 **OPEN == POWERED**。
+#   3. getStateForPlacement：只有 `hasNeighborSignal` 为真时才设 (OPEN=true, POWERED=true)，
+#      否则保持默认 (OPEN=false, POWERED=false) → 放置路径同样恒满足 **OPEN == POWERED**。
+#   4. 只有木系活板门（canOpenByHand=true）会经 toggle() 里的 `state.cycle(OPEN)` 产生
+#      open=true/powered=false；IRON 走不到那条分支。
+#
+# 结论：本文件绑定的 6 个状态全部是 **open ≠ powered 的不一致组合**，因此
+#   **不在普通玩法（放置 / 手开 / 风弹 / 红石）的可达状态集合内** ——
+#   普通玩家盖房子放下的铁活板门是 (open=false,powered=false)，
+#   被红石打开的则是 (open=true,powered=true)，两者都不与这里冲突。
+#
+# 残余风险（不承诺兼容，只如实列出）：这些状态仍可由 /setblock、结构方块/NBT 结构、
+#   世界生成或其它插件直接写 BlockData 造出来；那类**已存在的**方块会被本包接管外观而看不见。
+#   因此实机核对要查的是「有没有管理员/结构/其它插件造过这几个状态」，
+#   而不是「普通建筑里常不常见」。若该风险不可接受，回退方案是把 open 系列换到
+#   (open=true,powered=true) 的另一半状态（AABB 完全相同），或改用第二种活板门材质。
+#
+# 另：本方块**不挂任何 CE block behavior**（不加 trapdoor_block），
+#   所以右键/红石都不会改它的外观状态 —— 这正是「运行期不能改形」的实现方式。
+#   16 色共用同一组 6 个状态是刻意的：CE 的 model_conflict 只在「同一状态绑了两个不同模型」时报，
+#   本组外观全部无模型，故共享不产生模型冲突；服务端真实状态由 CE 自己的状态池分配，
+#   与这里的原版视觉状态不是同一件事。
+
+blocks:
+  # ------------------------------------------------------------------ 传送带整格碰撞载体
+  # create:belt_cell 由 A2（传送带）在中段格做 carrier↔shaft 事务互换，提供 1×1×1 真实碰撞。
+  # 它不是家具、不是可放置装饰件，物品侧隐藏（见 items/logistics.yml 的说明与分类树的「内部件」处理）。
+  create:belt_cell:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:belt_cell
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/axe'
+      correct_tools:
+        - 'wooden_axe'
+        - 'stone_axe'
+        - 'iron_axe'
+        - 'golden_axe'
+        - 'diamond_axe'
+        - 'netherite_axe'
+    loot:
+      template: default:loot_table/self
+
+  # ------------------------------------------------------------------ 16 色风帆碰撞载体
+  # 属性 normal（模型法线）≠ 活板门 facing：normal 是「帆朝哪一面」的业务语义，
+  # 六态 → 原版状态的映射是上面那张 AABB 表，二者不互相推导。
+  # 用 normal（而非 facing）做属性名，CE 不会在放置时自动改朝向，朝向由 A4 的风帆域显式写入。
+  # ------------------------------------------------------------------ 风帆框架（与帆同一套六态载体）
+  # A4 契约：sail_frame 保持**独立身份**（独立 id、独立物品），但载体形态与 16 色帆完全一致 ——
+  # 同样是六态 normal + 固定原版活板门状态 + transparent: true，碰撞来自原版薄板 AABB。
+  # 「独立身份」指的是 id / 物品 / 合成配方各自独立，**不代表它还是家具**；
+  # 旧家具形态同样需要按下面的迁移说明处理。
+  create:sail_frame:
+    states:
+      properties:
+        normal:
+          type: direction
+          default: up
+          values:
+            - up
+            - down
+            - north
+            - south
+            - west
+            - east
+      appearances:
+        up:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        down:
+          state: 'minecraft:iron_trapdoor[facing=north,half=top,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        north:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        south:
+          state: 'minecraft:iron_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        west:
+          state: 'minecraft:iron_trapdoor[facing=west,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        east:
+          state: 'minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+      variants:
+        normal=up: { appearance: up }
+        normal=down: { appearance: down }
+        normal=north: { appearance: north }
+        normal=south: { appearance: south }
+        normal=west: { appearance: west }
+        normal=east: { appearance: east }
+    settings:
+      hardness: 1.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:sail_frame
+      instrument: bass
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+      tags:
+        - 'minecraft:mineable/axe'
+      correct_tools:
+        - 'wooden_axe'
+        - 'stone_axe'
+        - 'iron_axe'
+        - 'golden_axe'
+        - 'diamond_axe'
+        - 'netherite_axe'
+    loot:
+      template: default:loot_table/self
+
+  create:white_sail:
+    states:
+      properties:
+        normal:
+          type: direction
+          default: up
+          values:
+            - up
+            - down
+            - north
+            - south
+            - west
+            - east
+      appearances:
+        up:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        down:
+          state: 'minecraft:iron_trapdoor[facing=north,half=top,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        north:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        south:
+          state: 'minecraft:iron_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        west:
+          state: 'minecraft:iron_trapdoor[facing=west,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        east:
+          state: 'minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+      variants:
+        normal=up: { appearance: up }
+        normal=down: { appearance: down }
+        normal=north: { appearance: north }
+        normal=south: { appearance: south }
+        normal=west: { appearance: west }
+        normal=east: { appearance: east }
+    settings:
+      hardness: 1.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:white_sail
+      instrument: bass
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+      tags:
+        - 'minecraft:mineable/axe'
+      correct_tools:
+        - 'wooden_axe'
+        - 'stone_axe'
+        - 'iron_axe'
+        - 'golden_axe'
+        - 'diamond_axe'
+        - 'netherite_axe'
+    loot:
+      template: default:loot_table/self
+
+  create:orange_sail:
+    states:
+      properties:
+        normal:
+          type: direction
+          default: up
+          values:
+            - up
+            - down
+            - north
+            - south
+            - west
+            - east
+      appearances:
+        up:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        down:
+          state: 'minecraft:iron_trapdoor[facing=north,half=top,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        north:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        south:
+          state: 'minecraft:iron_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        west:
+          state: 'minecraft:iron_trapdoor[facing=west,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        east:
+          state: 'minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+      variants:
+        normal=up: { appearance: up }
+        normal=down: { appearance: down }
+        normal=north: { appearance: north }
+        normal=south: { appearance: south }
+        normal=west: { appearance: west }
+        normal=east: { appearance: east }
+    settings:
+      hardness: 1.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:orange_sail
+      instrument: bass
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+      tags:
+        - 'minecraft:mineable/axe'
+      correct_tools:
+        - 'wooden_axe'
+        - 'stone_axe'
+        - 'iron_axe'
+        - 'golden_axe'
+        - 'diamond_axe'
+        - 'netherite_axe'
+    loot:
+      template: default:loot_table/self
+
+  create:magenta_sail:
+    states:
+      properties:
+        normal:
+          type: direction
+          default: up
+          values:
+            - up
+            - down
+            - north
+            - south
+            - west
+            - east
+      appearances:
+        up:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        down:
+          state: 'minecraft:iron_trapdoor[facing=north,half=top,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        north:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        south:
+          state: 'minecraft:iron_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        west:
+          state: 'minecraft:iron_trapdoor[facing=west,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        east:
+          state: 'minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+      variants:
+        normal=up: { appearance: up }
+        normal=down: { appearance: down }
+        normal=north: { appearance: north }
+        normal=south: { appearance: south }
+        normal=west: { appearance: west }
+        normal=east: { appearance: east }
+    settings:
+      hardness: 1.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:magenta_sail
+      instrument: bass
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+      tags:
+        - 'minecraft:mineable/axe'
+      correct_tools:
+        - 'wooden_axe'
+        - 'stone_axe'
+        - 'iron_axe'
+        - 'golden_axe'
+        - 'diamond_axe'
+        - 'netherite_axe'
+    loot:
+      template: default:loot_table/self
+
+  create:light_blue_sail:
+    states:
+      properties:
+        normal:
+          type: direction
+          default: up
+          values:
+            - up
+            - down
+            - north
+            - south
+            - west
+            - east
+      appearances:
+        up:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        down:
+          state: 'minecraft:iron_trapdoor[facing=north,half=top,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        north:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        south:
+          state: 'minecraft:iron_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        west:
+          state: 'minecraft:iron_trapdoor[facing=west,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        east:
+          state: 'minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+      variants:
+        normal=up: { appearance: up }
+        normal=down: { appearance: down }
+        normal=north: { appearance: north }
+        normal=south: { appearance: south }
+        normal=west: { appearance: west }
+        normal=east: { appearance: east }
+    settings:
+      hardness: 1.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:light_blue_sail
+      instrument: bass
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+      tags:
+        - 'minecraft:mineable/axe'
+      correct_tools:
+        - 'wooden_axe'
+        - 'stone_axe'
+        - 'iron_axe'
+        - 'golden_axe'
+        - 'diamond_axe'
+        - 'netherite_axe'
+    loot:
+      template: default:loot_table/self
+
+  create:yellow_sail:
+    states:
+      properties:
+        normal:
+          type: direction
+          default: up
+          values:
+            - up
+            - down
+            - north
+            - south
+            - west
+            - east
+      appearances:
+        up:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        down:
+          state: 'minecraft:iron_trapdoor[facing=north,half=top,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        north:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        south:
+          state: 'minecraft:iron_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        west:
+          state: 'minecraft:iron_trapdoor[facing=west,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        east:
+          state: 'minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+      variants:
+        normal=up: { appearance: up }
+        normal=down: { appearance: down }
+        normal=north: { appearance: north }
+        normal=south: { appearance: south }
+        normal=west: { appearance: west }
+        normal=east: { appearance: east }
+    settings:
+      hardness: 1.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:yellow_sail
+      instrument: bass
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+      tags:
+        - 'minecraft:mineable/axe'
+      correct_tools:
+        - 'wooden_axe'
+        - 'stone_axe'
+        - 'iron_axe'
+        - 'golden_axe'
+        - 'diamond_axe'
+        - 'netherite_axe'
+    loot:
+      template: default:loot_table/self
+
+  create:lime_sail:
+    states:
+      properties:
+        normal:
+          type: direction
+          default: up
+          values:
+            - up
+            - down
+            - north
+            - south
+            - west
+            - east
+      appearances:
+        up:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        down:
+          state: 'minecraft:iron_trapdoor[facing=north,half=top,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        north:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        south:
+          state: 'minecraft:iron_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        west:
+          state: 'minecraft:iron_trapdoor[facing=west,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        east:
+          state: 'minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+      variants:
+        normal=up: { appearance: up }
+        normal=down: { appearance: down }
+        normal=north: { appearance: north }
+        normal=south: { appearance: south }
+        normal=west: { appearance: west }
+        normal=east: { appearance: east }
+    settings:
+      hardness: 1.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:lime_sail
+      instrument: bass
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+      tags:
+        - 'minecraft:mineable/axe'
+      correct_tools:
+        - 'wooden_axe'
+        - 'stone_axe'
+        - 'iron_axe'
+        - 'golden_axe'
+        - 'diamond_axe'
+        - 'netherite_axe'
+    loot:
+      template: default:loot_table/self
+
+  create:pink_sail:
+    states:
+      properties:
+        normal:
+          type: direction
+          default: up
+          values:
+            - up
+            - down
+            - north
+            - south
+            - west
+            - east
+      appearances:
+        up:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        down:
+          state: 'minecraft:iron_trapdoor[facing=north,half=top,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        north:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        south:
+          state: 'minecraft:iron_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        west:
+          state: 'minecraft:iron_trapdoor[facing=west,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        east:
+          state: 'minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+      variants:
+        normal=up: { appearance: up }
+        normal=down: { appearance: down }
+        normal=north: { appearance: north }
+        normal=south: { appearance: south }
+        normal=west: { appearance: west }
+        normal=east: { appearance: east }
+    settings:
+      hardness: 1.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:pink_sail
+      instrument: bass
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+      tags:
+        - 'minecraft:mineable/axe'
+      correct_tools:
+        - 'wooden_axe'
+        - 'stone_axe'
+        - 'iron_axe'
+        - 'golden_axe'
+        - 'diamond_axe'
+        - 'netherite_axe'
+    loot:
+      template: default:loot_table/self
+
+  create:gray_sail:
+    states:
+      properties:
+        normal:
+          type: direction
+          default: up
+          values:
+            - up
+            - down
+            - north
+            - south
+            - west
+            - east
+      appearances:
+        up:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        down:
+          state: 'minecraft:iron_trapdoor[facing=north,half=top,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        north:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        south:
+          state: 'minecraft:iron_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        west:
+          state: 'minecraft:iron_trapdoor[facing=west,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        east:
+          state: 'minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+      variants:
+        normal=up: { appearance: up }
+        normal=down: { appearance: down }
+        normal=north: { appearance: north }
+        normal=south: { appearance: south }
+        normal=west: { appearance: west }
+        normal=east: { appearance: east }
+    settings:
+      hardness: 1.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:gray_sail
+      instrument: bass
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+      tags:
+        - 'minecraft:mineable/axe'
+      correct_tools:
+        - 'wooden_axe'
+        - 'stone_axe'
+        - 'iron_axe'
+        - 'golden_axe'
+        - 'diamond_axe'
+        - 'netherite_axe'
+    loot:
+      template: default:loot_table/self
+
+  create:light_gray_sail:
+    states:
+      properties:
+        normal:
+          type: direction
+          default: up
+          values:
+            - up
+            - down
+            - north
+            - south
+            - west
+            - east
+      appearances:
+        up:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        down:
+          state: 'minecraft:iron_trapdoor[facing=north,half=top,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        north:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        south:
+          state: 'minecraft:iron_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        west:
+          state: 'minecraft:iron_trapdoor[facing=west,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        east:
+          state: 'minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+      variants:
+        normal=up: { appearance: up }
+        normal=down: { appearance: down }
+        normal=north: { appearance: north }
+        normal=south: { appearance: south }
+        normal=west: { appearance: west }
+        normal=east: { appearance: east }
+    settings:
+      hardness: 1.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:light_gray_sail
+      instrument: bass
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+      tags:
+        - 'minecraft:mineable/axe'
+      correct_tools:
+        - 'wooden_axe'
+        - 'stone_axe'
+        - 'iron_axe'
+        - 'golden_axe'
+        - 'diamond_axe'
+        - 'netherite_axe'
+    loot:
+      template: default:loot_table/self
+
+  create:cyan_sail:
+    states:
+      properties:
+        normal:
+          type: direction
+          default: up
+          values:
+            - up
+            - down
+            - north
+            - south
+            - west
+            - east
+      appearances:
+        up:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        down:
+          state: 'minecraft:iron_trapdoor[facing=north,half=top,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        north:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        south:
+          state: 'minecraft:iron_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        west:
+          state: 'minecraft:iron_trapdoor[facing=west,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        east:
+          state: 'minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+      variants:
+        normal=up: { appearance: up }
+        normal=down: { appearance: down }
+        normal=north: { appearance: north }
+        normal=south: { appearance: south }
+        normal=west: { appearance: west }
+        normal=east: { appearance: east }
+    settings:
+      hardness: 1.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:cyan_sail
+      instrument: bass
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+      tags:
+        - 'minecraft:mineable/axe'
+      correct_tools:
+        - 'wooden_axe'
+        - 'stone_axe'
+        - 'iron_axe'
+        - 'golden_axe'
+        - 'diamond_axe'
+        - 'netherite_axe'
+    loot:
+      template: default:loot_table/self
+
+  create:purple_sail:
+    states:
+      properties:
+        normal:
+          type: direction
+          default: up
+          values:
+            - up
+            - down
+            - north
+            - south
+            - west
+            - east
+      appearances:
+        up:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        down:
+          state: 'minecraft:iron_trapdoor[facing=north,half=top,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        north:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        south:
+          state: 'minecraft:iron_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        west:
+          state: 'minecraft:iron_trapdoor[facing=west,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        east:
+          state: 'minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+      variants:
+        normal=up: { appearance: up }
+        normal=down: { appearance: down }
+        normal=north: { appearance: north }
+        normal=south: { appearance: south }
+        normal=west: { appearance: west }
+        normal=east: { appearance: east }
+    settings:
+      hardness: 1.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:purple_sail
+      instrument: bass
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+      tags:
+        - 'minecraft:mineable/axe'
+      correct_tools:
+        - 'wooden_axe'
+        - 'stone_axe'
+        - 'iron_axe'
+        - 'golden_axe'
+        - 'diamond_axe'
+        - 'netherite_axe'
+    loot:
+      template: default:loot_table/self
+
+  create:blue_sail:
+    states:
+      properties:
+        normal:
+          type: direction
+          default: up
+          values:
+            - up
+            - down
+            - north
+            - south
+            - west
+            - east
+      appearances:
+        up:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        down:
+          state: 'minecraft:iron_trapdoor[facing=north,half=top,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        north:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        south:
+          state: 'minecraft:iron_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        west:
+          state: 'minecraft:iron_trapdoor[facing=west,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        east:
+          state: 'minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+      variants:
+        normal=up: { appearance: up }
+        normal=down: { appearance: down }
+        normal=north: { appearance: north }
+        normal=south: { appearance: south }
+        normal=west: { appearance: west }
+        normal=east: { appearance: east }
+    settings:
+      hardness: 1.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:blue_sail
+      instrument: bass
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+      tags:
+        - 'minecraft:mineable/axe'
+      correct_tools:
+        - 'wooden_axe'
+        - 'stone_axe'
+        - 'iron_axe'
+        - 'golden_axe'
+        - 'diamond_axe'
+        - 'netherite_axe'
+    loot:
+      template: default:loot_table/self
+
+  create:brown_sail:
+    states:
+      properties:
+        normal:
+          type: direction
+          default: up
+          values:
+            - up
+            - down
+            - north
+            - south
+            - west
+            - east
+      appearances:
+        up:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        down:
+          state: 'minecraft:iron_trapdoor[facing=north,half=top,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        north:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        south:
+          state: 'minecraft:iron_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        west:
+          state: 'minecraft:iron_trapdoor[facing=west,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        east:
+          state: 'minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+      variants:
+        normal=up: { appearance: up }
+        normal=down: { appearance: down }
+        normal=north: { appearance: north }
+        normal=south: { appearance: south }
+        normal=west: { appearance: west }
+        normal=east: { appearance: east }
+    settings:
+      hardness: 1.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:brown_sail
+      instrument: bass
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+      tags:
+        - 'minecraft:mineable/axe'
+      correct_tools:
+        - 'wooden_axe'
+        - 'stone_axe'
+        - 'iron_axe'
+        - 'golden_axe'
+        - 'diamond_axe'
+        - 'netherite_axe'
+    loot:
+      template: default:loot_table/self
+
+  create:green_sail:
+    states:
+      properties:
+        normal:
+          type: direction
+          default: up
+          values:
+            - up
+            - down
+            - north
+            - south
+            - west
+            - east
+      appearances:
+        up:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        down:
+          state: 'minecraft:iron_trapdoor[facing=north,half=top,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        north:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        south:
+          state: 'minecraft:iron_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        west:
+          state: 'minecraft:iron_trapdoor[facing=west,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        east:
+          state: 'minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+      variants:
+        normal=up: { appearance: up }
+        normal=down: { appearance: down }
+        normal=north: { appearance: north }
+        normal=south: { appearance: south }
+        normal=west: { appearance: west }
+        normal=east: { appearance: east }
+    settings:
+      hardness: 1.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:green_sail
+      instrument: bass
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+      tags:
+        - 'minecraft:mineable/axe'
+      correct_tools:
+        - 'wooden_axe'
+        - 'stone_axe'
+        - 'iron_axe'
+        - 'golden_axe'
+        - 'diamond_axe'
+        - 'netherite_axe'
+    loot:
+      template: default:loot_table/self
+
+  create:red_sail:
+    states:
+      properties:
+        normal:
+          type: direction
+          default: up
+          values:
+            - up
+            - down
+            - north
+            - south
+            - west
+            - east
+      appearances:
+        up:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        down:
+          state: 'minecraft:iron_trapdoor[facing=north,half=top,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        north:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        south:
+          state: 'minecraft:iron_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        west:
+          state: 'minecraft:iron_trapdoor[facing=west,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        east:
+          state: 'minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+      variants:
+        normal=up: { appearance: up }
+        normal=down: { appearance: down }
+        normal=north: { appearance: north }
+        normal=south: { appearance: south }
+        normal=west: { appearance: west }
+        normal=east: { appearance: east }
+    settings:
+      hardness: 1.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:red_sail
+      instrument: bass
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+      tags:
+        - 'minecraft:mineable/axe'
+      correct_tools:
+        - 'wooden_axe'
+        - 'stone_axe'
+        - 'iron_axe'
+        - 'golden_axe'
+        - 'diamond_axe'
+        - 'netherite_axe'
+    loot:
+      template: default:loot_table/self
+
+  create:black_sail:
+    states:
+      properties:
+        normal:
+          type: direction
+          default: up
+          values:
+            - up
+            - down
+            - north
+            - south
+            - west
+            - east
+      appearances:
+        up:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        down:
+          state: 'minecraft:iron_trapdoor[facing=north,half=top,open=false,powered=true,waterlogged=false]'
+          transparent: true
+        north:
+          state: 'minecraft:iron_trapdoor[facing=north,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        south:
+          state: 'minecraft:iron_trapdoor[facing=south,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        west:
+          state: 'minecraft:iron_trapdoor[facing=west,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+        east:
+          state: 'minecraft:iron_trapdoor[facing=east,half=bottom,open=true,powered=false,waterlogged=false]'
+          transparent: true
+      variants:
+        normal=up: { appearance: up }
+        normal=down: { appearance: down }
+        normal=north: { appearance: north }
+        normal=south: { appearance: south }
+        normal=west: { appearance: west }
+        normal=east: { appearance: east }
+    settings:
+      hardness: 1.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:black_sail
+      instrument: bass
+      sounds:
+        break: minecraft:block.wool.break
+        step: minecraft:block.wool.step
+        place: minecraft:block.wool.place
+        hit: minecraft:block.wool.hit
+        fall: minecraft:block.wool.fall
+      tags:
+        - 'minecraft:mineable/axe'
+      correct_tools:
+        - 'wooden_axe'
+        - 'stone_axe'
+        - 'iron_axe'
+        - 'golden_axe'
+        - 'diamond_axe'
+        - 'netherite_axe'
+    loot:
+      template: default:loot_table/self
+
+  # ------------------------------------------------------------------ 座椅 / 工具箱 / 邮箱（透明整格载体）
+  # 由 preserve/** 的包显示提供视觉，CE 侧只承担「整格碰撞 + 可放置身份」。
+  #
+  # 为什么是整格 1×1×1：用户已明确允许座椅碰撞盒由 0.98 提到 1.0（与工具箱/邮箱一致），
+  # 三者统一成完整立方体状态桶，避免同一批家具出现三种碰撞高度。
+  #
+  # 为什么**不挂 seat_block / storage_block**：这两个 CE 行为在本插件里都是"占位未实现"
+  # （见 behavior/behaviors/SeatBehavior.kt、StorageBehavior.kt 的 KDoc）。
+  # 给方块挂上去只会制造"看起来能坐/能存"的假象。真正的坐姿与存取由插件托管层实现，
+  # 配置侧保持零行为 —— 这也符合"不以空 Behavior 当完成"的要求。
+  #
+  # 桌布**不在**这一类：桌布必须零碰撞，不能配整格方块（见文件末尾说明）。
+  create:white_seat:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 1.5
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:white_seat
+    loot:
+      template: default:loot_table/self
+  create:orange_seat:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 1.5
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:orange_seat
+    loot:
+      template: default:loot_table/self
+  create:magenta_seat:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 1.5
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:magenta_seat
+    loot:
+      template: default:loot_table/self
+  create:light_blue_seat:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 1.5
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:light_blue_seat
+    loot:
+      template: default:loot_table/self
+  create:yellow_seat:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 1.5
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:yellow_seat
+    loot:
+      template: default:loot_table/self
+  create:lime_seat:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 1.5
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:lime_seat
+    loot:
+      template: default:loot_table/self
+  create:pink_seat:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 1.5
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:pink_seat
+    loot:
+      template: default:loot_table/self
+  create:gray_seat:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 1.5
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:gray_seat
+    loot:
+      template: default:loot_table/self
+  create:light_gray_seat:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 1.5
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:light_gray_seat
+    loot:
+      template: default:loot_table/self
+  create:cyan_seat:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 1.5
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:cyan_seat
+    loot:
+      template: default:loot_table/self
+  create:purple_seat:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 1.5
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:purple_seat
+    loot:
+      template: default:loot_table/self
+  create:blue_seat:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 1.5
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:blue_seat
+    loot:
+      template: default:loot_table/self
+  create:brown_seat:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 1.5
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:brown_seat
+    loot:
+      template: default:loot_table/self
+  create:green_seat:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 1.5
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:green_seat
+    loot:
+      template: default:loot_table/self
+  create:red_seat:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 1.5
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:red_seat
+    loot:
+      template: default:loot_table/self
+  create:black_seat:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 1.5
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:black_seat
+    loot:
+      template: default:loot_table/self
+  create:white_toolbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:white_toolbox
+    loot:
+      template: default:loot_table/self
+  create:orange_toolbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:orange_toolbox
+    loot:
+      template: default:loot_table/self
+  create:magenta_toolbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:magenta_toolbox
+    loot:
+      template: default:loot_table/self
+  create:light_blue_toolbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:light_blue_toolbox
+    loot:
+      template: default:loot_table/self
+  create:yellow_toolbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:yellow_toolbox
+    loot:
+      template: default:loot_table/self
+  create:lime_toolbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:lime_toolbox
+    loot:
+      template: default:loot_table/self
+  create:pink_toolbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:pink_toolbox
+    loot:
+      template: default:loot_table/self
+  create:gray_toolbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:gray_toolbox
+    loot:
+      template: default:loot_table/self
+  create:light_gray_toolbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:light_gray_toolbox
+    loot:
+      template: default:loot_table/self
+  create:cyan_toolbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:cyan_toolbox
+    loot:
+      template: default:loot_table/self
+  create:purple_toolbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:purple_toolbox
+    loot:
+      template: default:loot_table/self
+  create:blue_toolbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:blue_toolbox
+    loot:
+      template: default:loot_table/self
+  create:brown_toolbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:brown_toolbox
+    loot:
+      template: default:loot_table/self
+  create:green_toolbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:green_toolbox
+    loot:
+      template: default:loot_table/self
+  create:red_toolbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:red_toolbox
+    loot:
+      template: default:loot_table/self
+  create:black_toolbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:black_toolbox
+    loot:
+      template: default:loot_table/self
+  create:white_postbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:white_postbox
+    loot:
+      template: default:loot_table/self
+  create:orange_postbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:orange_postbox
+    loot:
+      template: default:loot_table/self
+  create:magenta_postbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:magenta_postbox
+    loot:
+      template: default:loot_table/self
+  create:light_blue_postbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:light_blue_postbox
+    loot:
+      template: default:loot_table/self
+  create:yellow_postbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:yellow_postbox
+    loot:
+      template: default:loot_table/self
+  create:lime_postbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:lime_postbox
+    loot:
+      template: default:loot_table/self
+  create:pink_postbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:pink_postbox
+    loot:
+      template: default:loot_table/self
+  create:gray_postbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:gray_postbox
+    loot:
+      template: default:loot_table/self
+  create:light_gray_postbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:light_gray_postbox
+    loot:
+      template: default:loot_table/self
+  create:cyan_postbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:cyan_postbox
+    loot:
+      template: default:loot_table/self
+  create:purple_postbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:purple_postbox
+    loot:
+      template: default:loot_table/self
+  create:blue_postbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:blue_postbox
+    loot:
+      template: default:loot_table/self
+  create:brown_postbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:brown_postbox
+    loot:
+      template: default:loot_table/self
+  create:green_postbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:green_postbox
+    loot:
+      template: default:loot_table/self
+  create:red_postbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:red_postbox
+    loot:
+      template: default:loot_table/self
+  create:black_postbox:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 3.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:black_postbox
+    loot:
+      template: default:loot_table/self
+
+  # ------------------------------------------------------------------ 机械件载体（本批 5 台）
+  # basin / blaze_burner / chute / depot / mechanical_arm
+  #
+  # 原先是 CE 家具（item_display 根 + interaction 实体 + shulker 整格碰撞）。改透明整格方块后：
+  # 服务端碰撞来自完整立方体状态，客户端无几何（transparent），视觉由插件侧包显示承担。
+  #
+  # 为什么必须是整格：实测这 5 台原家具命中框都是
+  #   shulker / position 0,0,0 / direction up / scale 1.0 / peek 0
+  # → AABB 恰好 (0,0,0)→(1,1,1)。整格透明方块是**等价替换**，不做半格、不做内缩、不加 hitbox 元素。
+  #
+  # 为什么不设 properties / facing / axis：朝向（yaw）由插件侧持久化
+  #   （basin/blaze 走区块 PDC，depot/chute/arm 走 logistics 数据）。
+  #   方块状态不承载朝向，否则十几朝向 × 5 台会直接逼出状态爆炸。
+  #
+  # 为什么不加 luminance：blaze_burner 亮度由包侧锁 15/15，配置再加会重复。
+  #
+  # 掉落：loot 用 default:loot_table/self（拆掉掉同名物品）。
+  #   若 Kotlin 侧要自行接管掉落（例如带数据掉落），应在其侧 setDropItems(false) 后自己 drop。
+  #
+  # 旧家具定义**全部原地保留**（furniture/generated.yml 四条 + blocks/blaze_burner.yml 的 furniture 一条），
+  # 保证旧世界 CE 根仍能解析；本批不做旧存量自动迁移。
+  #
+  # ⚠ 机械臂是 5 台里**唯一不共用 transparent 桶**的一台（其余 4 台仍是 auto_state）
+  #
+  # 依据（CE 26.8.2 本地反编译，非推测）：
+  #   * `VisualBlockStateAllocator.assignFixedBlockState(name, state)` 会
+  #     `candidates[state.registryId()].setUsed()`，且**不写缓存**（先 `cachedBlockStates.remove(name)`）。
+  #   * `processPendingAllocations()` 第一轮遍历缓存：命中项若 `candidate.isUsed()` 就 `continue`
+  #     → 该桶的 future 不被完成；第二轮才 `findNextCandidate()`（跳过已用）重新分配。
+  #   * 也就是说：**若把机械臂设成共享桶当前占用的那个状态，共享桶会被迫重分配并改写缓存**
+  #     （live cache: `non_tintable_leaves[id=transparent]` = `azalea_leaves[distance=1,persistent=true,waterlogged=false]`）。
+  #     这正是「共享 auto bucket 不能被自动分配再冲突」要避免的。
+  #
+  # 因此机械臂改用**一个固定前态**（before-state），且刻意避开：
+  #   1. 共享桶当前占用的 azalea 状态（live cache 已核）；
+  #   2. 缓存里已占用的全部树叶状态（该服只用了 3 个：azalea 1 个 + oak 2 个）。
+  # 选 `cherry_leaves[distance=7,persistent=false,waterlogged=false]` 的理由：
+  #   * 真正防抢的依据是 `assignFixedBlockState` 对它 `setUsed()`：它被占后
+  #     `findNextCandidate()` 会跳过它，任何 auto 桶都不会再分到它（不是因为"排在末位轮不到"——
+  #     池子有限，理论上仍可能被耗尽轮到；末位只是让「它被抢」的概率更低、且它更不可能是
+  #     共享桶当次的首选，从而**共享桶保持原 azalea 状态不被churn**）；
+  #   * before 态本来就被 `block_state_mapping` 重定向到 `distance=7,persistent=true` 目标态，
+  #     客户端根本不会见到它 → 借它挂空模型**不损失任何真实渲染**（不能借 target 态，那会弄瞎真树叶）；
+  #   * 非染色树叶 + waterlogged=false + 完整立方体碰撞 + noOcclusion，正是整格透明载体需要的形状；
+  #   * `setUsed()` 只标记它自己，共享桶的 azalea 仍是未用 → 第一轮命中、桶保持原状态、缓存不churn。
+  create:basin:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.5
+      resistance: 6.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:basin
+      instrument: bass
+      sounds:
+        break: minecraft:block.copper.break
+        step: minecraft:block.copper.step
+        place: minecraft:block.copper.place
+        hit: minecraft:block.copper.hit
+        fall: minecraft:block.copper.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+  create:blaze_burner:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 3.0
+      resistance: 6.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:blaze_burner
+      instrument: bass
+      sounds:
+        break: minecraft:block.metal.break
+        step: minecraft:block.metal.step
+        place: minecraft:block.metal.place
+        hit: minecraft:block.metal.hit
+        fall: minecraft:block.metal.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+  create:chute:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:chute
+      instrument: bass
+      sounds:
+        break: minecraft:block.copper.break
+        step: minecraft:block.copper.step
+        place: minecraft:block.copper.place
+        hit: minecraft:block.copper.hit
+        fall: minecraft:block.copper.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
+  create:depot:
+    state:
+      auto_state:
+        type: non_tintable_leaves
+        id: transparent
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:depot
+      instrument: bass
+      sounds:
+        break: minecraft:block.wood.break
+        step: minecraft:block.wood.step
+        place: minecraft:block.wood.place
+        hit: minecraft:block.wood.hit
+        fall: minecraft:block.wood.fall
+      tags:
+        - 'minecraft:mineable/axe'
+      correct_tools:
+        - 'minecraft:wooden_axe'
+        - 'minecraft:stone_axe'
+        - 'minecraft:iron_axe'
+        - 'minecraft:golden_axe'
+        - 'minecraft:diamond_axe'
+        - 'minecraft:netherite_axe'
+    loot:
+      template: default:loot_table/self
+  create:mechanical_arm:
+    # 固定前态（非 auto_state）：理由见上节「机械臂是 5 台里唯一不共用 transparent 桶的一台」。
+    # `transparent: true` 与共享桶走同一分支（EMPTY_VARIANT_MODEL），故外观仍是「客户端零几何」。
+    state:
+      state: 'minecraft:cherry_leaves[distance=7,persistent=false,waterlogged=false]'
+      transparent: true
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: IMMOVEABLE
+      is_suffocating: false
+      is_view_blocking: false
+      can_occlude: false
+      is_redstone_conductor: false
+      item: create:mechanical_arm
+      instrument: bass
+      sounds:
+        break: minecraft:block.copper.break
+        step: minecraft:block.copper.step
+        place: minecraft:block.copper.place
+        hit: minecraft:block.copper.hit
+        fall: minecraft:block.copper.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self

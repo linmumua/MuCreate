@@ -1,0 +1,17 @@
+# MuCreate 动作栏播报的通道模板与前缀
+#
+# 取值顺序：plugins/MuCreate/messages/actionbar.yml（服主可改）> jar 内置默认 > 代码兜底。
+# 文案一律 MiniMessage。改完 /mucreate reload 生效。
+#
+# 这里的文案只管「长什么样」；「谁能占屏、占多久、要不要重发」由 ActionBarSource /
+# ActionBarArbiter 决定（POINTER 常驻，OPERATION 一次操作反馈，ALERT 失败原因不节流）。
+
+actionbar:
+  # 通道前缀：给一次性反馈一个统一的视觉起头，避免读起来像系统噪音
+  prefix:
+    ok: "<color:#55FF55>✔ </color>"
+    warn: "<color:#E8B464>! </color>"
+    error: "<color:#FF5555>✖ </color>"
+
+  # 通用失败播报（ActionBarOut.reject），{reason} 由调用方给出
+  error: "<color:#FF5555>操作失败：{reason}</color>"

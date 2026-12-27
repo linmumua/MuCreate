@@ -1,0 +1,19 @@
+# Create 第 1 阶段：casing 的承载物品
+#
+# 本 id 是**真实方块**（见 blocks/casing.yml），因此物品用 `block_item` 绑定；
+# settings.item 已指向自身，支持鼠标中键选取。
+# 图标直接复用方块模型（方块模型自带 display.gui 段），无需另产 models/item。
+
+items:
+  create:andesite_casing:
+    material: paper
+    data:
+      item_name: '<!i><#c9c9c9><lang:item.create.andesite_casing></#c9c9c9>'
+      lore:
+        - '<gray>安山岩机壳，机械结构的通用外壳</gray>'
+    model:
+      type: minecraft:model
+      path: create:block/andesite_casing
+    behavior:
+      type: block_item
+      block: create:andesite_casing

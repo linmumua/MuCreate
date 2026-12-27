@@ -1,0 +1,17 @@
+# MuCreate 放置/延伸失败的玩家提示
+#
+# 取值顺序：plugins/MuCreate/messages/placement.yml（服主可改，只写想改的键）
+#           > jar 内置默认 > 代码兜底。
+# 文案一律 MiniMessage。改完 /mucreate config reload 生效。
+#
+# 颜色沿用主题语义色（MuCreateTheme）：
+#   #FF5555 = DANGER（失败/拒绝）、#8FE3D2 = VALUE（可变的值：方块 id、坐标、数量）
+# 不在这里发明新色值；改配色请改 MuCreateTheme，并同步这一份模板。
+#
+# 注意：这条是**聊天消息**（不是动作栏）。放置失败需要玩家能回看具体原因，
+# 动作栏 3 秒就淡出了。
+
+placement:
+  # 「无法延伸：andesite_encased_shaft 不是已登记的传动件」
+  # {id} 为 CE 方块 id（不含命名空间）
+  extend_failed: "<color:#FF5555>无法延伸：</color><color:#8FE3D2>{id}</color><color:#FF5555> 不是已登记的传动件</color>"

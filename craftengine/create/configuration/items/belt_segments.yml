@@ -1,0 +1,1064 @@
+# 由 tools/gen_belt_scroll.py 生成，勿手改。
+# 传送带分段的展示物品：上下两层合并模型（底面有材质），still 静止，p*/n* 为滚动动画贴图。
+# 只作为家具 create:belt 的展示元素，不进分类、不给玩家。
+
+items:
+  create:belt_segment_start:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_still
+
+  create:belt_segment_start_p1x48:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_p1x48
+
+  create:belt_segment_start_p1x32:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_p1x32
+
+  create:belt_segment_start_p1x24:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_p1x24
+
+  create:belt_segment_start_p1x16:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_p1x16
+
+  create:belt_segment_start_p1x12:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_p1x12
+
+  create:belt_segment_start_p1x8:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_p1x8
+
+  create:belt_segment_start_p1x6:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_p1x6
+
+  create:belt_segment_start_p1x4:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_p1x4
+
+  create:belt_segment_start_p1x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_p1x3
+
+  create:belt_segment_start_p1x2:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_p1x2
+
+  create:belt_segment_start_p2x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_p2x3
+
+  create:belt_segment_start_p1:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_p1
+
+  create:belt_segment_start_p4x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_p4x3
+
+  create:belt_segment_start_p2:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_p2
+
+  create:belt_segment_start_p4:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_p4
+
+  create:belt_segment_start_p8:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_p8
+
+  create:belt_segment_start_n1x48:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_n1x48
+
+  create:belt_segment_start_n1x32:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_n1x32
+
+  create:belt_segment_start_n1x24:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_n1x24
+
+  create:belt_segment_start_n1x16:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_n1x16
+
+  create:belt_segment_start_n1x12:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_n1x12
+
+  create:belt_segment_start_n1x8:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_n1x8
+
+  create:belt_segment_start_n1x6:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_n1x6
+
+  create:belt_segment_start_n1x4:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_n1x4
+
+  create:belt_segment_start_n1x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_n1x3
+
+  create:belt_segment_start_n1x2:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_n1x2
+
+  create:belt_segment_start_n2x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_n2x3
+
+  create:belt_segment_start_n1:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_n1
+
+  create:belt_segment_start_n4x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_n4x3
+
+  create:belt_segment_start_n2:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_n2
+
+  create:belt_segment_start_n4:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_n4
+
+  create:belt_segment_start_n8:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/start_n8
+
+  create:belt_segment_middle:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_still
+
+  create:belt_segment_middle_p1x48:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_p1x48
+
+  create:belt_segment_middle_p1x32:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_p1x32
+
+  create:belt_segment_middle_p1x24:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_p1x24
+
+  create:belt_segment_middle_p1x16:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_p1x16
+
+  create:belt_segment_middle_p1x12:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_p1x12
+
+  create:belt_segment_middle_p1x8:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_p1x8
+
+  create:belt_segment_middle_p1x6:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_p1x6
+
+  create:belt_segment_middle_p1x4:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_p1x4
+
+  create:belt_segment_middle_p1x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_p1x3
+
+  create:belt_segment_middle_p1x2:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_p1x2
+
+  create:belt_segment_middle_p2x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_p2x3
+
+  create:belt_segment_middle_p1:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_p1
+
+  create:belt_segment_middle_p4x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_p4x3
+
+  create:belt_segment_middle_p2:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_p2
+
+  create:belt_segment_middle_p4:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_p4
+
+  create:belt_segment_middle_p8:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_p8
+
+  create:belt_segment_middle_n1x48:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_n1x48
+
+  create:belt_segment_middle_n1x32:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_n1x32
+
+  create:belt_segment_middle_n1x24:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_n1x24
+
+  create:belt_segment_middle_n1x16:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_n1x16
+
+  create:belt_segment_middle_n1x12:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_n1x12
+
+  create:belt_segment_middle_n1x8:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_n1x8
+
+  create:belt_segment_middle_n1x6:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_n1x6
+
+  create:belt_segment_middle_n1x4:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_n1x4
+
+  create:belt_segment_middle_n1x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_n1x3
+
+  create:belt_segment_middle_n1x2:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_n1x2
+
+  create:belt_segment_middle_n2x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_n2x3
+
+  create:belt_segment_middle_n1:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_n1
+
+  create:belt_segment_middle_n4x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_n4x3
+
+  create:belt_segment_middle_n2:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_n2
+
+  create:belt_segment_middle_n4:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_n4
+
+  create:belt_segment_middle_n8:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_n8
+
+  create:belt_segment_middle_shaft:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_still
+
+  create:belt_segment_middle_shaft_p1x48:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_p1x48
+
+  create:belt_segment_middle_shaft_p1x32:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_p1x32
+
+  create:belt_segment_middle_shaft_p1x24:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_p1x24
+
+  create:belt_segment_middle_shaft_p1x16:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_p1x16
+
+  create:belt_segment_middle_shaft_p1x12:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_p1x12
+
+  create:belt_segment_middle_shaft_p1x8:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_p1x8
+
+  create:belt_segment_middle_shaft_p1x6:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_p1x6
+
+  create:belt_segment_middle_shaft_p1x4:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_p1x4
+
+  create:belt_segment_middle_shaft_p1x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_p1x3
+
+  create:belt_segment_middle_shaft_p1x2:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_p1x2
+
+  create:belt_segment_middle_shaft_p2x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_p2x3
+
+  create:belt_segment_middle_shaft_p1:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_p1
+
+  create:belt_segment_middle_shaft_p4x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_p4x3
+
+  create:belt_segment_middle_shaft_p2:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_p2
+
+  create:belt_segment_middle_shaft_p4:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_p4
+
+  create:belt_segment_middle_shaft_p8:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_p8
+
+  create:belt_segment_middle_shaft_n1x48:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_n1x48
+
+  create:belt_segment_middle_shaft_n1x32:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_n1x32
+
+  create:belt_segment_middle_shaft_n1x24:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_n1x24
+
+  create:belt_segment_middle_shaft_n1x16:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_n1x16
+
+  create:belt_segment_middle_shaft_n1x12:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_n1x12
+
+  create:belt_segment_middle_shaft_n1x8:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_n1x8
+
+  create:belt_segment_middle_shaft_n1x6:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_n1x6
+
+  create:belt_segment_middle_shaft_n1x4:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_n1x4
+
+  create:belt_segment_middle_shaft_n1x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_n1x3
+
+  create:belt_segment_middle_shaft_n1x2:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_n1x2
+
+  create:belt_segment_middle_shaft_n2x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_n2x3
+
+  create:belt_segment_middle_shaft_n1:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_n1
+
+  create:belt_segment_middle_shaft_n4x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_n4x3
+
+  create:belt_segment_middle_shaft_n2:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_n2
+
+  create:belt_segment_middle_shaft_n4:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_n4
+
+  create:belt_segment_middle_shaft_n8:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/middle_shaft_n8
+
+  create:belt_segment_end:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_still
+
+  create:belt_segment_end_p1x48:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_p1x48
+
+  create:belt_segment_end_p1x32:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_p1x32
+
+  create:belt_segment_end_p1x24:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_p1x24
+
+  create:belt_segment_end_p1x16:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_p1x16
+
+  create:belt_segment_end_p1x12:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_p1x12
+
+  create:belt_segment_end_p1x8:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_p1x8
+
+  create:belt_segment_end_p1x6:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_p1x6
+
+  create:belt_segment_end_p1x4:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_p1x4
+
+  create:belt_segment_end_p1x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_p1x3
+
+  create:belt_segment_end_p1x2:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_p1x2
+
+  create:belt_segment_end_p2x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_p2x3
+
+  create:belt_segment_end_p1:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_p1
+
+  create:belt_segment_end_p4x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_p4x3
+
+  create:belt_segment_end_p2:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_p2
+
+  create:belt_segment_end_p4:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_p4
+
+  create:belt_segment_end_p8:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_p8
+
+  create:belt_segment_end_n1x48:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_n1x48
+
+  create:belt_segment_end_n1x32:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_n1x32
+
+  create:belt_segment_end_n1x24:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_n1x24
+
+  create:belt_segment_end_n1x16:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_n1x16
+
+  create:belt_segment_end_n1x12:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_n1x12
+
+  create:belt_segment_end_n1x8:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_n1x8
+
+  create:belt_segment_end_n1x6:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_n1x6
+
+  create:belt_segment_end_n1x4:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_n1x4
+
+  create:belt_segment_end_n1x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_n1x3
+
+  create:belt_segment_end_n1x2:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_n1x2
+
+  create:belt_segment_end_n2x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_n2x3
+
+  create:belt_segment_end_n1:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_n1
+
+  create:belt_segment_end_n4x3:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_n4x3
+
+  create:belt_segment_end_n2:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_n2
+
+  create:belt_segment_end_n4:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_n4
+
+  create:belt_segment_end_n8:
+    material: paper
+    data:
+      item_name: '<!i><lang:item.create.belt_connector>'
+    model:
+      type: minecraft:model
+      path: create:block/belt/segment/end_n8
+
+  # 传送带两端的原木外套（原版 AllPartialModels.BELT_PULLEY）**不再是独立家具元素**：
+  # 它的几何已经烘焙进 belt_segment_start / belt_segment_end 的模型里（见 bake_pulley），
+  # 所以这里不再需要 create:belt_pulley 物品。保留此注释只为解释为什么它消失了。

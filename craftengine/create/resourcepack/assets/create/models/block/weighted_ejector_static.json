@@ -1,0 +1,635 @@
+{
+  "credit": "Made with Blockbench",
+  "parent": "block/block",
+  "textures": {
+    "p0_0": "minecraft:block/stripped_spruce_log_top",
+    "p0_2": "minecraft:block/stripped_spruce_log",
+    "p0_3": "create:block/weighted_ejector_casing",
+    "p0_4": "create:block/weighted_ejector_top",
+    "p0_5": "create:block/weighted_ejector_inner",
+    "p0_particle": "create:block/weighted_ejector_top"
+  },
+  "elements": [
+    {
+      "from": [
+        4.0,
+        9.5,
+        -0.5
+      ],
+      "to": [
+        12.0,
+        12.5,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            0,
+            13,
+            1.5
+          ],
+          "texture": "#p0_3"
+        },
+        "east": {
+          "uv": [
+            12.5,
+            0,
+            13,
+            0.5
+          ],
+          "texture": "#p0_3"
+        },
+        "south": {
+          "uv": [
+            9,
+            0,
+            13,
+            1.5
+          ],
+          "texture": "#p0_3"
+        },
+        "west": {
+          "uv": [
+            12.5,
+            0,
+            13,
+            0.5
+          ],
+          "texture": "#p0_3"
+        },
+        "up": {
+          "uv": [
+            9,
+            0,
+            13,
+            1.5
+          ],
+          "rotation": 180,
+          "texture": "#p0_3"
+        },
+        "down": {
+          "uv": [
+            9,
+            0,
+            13,
+            1.5
+          ],
+          "texture": "#p0_3"
+        }
+      },
+      "name": "weighted_ejector_static_0_el"
+    },
+    {
+      "from": [
+        6.0,
+        7.0,
+        1.0
+      ],
+      "to": [
+        10.0,
+        11.0,
+        5.0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            4,
+            8,
+            8,
+            12
+          ],
+          "texture": "#p0_0"
+        },
+        "south": {
+          "uv": [
+            5,
+            10,
+            9,
+            14
+          ],
+          "texture": "#p0_2"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            12,
+            12
+          ],
+          "texture": "#p0_0"
+        },
+        "down": {
+          "uv": [
+            5,
+            10,
+            9,
+            14
+          ],
+          "texture": "#p0_2"
+        }
+      },
+      "name": "weighted_ejector_static_0_el"
+    },
+    {
+      "from": [
+        7.5,
+        5.0,
+        1.0
+      ],
+      "to": [
+        8.5,
+        11.0,
+        7.0
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            2,
+            8,
+            8,
+            14
+          ],
+          "texture": "#p0_0"
+        },
+        "south": {
+          "uv": [
+            13,
+            8,
+            14,
+            14
+          ],
+          "texture": "#p0_0"
+        },
+        "west": {
+          "uv": [
+            8,
+            8,
+            14,
+            14
+          ],
+          "texture": "#p0_0"
+        },
+        "down": {
+          "uv": [
+            13,
+            4,
+            14,
+            10
+          ],
+          "texture": "#p0_0"
+        }
+      },
+      "name": "weighted_ejector_static_0_el"
+    },
+    {
+      "from": [
+        0.9,
+        11.0,
+        1.0
+      ],
+      "to": [
+        15.1,
+        13.0,
+        15.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "texture": "#p0_4"
+        },
+        "east": {
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "texture": "#p0_4"
+        },
+        "south": {
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "texture": "#p0_4"
+        },
+        "west": {
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "texture": "#p0_4"
+        },
+        "up": {
+          "uv": [
+            1,
+            0,
+            15,
+            14
+          ],
+          "rotation": 180,
+          "texture": "#p0_4"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#p0_5"
+        }
+      },
+      "name": "weighted_ejector_static_0_el"
+    },
+    {
+      "from": [
+        7.0,
+        2.0,
+        1.0
+      ],
+      "to": [
+        9.0,
+        11.0,
+        2.0
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "x",
+        "origin": [
+          8.0,
+          11.0,
+          1.0
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            3,
+            0,
+            4,
+            9
+          ],
+          "texture": "#p0_2"
+        },
+        "south": {
+          "uv": [
+            3,
+            0,
+            5,
+            9
+          ],
+          "texture": "#p0_2"
+        },
+        "west": {
+          "uv": [
+            3,
+            0,
+            4,
+            9
+          ],
+          "texture": "#p0_2"
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            5,
+            1
+          ],
+          "texture": "#p0_2"
+        }
+      },
+      "name": "weighted_ejector_static_0_el"
+    },
+    {
+      "from": [
+        7.0,
+        2.0,
+        0.0
+      ],
+      "to": [
+        9.0,
+        11.0,
+        2.0
+      ],
+      "neoforge_data": {
+        "calculate_normals": true
+      },
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          8.0,
+          11.0,
+          1.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0,
+            5,
+            9
+          ],
+          "texture": "#p0_2"
+        },
+        "east": {
+          "uv": [
+            3,
+            0,
+            5,
+            9
+          ],
+          "texture": "#p0_2"
+        },
+        "south": {
+          "uv": [
+            3,
+            0,
+            5,
+            9
+          ],
+          "texture": "#p0_2"
+        },
+        "west": {
+          "uv": [
+            3,
+            0,
+            5,
+            9
+          ],
+          "texture": "#p0_2"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#p0_2"
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            5,
+            2
+          ],
+          "texture": "#p0_2"
+        }
+      },
+      "name": "weighted_ejector_static_0_el"
+    },
+    {
+      "from": [
+        7.0,
+        2.0,
+        0.0
+      ],
+      "to": [
+        9.0,
+        11.0,
+        2.0
+      ],
+      "neoforge_data": {
+        "calculate_normals": true
+      },
+      "rotation": {
+        "angle": -45,
+        "axis": "x",
+        "origin": [
+          8.0,
+          11.0,
+          1.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0,
+            5,
+            9
+          ],
+          "texture": "#p0_2"
+        },
+        "east": {
+          "uv": [
+            3,
+            0,
+            5,
+            9
+          ],
+          "texture": "#p0_2"
+        },
+        "south": {
+          "uv": [
+            3,
+            0,
+            5,
+            9
+          ],
+          "texture": "#p0_2"
+        },
+        "west": {
+          "uv": [
+            3,
+            0,
+            5,
+            9
+          ],
+          "texture": "#p0_2"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#p0_2"
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            5,
+            2
+          ],
+          "texture": "#p0_2"
+        }
+      },
+      "name": "weighted_ejector_static_0_el"
+    },
+    {
+      "from": [
+        7.0,
+        10.0,
+        1.0
+      ],
+      "to": [
+        9.0,
+        12.0,
+        10.0
+      ],
+      "neoforge_data": {
+        "calculate_normals": true
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "x",
+        "origin": [
+          8.0,
+          11.0,
+          1.0
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "rotation": 180,
+          "texture": "#p0_2"
+        },
+        "east": {
+          "uv": [
+            3,
+            0,
+            5,
+            9
+          ],
+          "rotation": 90,
+          "texture": "#p0_2"
+        },
+        "south": {
+          "uv": [
+            3,
+            0,
+            5,
+            2
+          ],
+          "texture": "#p0_2"
+        },
+        "west": {
+          "uv": [
+            3,
+            0,
+            5,
+            9
+          ],
+          "rotation": 270,
+          "texture": "#p0_2"
+        },
+        "up": {
+          "uv": [
+            3,
+            0,
+            5,
+            9
+          ],
+          "texture": "#p0_2"
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            5,
+            9
+          ],
+          "rotation": 180,
+          "texture": "#p0_2"
+        }
+      },
+      "name": "weighted_ejector_static_0_el"
+    },
+    {
+      "from": [
+        7.0,
+        10.0,
+        1.0
+      ],
+      "to": [
+        9.0,
+        11.0,
+        10.0
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "x",
+        "origin": [
+          8.0,
+          11.0,
+          1.0
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            3,
+            0,
+            4,
+            9
+          ],
+          "rotation": 90,
+          "texture": "#p0_2"
+        },
+        "south": {
+          "uv": [
+            3,
+            0,
+            5,
+            1
+          ],
+          "texture": "#p0_2"
+        },
+        "west": {
+          "uv": [
+            3,
+            0,
+            4,
+            9
+          ],
+          "rotation": 270,
+          "texture": "#p0_2"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2,
+            9
+          ],
+          "texture": "#p0_2"
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            5,
+            9
+          ],
+          "rotation": 180,
+          "texture": "#p0_2"
+        }
+      },
+      "name": "weighted_ejector_static_0_el"
+    }
+  ]
+}

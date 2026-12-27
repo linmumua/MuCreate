@@ -1,0 +1,23 @@
+schema-version: 1
+transitions:
+  am:
+    enter:
+      duration: 1
+      easing: linear
+      offset: &id001
+        x: 0.0
+        y: 0.0
+        z: 0.0
+      scale: &id002
+        x: 1.0
+        y: 1.0
+    exit:
+      duration: 1
+      easing: linear
+      offset: *id001
+      scale: *id002
+tracks: {}
+menus:
+  armmode-prototype:
+    tracks: []
+    transition: am

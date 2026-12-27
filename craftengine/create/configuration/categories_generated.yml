@@ -1,0 +1,253 @@
+# 自动生成：.tmp_r18/regen_categories.py（口径已同步到 tools/gen_ce_config.py，勿手改）
+#
+# 本文件只收「手写 categories.yml 未显式列出」的剩余物品，分三组挂在
+#   create:not_connected_building 之下（装饰 / 材料方块 / 材料）。
+#
+# 未列入任何分类的物品 = 内部渲染件，按设计保持隐藏（不删除）：
+#   *_spin_layer / *_motion_layer / *_static_layer / *_layer / *_plate
+#   *_casing（渲染外壳，真实机壳 andesite_casing 等除外）
+#   belt_segment_* / belt_cell / blaze_display_* / blaze_cage_display /
+#   blaze_campfire_display
+#
+# 本次按 16 色风帆改方块、创建 carriers.yml 之后的实际物品集合重新生成。
+
+categories:
+  create:generated_decoration:
+    name: '<!i><#c58cff>装饰件</#c58cff>'
+    lore:
+      - '<gray>窗户、门、栏杆、石柱、玻璃与霓虹管（无功能行为）</gray>'
+    icon: create:acacia_window
+    priority: 250
+    hidden: true
+    source:
+      type: list
+      list:
+        - create:acacia_window
+        - create:andesite_bars
+        - create:andesite_door
+        - create:andesite_pillar
+        - create:asurine_pillar
+        - create:bamboo_window
+        - create:birch_window
+        - create:black_nixie_tube
+        - create:blue_nixie_tube
+        - create:brass_bars
+        - create:brass_door
+        - create:brown_nixie_tube
+        - create:calcite_pillar
+        - create:cherry_window
+        - create:copper_backtank
+        - create:copper_bars
+        - create:copper_door
+        - create:creative_crate
+        - create:crimsite_pillar
+        - create:crimson_window
+        - create:cyan_nixie_tube
+        - create:dark_oak_window
+        - create:deepslate_pillar
+        - create:diorite_pillar
+        - create:dripstone_pillar
+        - create:elevator_contact
+        - create:framed_glass
+        - create:framed_glass_door
+        - create:framed_glass_trapdoor
+        - create:granite_pillar
+        - create:gray_nixie_tube
+        - create:green_nixie_tube
+        - create:horizontal_framed_glass
+        - create:industrial_iron_window
+        - create:jungle_window
+        - create:light_blue_nixie_tube
+        - create:light_gray_nixie_tube
+        - create:lime_nixie_tube
+        - create:limestone_pillar
+        - create:magenta_nixie_tube
+        - create:mangrove_window
+        - create:mechanical_harvester
+        - create:mechanical_plough
+        - create:netherite_backtank
+        - create:nixie_tube
+        - create:oak_window
+        - create:ochrum_pillar
+        - create:ornate_iron_window
+        - create:pink_nixie_tube
+        - create:powered_shaft
+        - create:purple_nixie_tube
+        - create:red_nixie_tube
+        - create:rose_quartz_block
+        - create:scorchia_pillar
+        - create:scoria_pillar
+        - create:spruce_window
+        - create:tiled_glass
+        - create:tuff_pillar
+        - create:veridium_pillar
+        - create:vertical_framed_glass
+        - create:warped_window
+        - create:weathered_iron_window
+        - create:white_nixie_tube
+        - create:yellow_nixie_tube
+
+  create:generated_material_blocks:
+    name: '<!i><#c9c9c9>建材方块</#c9c9c9>'
+    lore:
+      - '<gray>切制砖、金属块、矿石等完整方块</gray>'
+    icon: create:cut_andesite
+    priority: 251
+    hidden: true
+    source:
+      type: list
+      list:
+        - create:andesite_alloy_block
+        - create:asurine
+        - create:bound_cardboard_block
+        - create:brass_block
+        - create:cardboard_block
+        - create:copper_shingles
+        - create:copper_tiles
+        - create:crimsite
+        - create:cut_andesite
+        - create:cut_andesite_bricks
+        - create:cut_asurine
+        - create:cut_asurine_bricks
+        - create:cut_calcite
+        - create:cut_calcite_bricks
+        - create:cut_crimsite
+        - create:cut_crimsite_bricks
+        - create:cut_deepslate
+        - create:cut_deepslate_bricks
+        - create:cut_diorite
+        - create:cut_diorite_bricks
+        - create:cut_dripstone
+        - create:cut_dripstone_bricks
+        - create:cut_granite
+        - create:cut_granite_bricks
+        - create:cut_limestone
+        - create:cut_limestone_bricks
+        - create:cut_ochrum
+        - create:cut_ochrum_bricks
+        - create:cut_scorchia
+        - create:cut_scorchia_bricks
+        - create:cut_scoria
+        - create:cut_scoria_bricks
+        - create:cut_tuff
+        - create:cut_tuff_bricks
+        - create:cut_veridium
+        - create:cut_veridium_bricks
+        - create:deepslate_zinc_ore
+        - create:experience_block
+        - create:exposed_copper_shingles
+        - create:exposed_copper_tiles
+        - create:industrial_iron_block
+        - create:layered_andesite
+        - create:layered_asurine
+        - create:layered_calcite
+        - create:layered_crimsite
+        - create:layered_deepslate
+        - create:layered_diorite
+        - create:layered_dripstone
+        - create:layered_granite
+        - create:layered_limestone
+        - create:layered_ochrum
+        - create:layered_scorchia
+        - create:layered_scoria
+        - create:layered_tuff
+        - create:layered_veridium
+        - create:limestone
+        - create:ochrum
+        - create:oxidized_copper_shingles
+        - create:oxidized_copper_tiles
+        - create:polished_cut_andesite
+        - create:polished_cut_asurine
+        - create:polished_cut_calcite
+        - create:polished_cut_crimsite
+        - create:polished_cut_deepslate
+        - create:polished_cut_diorite
+        - create:polished_cut_dripstone
+        - create:polished_cut_granite
+        - create:polished_cut_limestone
+        - create:polished_cut_ochrum
+        - create:polished_cut_scorchia
+        - create:polished_cut_scoria
+        - create:polished_cut_tuff
+        - create:polished_cut_veridium
+        - create:raw_zinc_block
+        - create:rose_quartz_tiles
+        - create:scorchia
+        - create:scoria
+        - create:small_andesite_bricks
+        - create:small_asurine_bricks
+        - create:small_calcite_bricks
+        - create:small_crimsite_bricks
+        - create:small_deepslate_bricks
+        - create:small_diorite_bricks
+        - create:small_dripstone_bricks
+        - create:small_granite_bricks
+        - create:small_limestone_bricks
+        - create:small_ochrum_bricks
+        - create:small_rose_quartz_tiles
+        - create:small_scorchia_bricks
+        - create:small_scoria_bricks
+        - create:small_tuff_bricks
+        - create:small_veridium_bricks
+        - create:veridium
+        - create:waxed_copper_shingles
+        - create:waxed_copper_tiles
+        - create:waxed_exposed_copper_shingles
+        - create:waxed_exposed_copper_tiles
+        - create:waxed_oxidized_copper_shingles
+        - create:waxed_oxidized_copper_tiles
+        - create:waxed_weathered_copper_shingles
+        - create:waxed_weathered_copper_tiles
+        - create:weathered_copper_shingles
+        - create:weathered_copper_tiles
+        - create:weathered_iron_block
+        - create:zinc_block
+        - create:zinc_ore
+
+  create:generated_materials:
+    name: '<!i><#c9c9c9>材料</#c9c9c9>'
+    lore:
+      - '<gray>锭、板、粉、碎矿与中间产物</gray>'
+    icon: create:andesite_alloy
+    priority: 252
+    hidden: true
+    source:
+      type: list
+      list:
+        - create:andesite_alloy
+        - create:blaze_cake
+        - create:blaze_cake_base
+        - create:brass_hand
+        - create:brass_ingot
+        - create:brass_nugget
+        - create:brass_sheet
+        - create:cardboard
+        - create:cinder_flour
+        - create:copper_nugget
+        - create:copper_sheet
+        - create:crushed_raw_copper
+        - create:crushed_raw_gold
+        - create:crushed_raw_iron
+        - create:crushed_raw_zinc
+        - create:electron_tube
+        - create:experience_nugget
+        - create:iron_sheet
+        - create:large_water_wheel_spin_layer_x2
+        - create:large_water_wheel_spin_layer_x4
+        - create:large_water_wheel_spin_layer_x8
+        - create:polished_rose_quartz
+        - create:powdered_obsidian
+        - create:precision_mechanism
+        - create:propeller
+        - create:raw_zinc
+        - create:shaft_spin_layer_x2
+        - create:shaft_spin_layer_x4
+        - create:shaft_spin_layer_x8
+        - create:transmitter
+        - create:water_wheel_spin_layer_x2
+        - create:water_wheel_spin_layer_x4
+        - create:water_wheel_spin_layer_x8
+        - create:wheat_flour
+        - create:whisk
+        - create:zinc_ingot
+        - create:zinc_nugget

@@ -1,0 +1,63 @@
+{
+ "credit": "extracted from create-1.21.1-6.0.10 by tools/gen_arm_parts.py",
+ "parent": "block/block",
+ "textures": {
+  "5": "create:block/mechanical_arm"
+ },
+ "elements": [
+  {
+   "name": "Arm 1",
+   "from": [
+    6.5,
+    5.5,
+    -7
+   ],
+   "to": [
+    9.5,
+    10.5,
+    9
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      4,
+      0,
+      1.5,
+      8
+     ],
+     "rotation": 90,
+     "texture": "#5"
+    },
+    "west": {
+     "uv": [
+      1.5,
+      0,
+      4,
+      8
+     ],
+     "rotation": 270,
+     "texture": "#5"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      1.5,
+      8
+     ],
+     "texture": "#5"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      1.5,
+      8
+     ],
+     "rotation": 180,
+     "texture": "#5"
+    }
+   }
+  }
+ ]
+}

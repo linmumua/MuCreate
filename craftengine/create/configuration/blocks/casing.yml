@@ -1,0 +1,43 @@
+# Create 第 1 阶段：机壳（真实方块）
+#
+# ⚠️ 修正记录：曾因「临时验证端」报 `视觉状态组 xxx 已达到 0 个槽位的最大容量`
+#    而把本件降级为 furniture。**该结论只对那个空配置的临时端成立**：
+#    folia 测试端（真实运行环境）状态池正常 —— 全日志 `个槽位的最大容量` 命中 0 次，
+#    CE 自带 default_assets 的全部方块也都正常分配了状态。
+#    因此这里恢复为真实方块，满足「能放置、有碰撞、能破坏掉落」的基本预期。
+#
+# CE-1 判据：模型必须填满 1×1×1 才能挂完整立方体组。
+# andesite_casing 实测 tails=minecraft:block/cube_all、element_count=0 → 完全继承原版立方体，合规。
+
+blocks:
+  create:andesite_casing:
+    state:
+      auto_state: note_block
+      model:
+        path: create:block/andesite_casing
+    settings:
+      hardness: 2.0
+      resistance: 6.0
+      push_reaction: PUSH_PULL
+      is_suffocating: true
+      is_view_blocking: true
+      can_occlude: true
+      item: create:andesite_casing
+      instrument: bass
+      sounds:
+        break: minecraft:block.stone.break
+        step: minecraft:block.stone.step
+        place: minecraft:block.stone.place
+        hit: minecraft:block.stone.hit
+        fall: minecraft:block.stone.fall
+      tags:
+        - 'minecraft:mineable/pickaxe'
+      correct_tools:
+        - 'minecraft:wooden_pickaxe'
+        - 'minecraft:stone_pickaxe'
+        - 'minecraft:iron_pickaxe'
+        - 'minecraft:golden_pickaxe'
+        - 'minecraft:diamond_pickaxe'
+        - 'minecraft:netherite_pickaxe'
+    loot:
+      template: default:loot_table/self
