@@ -22,7 +22,6 @@ Create 采用 MIT License，版权归 Creators of Create 及其贡献者所有�
 | Paper / Folia 26.3 | 服务端运行环境（Folia 区域线程安全） |
 | [TabooLib](https://github.com/TabooLib/TabooLib) 6.3.0 | 插件框架（构建时自动拉取） |
 | CraftEngine | 自定义方块 / 家具 / 物品 / 资源包托管（硬依赖） |
-| ArcMenu | 调值界面与机械臂分配面板（硬依赖） |
 | ProtocolLib 5.4.0+ | 虚拟展示实体（纯发包渲染，可选依赖） |
 
 ## 构建
