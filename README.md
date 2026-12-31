@@ -82,7 +82,7 @@ tools/            资源生成与检查脚本
 arcmenu/          ArcMenu 界面资源
 测试清单.md        功能测试清单
 ```
-
+未完待续，不是成品！
 ## 参考的开源项目
 
 - [CAIMEOX/mc-shader](https://github.com/CAIMEOX/mc-shader)（Escher、ManifoldGarden）
